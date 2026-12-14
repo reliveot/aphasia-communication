@@ -831,6 +831,12 @@
       color: #ffffff;
       border-color: #bc6314;
     }
+    .toggle-pill-btn:disabled,
+    .mask-chip:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
     .mask-chip.is-reset.is-active {
       background: #176354;
       border-color: #176354;
@@ -845,36 +851,6 @@
       min-height: 0;
       width: 100%;
       gap: 6px;
-    }
-    .wait-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      border-radius: 99px;
-      padding: 3px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #92400e;
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-      align-self: center;
-    }
-    .wait-bar-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: rgba(245, 158, 11, 0.22);
-      pointer-events: none;
-    }
-    .wait-bar.running .wait-bar-fill {
-      width: 100%;
-      transition: width 5s linear;
     }
     .quiz-bar {
       display: flex;
@@ -1143,10 +1119,6 @@
       </button>
 
       <div class="stage-wrap">
-        <div id="wait-bar" class="wait-bar" hidden>
-          <span class="wait-bar-fill" aria-hidden="true"></span>
-          <span id="wait-bar-text">⏳ 先等 5 秒讓長輩想一下，再點卡片提示</span>
-        </div>
         <div id="quiz-bar" class="quiz-bar" hidden>
           <button type="button" id="quiz-play-btn" class="toggle-pill-btn is-active">🔊 播放題目</button>
           <span id="quiz-status" class="quiz-status">聽聲音，點選對應的圖片</span>
@@ -1216,16 +1188,15 @@
           quizPrompt: '聽聲音，點選對應的圖片',
           quizOk: '✅ 答對了！',
           quizRetry: '再聽一次看看',
-          waitTip: '⏳ 先等 5 秒讓長輩想一下，再點卡片提示',
           maskShowAll: '👁️ 全部顯示',
           maskHideAll: '🙈 全部遮住',
           maskWordHint: '💡 首字提示',
           roles: { agent: '主詞', time: '時間', place: '地點', tool: '工具', verb: '動作', object: '對象', state: '狀態', starter: '開頭', target: '關鍵需求' },
           ladders: {
-            1: { btn: 'Lv.1 看圖跟讀', tip: '💡 家屬引導：先讓長輩看圖、聽慢速示範，再跟著慢慢念一次。' },
-            2: { btn: 'Lv.2 聽音指圖', tip: '💡 家屬引導：按「播放題目」，請長輩不靠文字、聽聲音指出對的圖片。' },
-            3: { btn: 'Lv.3 語境填空', tip: '💡 家屬引導：保留句型線索、遮住關鍵詞，等 5 秒讓長輩接出答案。' },
-            4: { btn: 'Lv.4 看圖說話', tip: '💡 家屬引導：拿掉所有文字線索，請長輩看圖自己說出完整句子。' }
+            1: { btn: 'Lv.1 看圖跟讀', tip: '💡 家屬引導：先讓個案看圖、聽慢速示範，再跟著慢慢念一次。' },
+            2: { btn: 'Lv.2 聽音指圖', tip: '💡 家屬引導：按「播放題目」，請個案不靠文字、聽聲音指出對的圖片。' },
+            3: { btn: 'Lv.3 語境填空', tip: '💡 家屬引導：保留句型線索、遮住關鍵詞，給個案 5 秒思考時間，卡住再點卡片提示。' },
+            4: { btn: 'Lv.4 看圖說話', tip: '💡 家屬引導：拿掉所有文字線索，給個案 5 秒看圖自己說出完整句子，說完再點卡片核對。' }
           },
           rateNormal: '▶️ 正常語速',
           rateSlow: '🐢 慢速停頓 (0.75x)',
@@ -1233,6 +1204,8 @@
           subIdBtn: '🇮🇩 卡片印尼文副標',
           favBtn: n => `⭐ 只看常用 (${n})`,
           lockBtn: '🔒 鎖定設定',
+          personaM: '👨 主角：中年男性',
+          personaF: '👩 主角：中年女性',
           fsOn: '⛶ 全螢幕',
           fsOff: '⛶ 退出全螢幕',
           customPlaceholder: '手打字發聲（輸入想說的話…）',
@@ -1287,7 +1260,6 @@
           quizPrompt: 'Dengar suara, ketuk gambar yang tepat',
           quizOk: '✅ Benar!',
           quizRetry: 'Coba dengar lagi',
-          waitTip: '⏳ Tunggu 5 detik sebelum membuka jawaban',
           maskShowAll: '👁️ Tampilkan Semua',
           maskHideAll: '🙈 Tutup Semua',
           maskWordHint: '💡 Huruf Awal',
@@ -1304,6 +1276,8 @@
           subIdBtn: '🇮🇩 Subjudul Indonesia',
           favBtn: n => `⭐ Favorit (${n})`,
           lockBtn: '🔒 Kunci Pengaturan',
+          personaM: '👨 Tokoh: Pria',
+          personaF: '👩 Tokoh: Wanita',
           fsOn: '⛶ Layar Penuh',
           fsOff: '⛶ Keluar Penuh',
           customPlaceholder: 'Ketik kalimat Mandarin untuk diucapkan…',
@@ -1359,7 +1333,6 @@
       let activeLadder = null;
       let listenQuiz = false;
       let quizTargetId = null;
-      let waitTimer = null;
       let favorites = (() => {
         try {
           const arr = JSON.parse(loadPref(STORAGE_KEYS.favorites, '[]'));
@@ -1645,7 +1618,9 @@
         hideBtn.type = 'button';
         hideBtn.className = 'mask-chip' + (fullHide ? ' is-active' : '');
         hideBtn.textContent = tr.maskHideAll;
+        hideBtn.disabled = !showImage || listenQuiz;
         hideBtn.onclick = () => {
+          if (!showImage || listenQuiz) return;
           fullHide = !fullHide;
           wordHint = false;
           if (fullHide) maskedRoles.clear();
@@ -1654,6 +1629,10 @@
           renderStage();
         };
         wrap.append(hideBtn);
+
+        if (listenQuiz) {
+          wrap.querySelectorAll('.mask-chip').forEach(b => { b.disabled = true; });
+        }
       }
 
       // ==================== 同步控制列與多語系 UI ====================
@@ -1719,7 +1698,8 @@
 
         const layoutBtn = $('toggle-layout-btn');
         layoutBtn.textContent = layoutMode === 'overlay' ? tr.layoutO : (layoutMode === 'horizontal' ? tr.layoutH : tr.layoutV);
-        layoutBtn.classList.toggle('is-active', layoutMode !== 'vertical');
+        layoutBtn.classList.toggle('is-active', showImage && layoutMode !== 'vertical');
+        layoutBtn.disabled = !showImage || listenQuiz;
 
         const imgBtn = $('toggle-image-btn');
         imgBtn.classList.toggle('is-active', showImage);
@@ -1730,12 +1710,18 @@
         qBtn.textContent = tr.quizBtn;
         qBtn.classList.toggle('is-active', listenQuiz);
         qBtn.setAttribute('aria-pressed', String(listenQuiz));
+        qBtn.disabled = !showImage;
+
+        const pBtn = $('toggle-persona-btn');
+        pBtn.hidden = !(currentTier === 'comm' && showImage);
+        pBtn.textContent = commPersona === 'female' ? tr.personaF : tr.personaM;
+        pBtn.classList.toggle('is-active', commPersona === 'female');
+        pBtn.setAttribute('aria-pressed', String(commPersona === 'female'));
 
         $('lbl-ladder').textContent = tr.lblLadder;
         $('lbl-mask').textContent = tr.lblMask;
         $('quiz-play-btn').textContent = tr.quizPlay;
         $('quiz-next-btn').textContent = tr.quizNext;
-        $('wait-bar-text').textContent = tr.waitTip;
 
         document.querySelectorAll('.ladder-btn').forEach(btn => {
           const lv = parseInt(btn.getAttribute('data-lv'), 10);
@@ -1765,6 +1751,7 @@
         subBtn.textContent = tr.subIdBtn;
         subBtn.classList.toggle('is-active', showSubId);
         subBtn.setAttribute('aria-pressed', String(showSubId));
+        subBtn.disabled = listenQuiz;
 
         const favBtn = $('toggle-favonly-btn');
         const favCount = getTierFavCount();
@@ -1967,27 +1954,16 @@
         });
 
         const quizBar = $('quiz-bar');
-        const waitBar = $('wait-bar');
-        clearTimeout(waitTimer);
-        waitBar.classList.remove('running');
         if (listenQuiz && pageItems.length > 0) {
           const pick = pageItems[Math.floor(Math.random() * pageItems.length)];
           quizTargetId = pick.id;
           quizBar.hidden = false;
-          waitBar.hidden = true;
           const qs = $('quiz-status');
           qs.textContent = tr.quizPrompt;
           qs.className = 'quiz-status';
         } else {
           quizTargetId = null;
           quizBar.hidden = true;
-          if (isAnyMaskActive() && pageItems.length > 0) {
-            waitBar.hidden = false;
-            void waitBar.offsetWidth;
-            waitBar.classList.add('running');
-          } else {
-            waitBar.hidden = true;
-          }
         }
 
         applyGridDimensions();
@@ -2178,11 +2154,21 @@
       $('toggle-image-btn').onclick = () => {
         showImage = !showImage;
         savePref(STORAGE_KEYS.showImage, showImage);
+        if (!showImage) {
+          if (listenQuiz) {
+            listenQuiz = false;
+            resetMasksOnSwitch();
+          } else if (fullHide) {
+            fullHide = false;
+            activeLadder = null;
+          }
+        }
         syncControlUI();
         renderStage();
       };
 
       $('toggle-quiz-btn').onclick = () => {
+        if (!showImage) return;
         listenQuiz = !listenQuiz;
         if (listenQuiz) {
           fullHide = true;
@@ -2190,7 +2176,7 @@
           maskedRoles.clear();
           if (perPage < 2) { perPage = 4; savePref(STORAGE_KEYS.perPage, perPage); }
         } else {
-          activeLadder = null;
+          resetMasksOnSwitch();
         }
         syncControlUI();
         renderStage();
