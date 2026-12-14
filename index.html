@@ -664,23 +664,294 @@
       font-weight: 700;
     }
 
-    /* ==================== 緊湊頁尾 ==================== */
-    footer {
-      max-width: 1440px;
-      width: 100%;
+    /* ==================== 解法 A：1～2 張卡片比例約束（不裁切、消空白） ==================== */
+    .card-grid {
+      align-content: center;
+    }
+    .card-grid[data-cols="1"][data-rows="1"] {
+      align-items: center;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 6px 12px 8px;
-      border-top: 1px solid #dce5de;
-      color: #4b5d50;
+    }
+    .card-grid[data-cols="1"][data-rows="1"] .rehab-card {
+      max-height: 620px;
+    }
+    .card-grid[data-cols="2"][data-rows="1"] {
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .card-grid[data-cols="2"][data-rows="1"] .rehab-card {
+      max-height: 540px;
+    }
+    .card-grid[data-cols="2"][data-rows="1"] .rehab-card.layout-horizontal {
+      max-height: 440px;
+    }
+    .card-grid[data-cols="1"][data-rows="2"] {
+      align-items: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .card-grid[data-cols="1"][data-rows="2"] .rehab-card {
+      max-height: 360px;
+    }
+
+    /* 多張模式下的左文右圖微調（4/6/9張也適用） */
+    .card-grid[data-count="4"] .rehab-card.layout-horizontal .text-col,
+    .card-grid[data-count="6"] .rehab-card.layout-horizontal .text-col {
+      flex: 0 0 42%;
+      padding: 8px 10px;
+    }
+    .card-grid[data-count="4"] .rehab-card.layout-horizontal .img-box,
+    .card-grid[data-count="6"] .rehab-card.layout-horizontal .img-box {
+      flex: 1 1 58%;
+      padding: 6px;
+    }
+    .card-grid[data-count="9"] .rehab-card.layout-horizontal .text-col {
+      flex: 0 0 45%;
+      padding: 4px 6px;
+    }
+    .card-grid[data-count="9"] .rehab-card.layout-horizontal .img-box {
+      flex: 1 1 55%;
+      padding: 4px;
+    }
+
+    /* ==================== 大圖字幕模式（純白字＋俐落黑邊，無陰影無漸層） ==================== */
+    .card-grid.overlay-text .rehab-card:not(.text-only) {
+      display: block;
+      position: relative;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .img-box {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .text-col {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 12px 10px;
+      min-height: 40px;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .label {
+      color: #ffffff;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      -webkit-text-stroke: 2px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        -2px -2px 0 #000000,
+         2px -2px 0 #000000,
+        -2px  2px 0 #000000,
+         2px  2px 0 #000000;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .sub-label {
+      color: #ffffff;
+      font-weight: 800;
+      -webkit-text-stroke: 1.1px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        -1.5px -1.5px 0 #000000,
+         1.5px -1.5px 0 #000000,
+        -1.5px  1.5px 0 #000000,
+         1.5px  1.5px 0 #000000;
+    }
+    .card-grid.overlay-text[data-count="6"] .rehab-card:not(.text-only) .text-col,
+    .card-grid.overlay-text[data-count="9"] .rehab-card:not(.text-only) .text-col {
+      padding: 6px 6px 6px;
+      min-height: 28px;
+    }
+    .card-grid.overlay-text[data-count="9"] .rehab-card:not(.text-only) .label {
+      -webkit-text-stroke: 1.3px #000000;
+    }
+    .card-grid.overlay-text .rehab-card.selected .text-col {
+      background: rgba(23, 99, 84, 0.25);
+    }
+
+    /* ==================== 設定頁：分級示範 ＋ 動態積木遮罩 ＋ 5秒等待條 ＋ 聽音選圖 ==================== */
+    .ladder-box {
+      background: #ffffff;
+      border: 1.5px solid #c5d7ca;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ladder-row, .mask-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ladder-btn {
+      min-height: 36px;
+      padding: 4px 11px;
+      border-radius: 9px;
+      border: 1.5px solid #9ab5a6;
+      background: #f8fbf9;
+      color: #17382f;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .ladder-btn.is-active {
+      background: #176354;
+      color: #ffffff;
+      border-color: #176354;
+    }
+    .ladder-tip {
       font-size: 13px;
-      line-height: 1.4;
+      font-weight: 700;
+      color: #8a4b08;
+      background: #fef6e7;
+      border-left: 4px solid #d97706;
+      padding: 5px 10px;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+    .mask-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1.5px solid #9ab5a6;
+      background: #ffffff;
+      color: #17382f;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .mask-chip.is-active {
+      background: #bc6314;
+      color: #ffffff;
+      border-color: #bc6314;
+    }
+    .mask-chip.is-reset.is-active {
+      background: #176354;
+      border-color: #176354;
+      color: #ffffff;
+    }
+
+    /* 5秒等待提示條 ＋ 聽音選圖互動列 */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      width: 100%;
+      gap: 6px;
+    }
+    .wait-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #92400e;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      align-self: center;
+    }
+    .wait-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(245, 158, 11, 0.22);
+      pointer-events: none;
+    }
+    .wait-bar.running .wait-bar-fill {
+      width: 100%;
+      transition: width 5s linear;
+    }
+    .quiz-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #eef6f0;
+      border: 1.5px solid #9ab5a6;
+      border-radius: 12px;
+      padding: 5px 10px;
+      flex-shrink: 0;
+    }
+    .quiz-status {
+      font-size: 14px;
+      font-weight: 800;
+      color: #17382f;
+    }
+    .quiz-status.is-ok { color: #15803d; }
+    .quiz-status.is-retry { color: #b45309; }
+    .rehab-card.quiz-wrong {
+      opacity: 0.42;
+      filter: grayscale(40%);
+    }
+    .rehab-card.quiz-correct {
+      border: 4px solid #16a34a;
+      background: #dcfce7;
+      box-shadow: 0 0 0 3px #86efac;
+    }
+
+    /* ==================== 極簡頂部 ＋ 鎖定／全螢幕浮動化 ==================== */
+    .minimal-header {
+      padding: 4px 10px;
+      min-height: 40px;
+    }
+    body.is-locked .minimal-header,
+    body.is-fullscreen .minimal-header {
+      position: fixed;
+      top: 6px;
+      right: 8px;
+      left: auto;
+      background: transparent;
+      border-bottom: 0;
+      padding: 0;
+      min-height: 0;
+      pointer-events: none;
+    }
+    body.is-locked .minimal-header .header-left,
+    body.is-fullscreen .minimal-header .header-left,
+    body.is-locked .minimal-header .status-toast,
+    body.is-fullscreen .minimal-header .status-toast {
+      display: none;
+    }
+    body.is-locked .minimal-header .header-right,
+    body.is-fullscreen .minimal-header .header-right {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 3px 6px;
+      border-radius: 99px;
+      border: 1px solid #cbd9ce;
+      box-shadow: 0 2px 10px rgba(18, 50, 35, 0.12);
+    }
+
+    /* ==================== 設定抽屜內資訊列（取代固定頁尾） ==================== */
+    .drawer-footer-info {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px 12px;
-      flex-shrink: 0;
-      background: #f4f6f2;
+      gap: 8px 12px;
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px solid #c9dacd;
+      font-size: 12px;
+      color: #4b5d50;
     }
     .footer-btn-group {
       display: flex;
@@ -692,16 +963,15 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 99px;
       background: #ffffff;
       border: 1.5px solid #9ab5a6;
       color: #176354;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 750;
       text-decoration: none;
       transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-      box-shadow: 0 1px 3px rgba(18, 50, 35, 0.05);
     }
     .footer-action-btn:hover {
       background: #176354;
@@ -712,7 +982,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px 14px;
+      gap: 6px 12px;
       color: #55675a;
       font-size: 12px;
     }
@@ -721,13 +991,10 @@
       color: #495d50;
     }
 
-    body.is-fullscreen footer {
-      display: none !important;
-    }
-
-    @media (max-width: 640px) {
+    /* ==================== 直式／窄螢幕底部精簡翻頁列 ==================== */
+    @media (max-width: 768px), (orientation: portrait) and (max-width: 900px) {
       .minimal-header {
-        padding: 5px 8px;
+        padding: 4px 8px;
       }
       .status-toast {
         display: none;
@@ -736,21 +1003,41 @@
         padding: 6px;
       }
       .stage-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(0, 1fr) 42px;
         gap: 6px;
+      }
+      .stage-wrap {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+      #card-grid {
+        gap: 6px;
+      }
+      #prev-page-btn {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      #next-page-btn {
+        grid-column: 2;
+        grid-row: 2;
       }
       .side-page-btn {
-        width: 44px;
+        width: 100%;
+        height: 42px;
+        min-height: 42px;
         border-radius: 12px;
-        padding: 6px 2px;
+        padding: 4px 10px;
+        flex-direction: row;
+        gap: 6px;
       }
       .side-page-btn .arrow {
-        font-size: 18px;
+        font-size: 16px;
       }
       .side-page-btn .btn-text {
-        font-size: 14px;
-      }
-      .card-grid {
-        gap: 6px;
+        font-size: 15px;
+        writing-mode: horizontal-tb;
       }
     }
   </style>
@@ -765,7 +1052,6 @@
 
     <div class="header-right">
       <span id="status" class="status-toast" role="status" aria-live="polite">點字卡發聲｜左右滑動翻頁</span>
-      <button type="button" id="stop" class="mini-btn" aria-label="停止語音">⏹ 停止</button>
       <button type="button" id="control-toggle" class="mini-btn control-trigger" aria-expanded="false" aria-controls="control-drawer">
         <span class="unlock-progress" aria-hidden="true"></span>
         <span id="control-toggle-label">⚙️ 控制／設定</span>
@@ -800,9 +1086,9 @@
           <button type="button" class="per-page-btn" data-size="9" aria-pressed="false">9</button>
         </div>
 
-        <button type="button" id="toggle-layout-btn" class="toggle-pill-btn is-active">◧ 排版：自動（左文右圖）</button>
+        <button type="button" id="toggle-layout-btn" class="toggle-pill-btn is-active">⬓ 排版：上圖下文</button>
         <button type="button" id="toggle-image-btn" class="toggle-pill-btn is-active" aria-pressed="true">🖼️ 顯示圖片</button>
-        <button type="button" id="toggle-textmode-btn" class="toggle-pill-btn">👁️ 顯示文字</button>
+        <button type="button" id="toggle-quiz-btn" class="toggle-pill-btn" aria-pressed="false">🎧 聽音選圖</button>
         <button type="button" id="toggle-rate-btn" class="toggle-pill-btn" aria-pressed="false">▶️ 正常語速</button>
         <button type="button" id="toggle-persona-btn" class="toggle-pill-btn is-active" aria-pressed="false" hidden>👨 主角：中年男性</button>
       </div>
@@ -820,6 +1106,32 @@
           <button type="button" id="play-custom-btn" class="toggle-pill-btn is-active">🔊 念出</button>
         </div>
       </div>
+      <!-- 第四排：治療分級示範（Lv.1–Lv.4）＋ 動態語意積木遮罩 -->
+      <div class="ladder-box">
+        <div class="ladder-row">
+          <span id="lbl-ladder" class="control-label">示範分級：</span>
+          <button type="button" class="ladder-btn" data-lv="1">Lv.1 看圖跟讀</button>
+          <button type="button" class="ladder-btn" data-lv="2">Lv.2 聽音指圖</button>
+          <button type="button" class="ladder-btn" data-lv="3">Lv.3 語境填空</button>
+          <button type="button" class="ladder-btn" data-lv="4">Lv.4 看圖說話</button>
+        </div>
+        <div id="ladder-tip" class="ladder-tip" hidden></div>
+        <div class="mask-row">
+          <span id="lbl-mask" class="control-label">遮字練習：</span>
+          <div id="mask-chips" class="mask-row"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer-info">
+        <div class="footer-btn-group">
+      <a id="link-ot" href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">👤 聯絡楊昀霖職能治療師</a>
+      <a id="link-guide" href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">📘 中風復健懶人包</a>
+    </div>
+    <div class="footer-info-group">
+      <span id="disclaimer-text" class="disclaimer-text">免責聲明：本工具協助日常溝通與復健練習，無法取代專業醫療評估或緊急求助。</span>
+      <span id="voice-note">點選卡片即可發聲</span>
+    </div>
+      </div>
     </div>
   </section>
 
@@ -830,7 +1142,18 @@
         <span id="prev-text" class="btn-text">上一頁</span>
       </button>
 
-      <div id="card-grid" class="card-grid" data-count="2" data-cols="2" data-rows="1"></div>
+      <div class="stage-wrap">
+        <div id="wait-bar" class="wait-bar" hidden>
+          <span class="wait-bar-fill" aria-hidden="true"></span>
+          <span id="wait-bar-text">⏳ 先等 5 秒讓長輩想一下，再點卡片提示</span>
+        </div>
+        <div id="quiz-bar" class="quiz-bar" hidden>
+          <button type="button" id="quiz-play-btn" class="toggle-pill-btn is-active">🔊 播放題目</button>
+          <span id="quiz-status" class="quiz-status">聽聲音，點選對應的圖片</span>
+          <button type="button" id="quiz-next-btn" class="toggle-pill-btn">↻ 換一題</button>
+        </div>
+        <div id="card-grid" class="card-grid" data-count="2" data-cols="2" data-rows="1"></div>
+      </div>
 
       <button type="button" id="next-page-btn" class="side-page-btn" aria-label="下一頁">
         <span class="arrow" id="next-arrow">▶</span>
@@ -839,18 +1162,7 @@
     </div>
   </main>
 
-  <footer>
-    <div class="footer-btn-group">
-      <a id="link-ot" href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">👤 聯絡楊昀霖職能治療師</a>
-      <a id="link-guide" href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">📘 中風復健懶人包</a>
-    </div>
-    <div class="footer-info-group">
-      <span id="disclaimer-text" class="disclaimer-text">免責聲明：本工具協助日常溝通與復健練習，無法取代專業醫療評估或緊急求助。</span>
-      <span id="voice-note">點選卡片即可發聲</span>
-    </div>
-  </footer>
-
-  <script src="data.js"></script>
+<script src="data.js"></script>
   <script>
     (() => {
       'use strict';
@@ -867,14 +1179,12 @@
         layout: 'aphasia_v3_layout_mode',
         uiLang: 'aphasia_v3_ui_lang',
         showSubId: 'aphasia_v3_show_sub_id',
-        textMode: 'aphasia_v3_text_mode',
         favorites: 'aphasia_v3_favorites',
         locked: 'aphasia_v3_settings_locked'
       };
 
       const VALID_PAGE_SIZES = [1, 2, 4, 6, 9];
-      const VALID_LAYOUTS = ['auto', 'horizontal', 'vertical'];
-      const VALID_TEXT_MODES = ['show', 'hint', 'hide'];
+      const VALID_LAYOUTS = ['vertical', 'horizontal', 'overlay'];
 
       const I18N = {
         zh: {
@@ -893,14 +1203,30 @@
           favHeading: n => `⭐ 我的常用收藏（${n}）`,
           resetAll: '↻ 重新洗牌',
           resetCat: '↻ 回到第一頁',
-          layoutAuto: '◧ 排版：自動（左文右圖）',
-          layoutH: '◧ 排版：左文右圖',
           layoutV: '⬓ 排版：上圖下文',
+          layoutH: '◧ 排版：左文右圖',
+          layoutO: '🎬 排版：大圖字幕',
           imgOn: '🖼️ 顯示圖片',
           imgOff: '🔤 純文字模式',
-          txtShow: '👁️ 顯示文字',
-          txtHint: '💡 首字提示',
-          txtHide: '🙈 遮住文字',
+          lblLadder: '示範分級：',
+          lblMask: '遮字練習：',
+          quizBtn: '🎧 聽音選圖',
+          quizPlay: '🔊 播放題目',
+          quizNext: '↻ 換一題',
+          quizPrompt: '聽聲音，點選對應的圖片',
+          quizOk: '✅ 答對了！',
+          quizRetry: '再聽一次看看',
+          waitTip: '⏳ 先等 5 秒讓長輩想一下，再點卡片提示',
+          maskShowAll: '👁️ 全部顯示',
+          maskHideAll: '🙈 全部遮住',
+          maskWordHint: '💡 首字提示',
+          roles: { agent: '主詞', time: '時間', place: '地點', tool: '工具', verb: '動作', object: '對象', state: '狀態', starter: '開頭', target: '關鍵需求' },
+          ladders: {
+            1: { btn: 'Lv.1 看圖跟讀', tip: '💡 家屬引導：先讓長輩看圖、聽慢速示範，再跟著慢慢念一次。' },
+            2: { btn: 'Lv.2 聽音指圖', tip: '💡 家屬引導：按「播放題目」，請長輩不靠文字、聽聲音指出對的圖片。' },
+            3: { btn: 'Lv.3 語境填空', tip: '💡 家屬引導：保留句型線索、遮住關鍵詞，等 5 秒讓長輩接出答案。' },
+            4: { btn: 'Lv.4 看圖說話', tip: '💡 家屬引導：拿掉所有文字線索，請長輩看圖自己說出完整句子。' }
+          },
           rateNormal: '▶️ 正常語速',
           rateSlow: '🐢 慢速停頓 (0.75x)',
           langBtn: '🌐 Bahasa Indonesia',
@@ -948,14 +1274,30 @@
           favHeading: n => `⭐ Favorit Saya (${n})`,
           resetAll: '↻ Acak Ulang',
           resetCat: '↻ Ke Hal 1',
-          layoutAuto: '◧ Tata Letak: Otomatis',
+          layoutV: '⬓ Tata Letak: Atas-Bawah',
           layoutH: '◧ Tata Letak: Teks Kiri',
-          layoutV: '⬓ Tata Letak: Gambar Atas',
+          layoutO: '🎬 Tata Letak: Subtitle',
           imgOn: '🖼️ Tampilkan Gambar',
           imgOff: '🔤 Teks Saja',
-          txtShow: '👁️ Teks: Tampil',
-          txtHint: '💡 Petunjuk Awal',
-          txtHide: '🙈 Sembunyi Teks',
+          lblLadder: 'Tingkat Latihan:',
+          lblMask: 'Tutup Teks:',
+          quizBtn: '🎧 Tebak Gambar',
+          quizPlay: '🔊 Putar Soal',
+          quizNext: '↻ Soal Lain',
+          quizPrompt: 'Dengar suara, ketuk gambar yang tepat',
+          quizOk: '✅ Benar!',
+          quizRetry: 'Coba dengar lagi',
+          waitTip: '⏳ Tunggu 5 detik sebelum membuka jawaban',
+          maskShowAll: '👁️ Tampilkan Semua',
+          maskHideAll: '🙈 Tutup Semua',
+          maskWordHint: '💡 Huruf Awal',
+          roles: { agent: 'Subjek', time: 'Waktu', place: 'Tempat', tool: 'Alat', verb: 'Kata Kerja', object: 'Objek', state: 'Kondisi', starter: 'Awalan', target: 'Inti' },
+          ladders: {
+            1: { btn: 'Lv.1 Ikuti Baca', tip: '💡 Panduan: Lihat gambar, dengar suara pelan, lalu tirukan perlahan.' },
+            2: { btn: 'Lv.2 Tunjuk Gambar', tip: '💡 Panduan: Putar suara soal, minta pasien menunjuk gambar yang sesuai.' },
+            3: { btn: 'Lv.3 Lengkapi Kalimat', tip: '💡 Panduan: Sebagian kata ditutup; beri waktu 5 detik sebelum membantu.' },
+            4: { btn: 'Lv.4 Bicara Mandiri', tip: '💡 Panduan: Semua teks ditutup; minta pasien berbicara dari gambar saja.' }
+          },
           rateNormal: '▶️ Kecepatan Normal',
           rateSlow: '🐢 Pelan + Jeda (0.75x)',
           langBtn: '🌐 繁體中文',
@@ -1006,15 +1348,18 @@
       let commPersona = loadPref(STORAGE_KEYS.persona, 'male') === 'female' ? 'female' : 'male';
       let speechRate = parseFloat(loadPref(STORAGE_KEYS.rate, '1')) < 1 ? 0.75 : 1;
       let layoutMode = (() => {
-        const v = loadPref(STORAGE_KEYS.layout, 'auto');
-        return VALID_LAYOUTS.includes(v) ? v : 'auto';
+        const v = loadPref(STORAGE_KEYS.layout, 'vertical');
+        return VALID_LAYOUTS.includes(v) ? v : 'vertical';
       })();
       let uiLang = loadPref(STORAGE_KEYS.uiLang, 'zh') === 'id' ? 'id' : 'zh';
       let showSubId = loadPref(STORAGE_KEYS.showSubId, 'false') === 'true';
-      let textMode = (() => {
-        const v = loadPref(STORAGE_KEYS.textMode, 'show');
-        return VALID_TEXT_MODES.includes(v) ? v : 'show';
-      })();
+      let fullHide = false;
+      let wordHint = false;
+      let maskedRoles = new Set();
+      let activeLadder = null;
+      let listenQuiz = false;
+      let quizTargetId = null;
+      let waitTimer = null;
       let favorites = (() => {
         try {
           const arr = JSON.parse(loadPref(STORAGE_KEYS.favorites, '[]'));
@@ -1175,13 +1520,7 @@
 
       function shouldUseHorizontalCard() {
         if (!showImage) return false;
-        if (perPage > 2) return false;
-        if (layoutMode === 'vertical') return false;
-        const isLandscape = window.innerWidth >= window.innerHeight * 1.05;
-        if (layoutMode === 'horizontal') return window.innerWidth >= 680;
-        // auto: 1張在橫屏/寬螢幕用左文右圖；2張在較寬桌面 (>=1024) 也用左文右圖
-        if (perPage === 1) return isLandscape && window.innerWidth >= 700;
-        return isLandscape && window.innerWidth >= 1024;
+        return layoutMode === 'horizontal';
       }
 
       function applyGridDimensions() {
@@ -1190,6 +1529,7 @@
         grid.setAttribute('data-count', String(perPage));
         grid.setAttribute('data-cols', String(cols));
         grid.setAttribute('data-rows', String(rows));
+        grid.classList.toggle('overlay-text', !!(layoutMode === 'overlay' && showImage));
         const useH = shouldUseHorizontalCard();
         grid.querySelectorAll('.rehab-card:not(.text-only)').forEach(c => {
           c.classList.toggle('layout-horizontal', useH);
@@ -1203,16 +1543,117 @@
         return (currentTier === 'comm' && commPersona === 'female' && item.textIdFemale) ? item.textIdFemale : item.textId;
       }
 
-      function maskText(text) {
-        if (textMode === 'show') return text;
-        if (textMode === 'hide') return '• • •';
-        // hint: 只顯示首字，其餘國字/英數轉為 ○
-        let firstDone = false;
-        return Array.from(text).map(ch => {
-          if (/[，。？！、\s]/.test(ch)) return ch;
-          if (!firstDone) { firstDone = true; return ch; }
-          return '○';
+      function isAnyMaskActive() {
+        return fullHide || wordHint || maskedRoles.size > 0;
+      }
+
+      function resetMasksOnSwitch() {
+        fullHide = false;
+        wordHint = false;
+        maskedRoles.clear();
+        activeLadder = null;
+      }
+
+      function getAvailableRolesForPool(pool) {
+        if (currentTier === 'word') return [];
+        const order = currentTier === 'structure'
+          ? ['agent', 'time', 'place', 'tool', 'verb', 'object', 'state']
+          : ['starter', 'verb', 'target'];
+        const found = new Set();
+        pool.forEach(it => {
+          if (Array.isArray(it.slots)) {
+            it.slots.forEach(s => { if (s.role !== 'func') found.add(s.role); });
+          }
+        });
+        return order.filter(r => found.has(r));
+      }
+
+      function maskItemText(item) {
+        const text = getItemText(item);
+        if (fullHide) return '• • •';
+        if (currentTier === 'word') {
+          if (!wordHint) return text;
+          let firstDone = false;
+          return Array.from(text).map(ch => {
+            if (/[，。？！、\s]/.test(ch)) return ch;
+            if (!firstDone) { firstDone = true; return ch; }
+            return '○';
+          }).join('');
+        }
+        if (maskedRoles.size === 0) return text;
+        if (!Array.isArray(item.slots) || !item.slots.length) return '• • •';
+        let anyMasked = false;
+        const out = item.slots.map(s => {
+          if (s.role !== 'func' && maskedRoles.has(s.role)) {
+            anyMasked = true;
+            return '○'.repeat(Math.max(1, Array.from(s.text).length));
+          }
+          return s.text;
         }).join('');
+        return anyMasked ? out : text;
+      }
+
+      function renderMaskChips() {
+        const wrap = $('mask-chips');
+        wrap.replaceChildren();
+        const tr = t();
+
+        const showBtn = document.createElement('button');
+        showBtn.type = 'button';
+        showBtn.className = 'mask-chip is-reset' + (!isAnyMaskActive() ? ' is-active' : '');
+        showBtn.textContent = tr.maskShowAll;
+        showBtn.onclick = () => {
+          resetMasksOnSwitch();
+          syncControlUI();
+          renderStage();
+        };
+        wrap.append(showBtn);
+
+        if (currentTier === 'word') {
+          const hBtn = document.createElement('button');
+          hBtn.type = 'button';
+          hBtn.className = 'mask-chip' + (wordHint ? ' is-active' : '');
+          hBtn.textContent = tr.maskWordHint;
+          hBtn.onclick = () => {
+            fullHide = false;
+            wordHint = !wordHint;
+            activeLadder = null;
+            syncControlUI();
+            renderStage();
+          };
+          wrap.append(hBtn);
+        } else {
+          const roles = getAvailableRolesForPool(getActivePool());
+          roles.forEach(role => {
+            const rBtn = document.createElement('button');
+            rBtn.type = 'button';
+            rBtn.className = 'mask-chip' + (!fullHide && maskedRoles.has(role) ? ' is-active' : '');
+            rBtn.textContent = tr.roles[role] || role;
+            rBtn.onclick = () => {
+              fullHide = false;
+              activeLadder = null;
+              if (maskedRoles.has(role)) maskedRoles.delete(role);
+              else maskedRoles.add(role);
+              syncControlUI();
+              renderStage();
+            };
+            wrap.append(rBtn);
+          });
+        }
+
+        const hideBtn = document.createElement('button');
+        hideBtn.type = 'button';
+        hideBtn.className = 'mask-chip' + (fullHide ? ' is-active' : '');
+        hideBtn.textContent = tr.maskHideAll;
+        hideBtn.onclick = () => {
+          fullHide = !fullHide;
+          wordHint = false;
+          if (fullHide) maskedRoles.clear();
+          activeLadder = null;
+          syncControlUI();
+          renderStage();
+        };
+        wrap.append(hideBtn);
       }
 
       // ==================== 同步控制列與多語系 UI ====================
@@ -1252,7 +1693,6 @@
         $('lbl-tier').textContent = tr.lblTier;
         $('lbl-category').textContent = tr.lblCat;
         $('lbl-perpage').textContent = tr.lblPerPage;
-        $('stop').textContent = tr.stop;
         $('prev-text').textContent = tr.prevPage;
         $('custom-input').placeholder = tr.customPlaceholder;
         $('play-custom-btn').textContent = tr.playCustom;
@@ -1263,6 +1703,7 @@
         const ctrlBtn = $('control-toggle');
         const isOpen = !$('control-drawer').hidden;
         ctrlBtn.classList.toggle('is-locked', settingsLocked);
+        document.body.classList.toggle('is-locked', settingsLocked);
         $('control-toggle-label').textContent = settingsLocked
           ? tr.ctrlLocked
           : (isOpen ? tr.ctrlClose : tr.ctrlOpen);
@@ -1277,7 +1718,7 @@
         });
 
         const layoutBtn = $('toggle-layout-btn');
-        layoutBtn.textContent = layoutMode === 'auto' ? tr.layoutAuto : (layoutMode === 'horizontal' ? tr.layoutH : tr.layoutV);
+        layoutBtn.textContent = layoutMode === 'overlay' ? tr.layoutO : (layoutMode === 'horizontal' ? tr.layoutH : tr.layoutV);
         layoutBtn.classList.toggle('is-active', layoutMode !== 'vertical');
 
         const imgBtn = $('toggle-image-btn');
@@ -1285,9 +1726,30 @@
         imgBtn.setAttribute('aria-pressed', String(showImage));
         imgBtn.textContent = showImage ? tr.imgOn : tr.imgOff;
 
-        const txtBtn = $('toggle-textmode-btn');
-        txtBtn.textContent = textMode === 'show' ? tr.txtShow : (textMode === 'hint' ? tr.txtHint : tr.txtHide);
-        txtBtn.classList.toggle('is-warn', textMode !== 'show');
+        const qBtn = $('toggle-quiz-btn');
+        qBtn.textContent = tr.quizBtn;
+        qBtn.classList.toggle('is-active', listenQuiz);
+        qBtn.setAttribute('aria-pressed', String(listenQuiz));
+
+        $('lbl-ladder').textContent = tr.lblLadder;
+        $('lbl-mask').textContent = tr.lblMask;
+        $('quiz-play-btn').textContent = tr.quizPlay;
+        $('quiz-next-btn').textContent = tr.quizNext;
+        $('wait-bar-text').textContent = tr.waitTip;
+
+        document.querySelectorAll('.ladder-btn').forEach(btn => {
+          const lv = parseInt(btn.getAttribute('data-lv'), 10);
+          btn.textContent = tr.ladders[lv].btn;
+          btn.classList.toggle('is-active', activeLadder === lv);
+        });
+        const tipEl = $('ladder-tip');
+        if (activeLadder && tr.ladders[activeLadder]) {
+          tipEl.textContent = tr.ladders[activeLadder].tip;
+          tipEl.hidden = false;
+        } else {
+          tipEl.hidden = true;
+        }
+        renderMaskChips();
 
         const rateBtn = $('toggle-rate-btn');
         const isSlow = speechRate < 1;
@@ -1446,21 +1908,22 @@
           const textCol = document.createElement('div');
           textCol.className = 'text-col';
 
+          const maskedNow = isAnyMaskActive();
           const label = document.createElement('span');
           label.className = 'label';
-          label.textContent = maskText(getItemText(item));
+          label.textContent = maskItemText(item);
           textCol.append(label);
 
           let subLabel = null;
           if (showSubId && getItemTextId(item)) {
             subLabel = document.createElement('span');
             subLabel.className = 'sub-label';
-            subLabel.textContent = textMode === 'hide' ? '' : getItemTextId(item);
+            subLabel.textContent = fullHide ? '' : getItemTextId(item);
             textCol.append(subLabel);
           }
 
           let cueBadge = null;
-          if (textMode !== 'show') {
+          if (maskedNow && !listenQuiz) {
             cueBadge = document.createElement('span');
             cueBadge.className = 'cue-hint';
             cueBadge.textContent = tr.cueTapHint;
@@ -1474,7 +1937,25 @@
               e.preventDefault();
               return;
             }
-            if (textMode !== 'show') {
+            if (listenQuiz && quizTargetId) {
+              if (item.id === quizTargetId) {
+                card.classList.remove('quiz-wrong');
+                card.classList.add('quiz-correct');
+                label.textContent = getItemText(item);
+                if (subLabel && getItemTextId(item)) subLabel.textContent = getItemTextId(item);
+                const qs = $('quiz-status');
+                qs.textContent = tr.quizOk;
+                qs.className = 'quiz-status is-ok';
+                speak(getItemText(item), card, item.id);
+              } else {
+                card.classList.add('quiz-wrong');
+                const qs = $('quiz-status');
+                qs.textContent = tr.quizRetry;
+                qs.className = 'quiz-status is-retry';
+              }
+              return;
+            }
+            if (maskedNow) {
               label.textContent = getItemText(item);
               if (subLabel && getItemTextId(item)) subLabel.textContent = getItemTextId(item);
               if (cueBadge) cueBadge.remove();
@@ -1484,6 +1965,30 @@
 
           grid.append(card);
         });
+
+        const quizBar = $('quiz-bar');
+        const waitBar = $('wait-bar');
+        clearTimeout(waitTimer);
+        waitBar.classList.remove('running');
+        if (listenQuiz && pageItems.length > 0) {
+          const pick = pageItems[Math.floor(Math.random() * pageItems.length)];
+          quizTargetId = pick.id;
+          quizBar.hidden = false;
+          waitBar.hidden = true;
+          const qs = $('quiz-status');
+          qs.textContent = tr.quizPrompt;
+          qs.className = 'quiz-status';
+        } else {
+          quizTargetId = null;
+          quizBar.hidden = true;
+          if (isAnyMaskActive() && pageItems.length > 0) {
+            waitBar.hidden = false;
+            void waitBar.offsetWidth;
+            waitBar.classList.add('running');
+          } else {
+            waitBar.hidden = true;
+          }
+        }
 
         applyGridDimensions();
 
@@ -1677,13 +2182,78 @@
         renderStage();
       };
 
-      $('toggle-textmode-btn').onclick = () => {
-        const idx = VALID_TEXT_MODES.indexOf(textMode);
-        textMode = VALID_TEXT_MODES[(idx + 1) % VALID_TEXT_MODES.length];
-        savePref(STORAGE_KEYS.textMode, textMode);
+      $('toggle-quiz-btn').onclick = () => {
+        listenQuiz = !listenQuiz;
+        if (listenQuiz) {
+          fullHide = true;
+          wordHint = false;
+          maskedRoles.clear();
+          if (perPage < 2) { perPage = 4; savePref(STORAGE_KEYS.perPage, perPage); }
+        } else {
+          activeLadder = null;
+        }
         syncControlUI();
         renderStage();
       };
+
+      $('quiz-play-btn').onclick = () => {
+        if (!quizTargetId) return;
+        const item = getActivePool().find(x => x.id === quizTargetId);
+        if (item) speak(getItemText(item), null, null);
+      };
+
+      $('quiz-next-btn').onclick = () => {
+        const grid = $('card-grid');
+        grid.querySelectorAll('.rehab-card').forEach(c => c.classList.remove('quiz-wrong', 'quiz-correct'));
+        renderStage();
+        if (quizTargetId) {
+          const item = getActivePool().find(x => x.id === quizTargetId);
+          if (item) speak(getItemText(item), null, null);
+        }
+      };
+
+      document.querySelectorAll('.ladder-btn').forEach(btn => {
+        btn.onclick = () => {
+          const lv = parseInt(btn.getAttribute('data-lv'), 10);
+          activeLadder = lv;
+          showImage = true;
+          savePref(STORAGE_KEYS.showImage, true);
+          maskedRoles.clear();
+          wordHint = false;
+          fullHide = false;
+          listenQuiz = false;
+
+          if (lv === 1) {
+            perPage = 2;
+            speechRate = 0.75;
+          } else if (lv === 2) {
+            perPage = 4;
+            speechRate = 0.75;
+            fullHide = true;
+            listenQuiz = true;
+          } else if (lv === 3) {
+            perPage = 2;
+            speechRate = 1;
+            if (currentTier === 'word') wordHint = true;
+            else if (currentTier === 'structure') {
+              const avail = getAvailableRolesForPool(getActivePool());
+              if (avail.includes('object')) maskedRoles.add('object');
+              else if (avail.includes('state')) maskedRoles.add('state');
+              else if (avail.includes('verb')) maskedRoles.add('verb');
+            } else {
+              maskedRoles.add('target');
+            }
+          } else if (lv === 4) {
+            perPage = 2;
+            speechRate = 1;
+            fullHide = true;
+          }
+          savePref(STORAGE_KEYS.perPage, perPage);
+          savePref(STORAGE_KEYS.rate, speechRate);
+          syncControlUI();
+          renderStage();
+        };
+      });
 
       $('toggle-rate-btn').onclick = () => {
         speechRate = speechRate === 1 ? 0.75 : 1;
@@ -1744,10 +2314,6 @@
 
       $('prev-page-btn').onclick = goPrevPage;
       $('next-page-btn').onclick = goNextPage;
-      $('stop').onclick = () => {
-        stop();
-        $('status').textContent = t().stopped;
-      };
 
       document.addEventListener('keydown', e => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
