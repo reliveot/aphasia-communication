@@ -1,23 +1,10 @@
-# 失語症復健與生活溝通工具 V2.1（Phase 3 臨床觸控與多卡版面正式版）
+# 失語症復健與生活溝通工具 V3.3（GitHub Pages 部署包）
 
-## 1. 正式版檔案與目錄結構
-```text
-aphasia_v2_1_project/
-├── index.html                  # 主網頁（純 HTML/CSS/JS，支援一般模式滿版觸控與 1/2/4/6/9 每頁卡片切換）
-├── data.js                     # 前端載入之 V2.1 正式資料檔（window.APP_DATA）
-├── data.json                   # 標準 JSON 格式之 V2.1 正式資料檔（供腳本與維護工具使用）
-├── images/
-│   ├── words/                  # 單詞練習獨立 WebP 圖檔（IMG_W001.webp ~ IMG_W100.webp，共 100 張，512x512）
-│   ├── sentences/              # 句子練習與生活溝通共用 WebP 圖檔（IMG_S001.webp ~ IMG_S100.webp，共 100 張，512x512）
-│   └── communication/          # 僅用於生活溝通之獨立 WebP 圖檔（IMG_C029.webp ~ IMG_C125.webp，共 18 張，512x512）
-└── scripts/
-    ├── export_v2_1_data.py     # 從 V2.1 修正版 Excel 自動匯出 data.json / data.js 之工具
-    └── crop_batch_images.py    # 九宮格 (3x3)／四宮格 (2x2) 自動裁切並輸出 512x512 WebP 工具
-```
-
-## 2. Phase 3 介面與操作流程更新重點
-- **一般模式即充分利用可視空間**：縮小頂部標題、品牌列、工具列與上下邊距，無須進入全螢幕即可獲得大面積圖片與文字觸控區；同時保留「全螢幕」選用按鈕（全螢幕時自動收起頁尾）。
-- **每頁顯示選項數量（1、2、4、6、9 個）**：預設每頁 2 個，可於頂部工具列或「設定 ▾」即時切換並自動記憶於瀏覽器 `localStorage`。依螢幕直橫比例自動排列（1 個單一大卡、2 個左右或上下、4 個 2×2、6 個 3×2 或 2×3、9 個 3×3），確保圖片不變形、文字不截斷。
-- **「全部練習」置頂與不重複隨機洗牌**：單詞練習第一項固定為「全部練習（100 詞）」、句子練習第一項固定為「全部練習（100 句）」，預設直接進入全部練習並進行 Fisher-Yates 洗牌，同一輪內不重複、上一頁／下一頁順序穩定，切換每頁數量時自動保留目前題目進度。
-- **完全移除開發測試標籤與入口**：移除所有 Pilot／測試圖預覽文字與篩選限制，全站 218 張正式 WebP 圖檔全數正常載入。
-- **延伸資源頁尾**：於一般模式頁尾提供「聯絡楊昀霖職能治療師」與「中風復健懶人包」連結，全螢幕時自動隱藏。
+## 上傳 GitHub Pages 步驟
+1. 將你原本雲端 `02_web_app/images/` 內的以下三個資料夾，複製放進本資料夾的 `images/` 底下：
+   - `images/words/`（160 張基礎單詞）
+   - `images/structures/`（140 張語言結構）
+   - `images/comm_male/`（300 張中年男性）
+   （`images/comm_female/` 的 300 張中年女性圖卡已內附於本包中）
+2. 將本資料夾內的所有檔案與 `images/` 資料夾一併上傳到 GitHub Repository 根目錄。
+3. 到 GitHub Repository 的 **Settings → Pages → Build and deployment**，選擇 `Deploy from a branch`（`main` / `/ (root)`）並儲存，即可取得公開網址使用！

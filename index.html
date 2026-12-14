@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#176354">
-  <title>失語症復健與生活溝通工具 V2.1｜吱吱復健</title>
+  <link rel="manifest" href="manifest.json">
+  <title>失語症復健與生活溝通工具 V3.3｜吱吱復健</title>
   <style>
     :root {
       font-family: system-ui, -apple-system, "Microsoft JhengHei", "PingFang TC", sans-serif;
@@ -30,131 +31,207 @@
       background: #f4f6f2;
       overflow-x: hidden;
     }
-    button, select, textarea {
+    button, select, textarea, input {
       font: inherit;
     }
     button {
       cursor: pointer;
       touch-action: manipulation;
     }
-    button:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+    button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible {
       outline: 3px solid #bc6314;
       outline-offset: 2px;
     }
 
-    /* ==================== 頂部緊湊導覽與工具列 ==================== */
-    .top-bar {
+    /* ==================== 極簡頂部狀態列 ==================== */
+    .minimal-header {
       background: #ffffff;
-      border-bottom: 1px solid #cad9ce;
+      border-bottom: 1px solid #d5e2d8;
       padding: 6px 12px;
-      box-shadow: 0 2px 8px rgba(18, 50, 35, 0.05);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      flex-shrink: 0;
-    }
-    .top-row-1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-      max-width: 1440px;
-      margin: 0 auto;
+      flex-shrink: 0;
+      z-index: 30;
     }
-    .brand-title-group {
+    .header-left {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
+      min-width: 0;
       flex-wrap: wrap;
     }
-    .app-title {
-      font-size: clamp(17px, 2.2vw, 20px);
+    .mode-badge {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #176354;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .current-title {
+      font-size: clamp(16px, 2vw, 20px);
       font-weight: 800;
       color: #17382f;
       margin: 0;
-      letter-spacing: 0.01em;
-    }
-    .brand-tag {
-      font-size: 13px;
-      font-weight: 650;
-      color: #4e675a;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .mode-switch {
-      display: inline-flex;
-      background: #e3ece6;
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid #cad9ce;
-      gap: 3px;
-    }
-    .mode-switch button {
-      min-height: 36px;
-      padding: 4px 12px;
-      border: 0;
-      border-radius: 7px;
-      background: transparent;
-      color: #163f33;
-      font-size: 16px;
+    .progress-pill {
+      font-size: 14px;
       font-weight: 750;
+      color: #496558;
       white-space: nowrap;
-    }
-    .mode-switch button[aria-selected="true"] {
-      background: #176354;
-      color: #ffffff;
     }
 
-    .top-row-2 {
+    .header-right {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
-      max-width: 1440px;
-      margin: 6px auto 0;
+      flex-shrink: 0;
     }
-    .nav-btn {
-      min-height: 40px;
-      border: 1px solid #aec5b8;
-      border-radius: 9px;
-      background: #edf4ee;
-      color: #163f33;
-      font-size: 16px;
-      font-weight: 750;
-      padding: 5px 11px;
+    .status-toast {
+      font-size: 13px;
+      color: #3f584b;
+      max-width: 220px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .nav-btn.active-primary {
-      background: #176354;
-      color: #ffffff;
+    .mini-btn {
+      min-height: 38px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1.5px solid #aec5b8;
+      background: #f4f8f5;
+      color: #163f33;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .mini-btn:hover {
+      background: #e3efe6;
       border-color: #176354;
     }
+    .mini-btn.control-trigger {
+      background: #176354;
+      border-color: #176354;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(23, 99, 84, 0.22);
+    }
+    .mini-btn.control-trigger[aria-expanded="true"] {
+      background: #bc6314;
+      border-color: #bc6314;
+    }
+    .mini-btn.control-trigger.is-locked {
+      background: #53665d;
+      border-color: #53665d;
+    }
+    .unlock-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(188, 99, 20, 0.55);
+      pointer-events: none;
+      transition: none;
+    }
+    .mini-btn.control-trigger.holding .unlock-progress {
+      width: 100%;
+      transition: width 1.1s linear;
+    }
 
-    /* 每頁顯示選項數量快速切換器（復健與生活溝通共用） */
+    /* ==================== 喚出式控制面板 ==================== */
+    .control-drawer {
+      background: #e9f2eb;
+      border-bottom: 1.5px solid #bdd0c2;
+      padding: 10px 12px;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 6px rgba(18, 50, 35, 0.04);
+    }
+    .control-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .control-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .control-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #365043;
+      white-space: nowrap;
+    }
+
+    .tier-switch {
+      display: inline-flex;
+      background: #d6e4da;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .tier-btn {
+      min-height: 36px;
+      padding: 4px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #163f33;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tier-btn[aria-selected="true"] {
+      background: #176354;
+      color: #ffffff;
+    }
+
+    .ctrl-select {
+      min-height: 38px;
+      border: 1.5px solid #9ab5a6;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #17382f;
+      font-size: 15px;
+      font-weight: 750;
+      padding: 4px 10px;
+      max-width: 100%;
+    }
+
     .per-page-group {
       display: inline-flex;
       align-items: center;
-      background: #eef4ef;
-      border: 1px solid #bdd0c2;
+      background: #ffffff;
+      border: 1.5px solid #9ab5a6;
       border-radius: 9px;
       padding: 2px 4px;
       gap: 2px;
     }
-    .per-page-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #3f584b;
-      padding: 0 5px;
-      white-space: nowrap;
-    }
     .per-page-btn {
-      min-width: 34px;
-      min-height: 34px;
+      min-width: 32px;
+      min-height: 32px;
       border: 0;
       border-radius: 6px;
       background: transparent;
       color: #17382f;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       padding: 2px 6px;
     }
@@ -163,157 +240,47 @@
       color: #ffffff;
     }
 
-    .right-tools {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .status-pill {
-      font-size: 14px;
-      color: #365043;
-      max-width: 240px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    #stop {
-      border: 1px solid #c0cfc4;
-      border-radius: 8px;
-      background: #ffffff;
-      padding: 4px 10px;
+    .toggle-pill-btn {
       min-height: 38px;
-      color: #354c3f;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    /* ==================== 折疊抽屜面板（主題／分類／設定／自訂輸入） ==================== */
-    .drawer-wrap {
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 10px;
-      flex-shrink: 0;
-    }
-    .drawer-panel {
-      background: #e7f0e8;
-      border-radius: 12px;
-      padding: 10px;
-      margin-top: 6px;
-      border: 1px solid #bdd0c1;
-      max-height: 58dvh;
-      overflow-y: auto;
-    }
-    .panel-grid:not([hidden]) {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 8px;
-    }
-    .panel-grid button {
-      background: #ffffff;
-      border: 1px solid #b7cbbd;
+      padding: 5px 12px;
       border-radius: 9px;
-      min-height: 50px;
-      padding: 8px 12px;
-      font-size: 17px;
-      text-align: left;
-      color: #183f30;
-      font-weight: 750;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .panel-grid button span.badge {
-      font-size: 13px;
-      color: #496558;
-      font-weight: 650;
-      white-space: nowrap;
-      background: #eef4ef;
-      padding: 2px 7px;
-      border-radius: 99px;
-    }
-    .panel-grid button[aria-current="true"] {
-      border: 3px solid #176354;
-      background: #d9edc9;
-    }
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-    }
-    .setting-field {
-      background: #ffffff;
-      border: 1px solid #b9cdbd;
-      border-radius: 9px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .setting-field label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #496558;
-    }
-    .setting-field select {
-      min-height: 40px;
-      border: 1px solid #aec5b8;
-      border-radius: 7px;
-      background: #ffffff;
-      padding: 4px 8px;
-      font-size: 16px;
-      color: #17382f;
-      font-weight: 700;
-    }
-
-    /* 手動輸入文字抽屜（生活溝通選用） */
-    .custom-speech-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .custom-speech-row {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-      flex-wrap: wrap;
-    }
-    .custom-speech-row textarea {
-      flex: 1;
-      min-width: 220px;
-      border: 2px solid #afc3b2;
-      border-radius: 10px;
-      padding: 8px 12px;
-      background: #ffffff;
-      font-size: 19px;
-      color: #18392d;
-      resize: vertical;
-    }
-    .custom-speech-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .custom-speech-actions button {
-      min-height: 44px;
-      border: 1px solid #aec5b8;
-      border-radius: 10px;
-      padding: 8px 16px;
-      font-size: 16px;
+      border: 1.5px solid #9ab5a6;
       background: #ffffff;
       color: #163f33;
-      font-weight: 750;
+      font-size: 14px;
+      font-weight: 800;
       white-space: nowrap;
     }
-    #play-custom {
+    .toggle-pill-btn.is-active {
       background: #176354;
       color: #ffffff;
       border-color: #176354;
     }
+    .toggle-pill-btn.is-warn {
+      background: #bc6314;
+      color: #ffffff;
+      border-color: #bc6314;
+    }
 
-    /* ==================== 主內容區（自動撐滿可視空間且不擠壓頁尾） ==================== */
+    .custom-say-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .custom-say-row input {
+      flex: 1;
+      min-height: 38px;
+      border: 1.5px solid #9ab5a6;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #17382f;
+    }
+
+    /* ==================== 主舞台區 ==================== */
     main {
       flex: 1;
       display: flex;
@@ -321,72 +288,10 @@
       max-width: 1440px;
       width: 100%;
       margin: 0 auto;
-      padding: 6px 10px 6px;
+      padding: 8px 10px;
       min-height: 0;
     }
 
-    .mode-section:not([hidden]) {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .section-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px 6px;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-    }
-    .section-heading-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .section-heading {
-      font-size: clamp(16px, 2vw, 20px);
-      font-weight: 800;
-      margin: 0;
-      color: #17382f;
-    }
-    .shuffle-tag {
-      font-size: 12px;
-      font-weight: 750;
-      color: #176354;
-      background: #d9edc9;
-      border: 1px solid #a8cc90;
-      padding: 2px 8px;
-      border-radius: 99px;
-    }
-    .swipe-hint {
-      font-size: 12px;
-      font-weight: 650;
-      color: #5b7265;
-    }
-    .progress-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 15px;
-      font-weight: 750;
-      color: #3f584b;
-    }
-    .reshuffle-inline-btn {
-      min-height: 32px;
-      padding: 3px 10px;
-      border: 1px solid #8eb09c;
-      border-radius: 7px;
-      background: #ffffff;
-      color: #176354;
-      font-size: 14px;
-      font-weight: 750;
-    }
-
-    /* ==================== 方案 A：左右兩側直立大翻頁按鈕 + 中央自適應字卡舞台 ==================== */
     .stage-container {
       flex: 1;
       display: flex;
@@ -394,14 +299,12 @@
       gap: 10px;
       min-height: 0;
       width: 100%;
-      height: calc(100dvh - 178px);
-      max-height: 860px;
       user-select: none;
       -webkit-user-select: none;
     }
 
     .side-page-btn {
-      width: clamp(58px, 6.8vw, 92px);
+      width: clamp(56px, 6.5vw, 88px);
       flex-shrink: 0;
       border: 2px solid #9ab5a6;
       border-radius: 16px;
@@ -428,6 +331,14 @@
       letter-spacing: 0.14em;
       line-height: 1.2;
     }
+    html[lang="id"] .side-page-btn .btn-text {
+      writing-mode: horizontal-tb;
+      text-orientation: mixed;
+      letter-spacing: 0;
+      font-size: clamp(11px, 1.1vw, 13px);
+      text-align: center;
+      word-break: break-word;
+    }
     .side-page-btn:hover:not(:disabled) {
       background: #dfece2;
       border-color: #176354;
@@ -437,7 +348,7 @@
       transform: scale(0.98);
     }
     .side-page-btn:disabled {
-      opacity: 0.35;
+      opacity: 0.32;
       cursor: not-allowed;
       box-shadow: none;
     }
@@ -446,12 +357,8 @@
       color: #ffffff;
       border-color: #bc6314;
     }
-    .side-page-btn.restart-highlight:hover:not(:disabled) {
-      background: #a3540f;
-      border-color: #a3540f;
-    }
 
-    /* 動態多卡網格（復健與生活溝通完全共用同一套自適應網格） */
+    /* 動態多卡網格 */
     .card-grid {
       flex: 1;
       display: grid;
@@ -467,7 +374,7 @@
     .card-grid[data-cols="1"][data-rows="1"] {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: minmax(0, 1fr);
-      max-width: 880px;
+      max-width: 1180px;
       margin: 0 auto;
     }
     .card-grid[data-cols="2"][data-rows="1"] {
@@ -517,6 +424,45 @@
       position: relative;
       transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
     }
+
+    /* 收藏星號按鈕 */
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 99px;
+      border: 1.5px solid #d5e2d8;
+      background: rgba(255, 255, 255, 0.92);
+      color: #889b90;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      transition: transform 0.1s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .fav-btn:hover {
+      transform: scale(1.08);
+      border-color: #d97706;
+    }
+    .fav-btn.is-fav {
+      color: #d97706;
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .card-grid[data-count="6"] .fav-btn,
+    .card-grid[data-count="9"] .fav-btn {
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      top: 5px;
+      right: 5px;
+    }
+
     .rehab-card .img-box {
       flex: 1;
       min-height: 0;
@@ -526,7 +472,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 4px;
+      padding: 6px;
       pointer-events: none;
     }
     .rehab-card img {
@@ -536,85 +482,189 @@
       object-fit: contain;
       pointer-events: none;
     }
-    .rehab-card .label {
-      font-weight: 800;
-      line-height: 1.25;
-      padding: 8px 10px;
+
+    .rehab-card .text-col {
       background: #ffffff;
       border-top: 1px solid #e6eee8;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      gap: 3px;
+      padding: 8px 10px;
       pointer-events: none;
       flex-shrink: 0;
       min-height: 44px;
     }
-
-    /* 依每頁張數自動調整字級，避免文字截斷並保持高辨識度 */
-    .card-grid[data-count="1"] .rehab-card .label {
-      font-size: clamp(28px, 4.2vw, 42px);
-      padding: 14px 18px;
-      min-height: 70px;
+    .rehab-card .label {
+      font-weight: 800;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
-    .card-grid[data-count="2"] .rehab-card .label {
-      font-size: clamp(22px, 3vw, 32px);
+    .rehab-card .sub-label {
+      font-size: clamp(12px, 1.35vw, 17px);
+      font-weight: 650;
+      color: #4a6b5d;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .rehab-card .cue-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: #bc6314;
+      background: #fef3c7;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-top: 2px;
+    }
+
+    /* 橫向大圖排版：左文右圖 */
+    .rehab-card.layout-horizontal {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .rehab-card.layout-horizontal .text-col {
+      order: 1;
+      flex: 0 0 37%;
+      min-width: 0;
+      border-top: 0;
+      border-right: 1.5px solid #e6eee8;
+      padding: 18px 20px;
+      justify-content: center;
+      text-align: center;
+    }
+    .rehab-card.layout-horizontal .img-box {
+      order: 2;
+      flex: 1 1 63%;
+      width: auto;
+      height: 100%;
+      padding: 10px;
+    }
+    .card-grid[data-count="1"] .rehab-card.layout-horizontal .label {
+      font-size: clamp(32px, 4.4vw, 56px);
+      line-height: 1.22;
+    }
+    .card-grid[data-count="1"] .rehab-card.layout-horizontal .sub-label {
+      font-size: clamp(16px, 2vw, 24px);
+      margin-top: 6px;
+    }
+    .card-grid[data-count="2"] .rehab-card.layout-horizontal .label {
+      font-size: clamp(22px, 2.7vw, 34px);
+    }
+
+    .card-grid[data-count="1"] .rehab-card:not(.layout-horizontal) .text-col {
+      padding: 14px 18px;
+      min-height: 72px;
+    }
+    .card-grid[data-count="1"] .rehab-card:not(.layout-horizontal) .label {
+      font-size: clamp(28px, 4.2vw, 44px);
+    }
+    .card-grid[data-count="2"] .rehab-card:not(.layout-horizontal) .text-col {
       padding: 10px 12px;
       min-height: 56px;
     }
-    .card-grid[data-count="4"] .rehab-card .label {
-      font-size: clamp(18px, 2.3vw, 26px);
+    .card-grid[data-count="2"] .rehab-card:not(.layout-horizontal) .label {
+      font-size: clamp(22px, 3vw, 32px);
+    }
+    .card-grid[data-count="4"] .rehab-card .text-col {
       padding: 8px 10px;
       min-height: 46px;
     }
-    .card-grid[data-count="6"] .rehab-card .label {
-      font-size: clamp(16px, 1.9vw, 22px);
+    .card-grid[data-count="4"] .rehab-card .label {
+      font-size: clamp(18px, 2.3vw, 26px);
+    }
+    .card-grid[data-count="6"] .rehab-card .text-col {
       padding: 6px 8px;
       min-height: 40px;
     }
-    .card-grid[data-count="9"] .rehab-card .label {
-      font-size: clamp(14px, 1.6vw, 20px);
+    .card-grid[data-count="6"] .rehab-card .label {
+      font-size: clamp(16px, 1.9vw, 22px);
+    }
+    .card-grid[data-count="9"] .rehab-card .text-col {
       padding: 4px 6px;
       min-height: 34px;
+    }
+    .card-grid[data-count="9"] .rehab-card .label {
+      font-size: clamp(14px, 1.6vw, 20px);
       line-height: 1.18;
     }
 
+    /* 純文字卡片 */
     .rehab-card.text-only {
       background: #fafff9;
       justify-content: center;
+      flex-direction: column !important;
     }
     .rehab-card.text-only .img-box {
       display: none !important;
     }
-    .rehab-card.text-only .label {
+    .rehab-card.text-only .text-col {
       border-top: 0;
+      border-right: 0;
       background: transparent;
       flex: 1;
-      font-size: clamp(22px, 3.2vw, 36px);
-      padding: 16px;
+      padding: 18px;
+    }
+    .rehab-card.text-only .label {
+      font-size: clamp(26px, 3.8vw, 46px);
     }
     .card-grid[data-count="6"] .rehab-card.text-only .label,
     .card-grid[data-count="9"] .rehab-card.text-only .label {
-      font-size: clamp(17px, 2.2vw, 26px);
-      padding: 8px;
+      font-size: clamp(18px, 2.3vw, 28px);
     }
 
+    /* 播放中選取高亮＋底部進度線 */
     .rehab-card.selected {
       border: 4px solid #176354;
       background: #d9edc9;
       box-shadow: 0 0 0 3px #b7d79b;
     }
-    .rehab-card.selected .label {
+    .rehab-card.selected .text-col {
       background: #d9edc9;
       color: #10381e;
+    }
+    .rehab-card.selected::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 5px;
+      background: #176354;
+      animation: speakBar 1.8s ease-out forwards;
+    }
+    @keyframes speakBar {
+      from { width: 0%; }
+      to { width: 100%; }
     }
     .rehab-card:active {
       background: #c7e1b6;
       transform: scale(0.99);
     }
 
-    /* ==================== 緊湊頁尾（按鈕化連結 + 免責聲明） ==================== */
+    /* 空收藏提示 */
+    .empty-state {
+      grid-column: 1 / -1;
+      grid-row: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px dashed #b9ccc0;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      color: #365043;
+      gap: 12px;
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* ==================== 緊湊頁尾 ==================== */
     footer {
       max-width: 1440px;
       width: 100%;
@@ -670,66 +720,23 @@
       font-weight: 650;
       color: #495d50;
     }
-    .voice-meta {
-      color: #637367;
-    }
 
-    /* 全螢幕模式：收起頁尾，最大化字卡觸控區 */
     body.is-fullscreen footer {
       display: none !important;
     }
-    body.is-fullscreen .stage-container {
-      height: calc(100dvh - 118px);
-      max-height: none;
-    }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* 小尺寸螢幕與橫向手機微調 */
     @media (max-width: 640px) {
-      .top-bar {
+      .minimal-header {
         padding: 5px 8px;
       }
-      .brand-tag {
+      .status-toast {
         display: none;
-      }
-      .status-pill {
-        display: none;
-      }
-      .swipe-hint {
-        display: none;
-      }
-      .nav-btn {
-        font-size: 15px;
-        padding: 4px 9px;
-        min-height: 38px;
-      }
-      .per-page-label {
-        font-size: 12px;
-        padding: 0 3px;
-      }
-      .per-page-btn {
-        min-width: 30px;
-        min-height: 32px;
-        font-size: 14px;
-        padding: 2px 4px;
       }
       main {
-        padding: 4px 6px;
+        padding: 6px;
       }
       .stage-container {
         gap: 6px;
-        height: calc(100dvh - 188px);
       }
       .side-page-btn {
         width: 44px;
@@ -746,197 +753,102 @@
         gap: 6px;
       }
     }
-
-    @media (max-height: 540px) and (orientation: landscape) {
-      .top-bar {
-        padding: 3px 10px;
-      }
-      .top-row-2 {
-        margin-top: 3px;
-      }
-      .section-status-bar {
-        padding: 1px 4px 3px;
-      }
-      .stage-container {
-        height: calc(100dvh - 130px);
-        gap: 6px;
-      }
-      .side-page-btn {
-        width: 52px;
-      }
-      .card-grid {
-        gap: 6px;
-      }
-    }
   </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="top-row-1">
-      <div class="brand-title-group">
-        <h1 class="app-title" id="main-title">失語症復健練習</h1>
-        <span class="brand-tag">吱吱復健｜楊昀霖 職能治療師 V2.1</span>
-      </div>
-      <div class="mode-switch" role="tablist" aria-label="功能模式">
-        <button type="button" id="tab-rehab" role="tab" aria-selected="true">復健練習</button>
-        <button type="button" id="tab-comm" role="tab" aria-selected="false">生活溝通</button>
-      </div>
+  <header class="minimal-header">
+    <div class="header-left">
+      <span id="tier-badge" class="mode-badge">第三層｜生活溝通</span>
+      <h1 id="current-heading" class="current-title">1. 緊急與身體不適</h1>
+      <span id="progress-text" class="progress-pill">第 1–2 / 45 句（第 1 / 23 頁）</span>
     </div>
 
-    <div class="top-row-2">
-      <!-- 復健模式專屬導覽 -->
-      <button type="button" id="btn-word-mode" class="nav-btn active-primary">單詞練習</button>
-      <button type="button" id="btn-sentence-mode" class="nav-btn">句子練習</button>
-      <button type="button" id="rehab-cat-toggle" class="nav-btn" aria-expanded="false" aria-controls="rehab-cat-panel">選擇主題 ▾</button>
-
-      <!-- 溝通模式專屬導覽 -->
-      <button type="button" id="home" class="nav-btn active-primary" hidden>最常用</button>
-      <button type="button" id="categories" class="nav-btn" aria-expanded="false" aria-controls="category-panel" hidden>選擇分類 ▾</button>
-      <button type="button" id="custom-input-toggle" class="nav-btn" aria-expanded="false" aria-controls="custom-input-panel" hidden>手打字發聲 ▾</button>
-
-      <!-- 每頁顯示選項數量快速切換器（復健與生活溝通皆顯示） -->
-      <div id="per-page-bar" class="per-page-group" role="group" aria-label="每頁顯示選項數量">
-        <span class="per-page-label">每頁</span>
-        <button type="button" class="per-page-btn" data-size="1" aria-pressed="false">1</button>
-        <button type="button" class="per-page-btn" data-size="2" aria-pressed="true">2</button>
-        <button type="button" class="per-page-btn" data-size="4" aria-pressed="false">4</button>
-        <button type="button" class="per-page-btn" data-size="6" aria-pressed="false">6</button>
-        <button type="button" class="per-page-btn" data-size="9" aria-pressed="false">9</button>
-      </div>
-
-      <div class="right-tools">
-        <span id="status" class="status-pill" role="status" aria-live="polite">點選卡片即可發聲</span>
-        <button type="button" id="stop" aria-label="停止語音播放">停止</button>
-        <button type="button" id="fullscreen-toggle" class="nav-btn" aria-pressed="false" title="切換全螢幕">全螢幕</button>
-        <button type="button" id="settings-toggle" class="nav-btn" aria-expanded="false" aria-controls="settings-panel">設定 ▾</button>
-      </div>
+    <div class="header-right">
+      <span id="status" class="status-toast" role="status" aria-live="polite">點字卡發聲｜左右滑動翻頁</span>
+      <button type="button" id="stop" class="mini-btn" aria-label="停止語音">⏹ 停止</button>
+      <button type="button" id="control-toggle" class="mini-btn control-trigger" aria-expanded="false" aria-controls="control-drawer">
+        <span class="unlock-progress" aria-hidden="true"></span>
+        <span id="control-toggle-label">⚙️ 控制／設定</span>
+      </button>
     </div>
   </header>
 
-  <div class="drawer-wrap">
-    <!-- 設定面板：每頁顯示數量、圖片顯示開關、語速 -->
-    <section id="settings-panel" class="drawer-panel" aria-label="練習與語音設定" hidden>
-      <div class="settings-grid">
-        <div class="setting-field">
-          <label for="per-page-select">每頁顯示選項數量</label>
-          <select id="per-page-select">
-            <option value="1">1 個（單一大卡）</option>
-            <option value="2" selected>2 個（預設）</option>
-            <option value="4">4 個（2×2）</option>
-            <option value="6">6 個（2×3 或 3×2）</option>
-            <option value="9">9 個（3×3）</option>
-          </select>
+  <section id="control-drawer" class="control-drawer" aria-label="模式與顯示設定" hidden>
+    <div class="control-inner">
+      <!-- 第一排：練習層級 ＋ 主題分類 ＋ 洗牌 -->
+      <div class="control-row">
+        <span id="lbl-tier" class="control-label">練習層級：</span>
+        <div class="tier-switch" role="tablist" aria-label="三層階梯模式">
+          <button type="button" class="tier-btn" data-tier="word" role="tab" aria-selected="false">1. 基礎單詞 (160)</button>
+          <button type="button" class="tier-btn" data-tier="structure" role="tab" aria-selected="false">2. 語言結構 (140)</button>
+          <button type="button" class="tier-btn" data-tier="comm" role="tab" aria-selected="true">3. 生活溝通 (300)</button>
         </div>
-        <div class="setting-field">
-          <label for="image-visibility">圖片顯示</label>
-          <select id="image-visibility">
-            <option value="show" selected>顯示圖片＋文字</option>
-            <option value="hide">隱藏圖片（只留文字）</option>
-          </select>
+
+        <span id="lbl-category" class="control-label">主題分類：</span>
+        <select id="category-select" class="ctrl-select" aria-label="選擇主題分類"></select>
+        <button type="button" id="reset-order-btn" class="toggle-pill-btn">↻ 重新洗牌／回首頁</button>
+      </div>
+
+      <!-- 第二排：每頁張數 ＋ 排版 ＋ 圖片 ＋ 遮字練習 ＋ 語速 -->
+      <div class="control-row">
+        <span id="lbl-perpage" class="control-label">每頁張數：</span>
+        <div class="per-page-group" role="group" aria-label="每頁顯示數量">
+          <button type="button" class="per-page-btn" data-size="1" aria-pressed="false">1</button>
+          <button type="button" class="per-page-btn" data-size="2" aria-pressed="true">2</button>
+          <button type="button" class="per-page-btn" data-size="4" aria-pressed="false">4</button>
+          <button type="button" class="per-page-btn" data-size="6" aria-pressed="false">6</button>
+          <button type="button" class="per-page-btn" data-size="9" aria-pressed="false">9</button>
         </div>
-        <div class="setting-field">
-          <label for="rate">語音語速</label>
-          <select id="rate">
-            <option value="1">正常語速</option>
-            <option value="0.8">慢速（0.8x）</option>
-          </select>
+
+        <button type="button" id="toggle-layout-btn" class="toggle-pill-btn is-active">◧ 排版：自動（左文右圖）</button>
+        <button type="button" id="toggle-image-btn" class="toggle-pill-btn is-active" aria-pressed="true">🖼️ 顯示圖片</button>
+        <button type="button" id="toggle-textmode-btn" class="toggle-pill-btn">👁️ 顯示文字</button>
+        <button type="button" id="toggle-rate-btn" class="toggle-pill-btn" aria-pressed="false">▶️ 正常語速</button>
+        <button type="button" id="toggle-persona-btn" class="toggle-pill-btn is-active" aria-pressed="false" hidden>👨 主角：中年男性</button>
+      </div>
+
+      <!-- 第三排：介面語言 ＋ 印尼文副標 ＋ 常用收藏 ＋ 鎖定設定 ＋ 全螢幕 ＋ 手打字發聲 -->
+      <div class="control-row">
+        <button type="button" id="toggle-lang-btn" class="toggle-pill-btn">🌐 介面：繁體中文</button>
+        <button type="button" id="toggle-subid-btn" class="toggle-pill-btn" aria-pressed="false">🇮🇩 卡片印尼文副標</button>
+        <button type="button" id="toggle-favonly-btn" class="toggle-pill-btn" aria-pressed="false">⭐ 只看常用 (0)</button>
+        <button type="button" id="lock-settings-btn" class="toggle-pill-btn">🔒 鎖定設定</button>
+        <button type="button" id="fullscreen-toggle" class="toggle-pill-btn" aria-pressed="false">⛶ 全螢幕</button>
+
+        <div class="custom-say-row">
+          <input type="text" id="custom-input" placeholder="手打字發聲（輸入想說的話…）" aria-label="手打字發聲">
+          <button type="button" id="play-custom-btn" class="toggle-pill-btn is-active">🔊 念出</button>
         </div>
       </div>
-    </section>
-
-    <!-- 復健練習主題篩選面板 -->
-    <nav id="rehab-cat-panel" class="drawer-panel panel-grid" aria-label="復健練習主題分類" hidden></nav>
-
-    <!-- 生活溝通分類選單 -->
-    <nav id="category-panel" class="drawer-panel panel-grid" aria-label="生活情境分類" hidden></nav>
-
-    <!-- 生活溝通：手動輸入文字抽屜面板 -->
-    <section id="custom-input-panel" class="drawer-panel" aria-label="自己輸入想說的話" hidden>
-      <div class="custom-speech-box">
-        <label class="sr-only" for="custom">輸入想說的話</label>
-        <div class="custom-speech-row">
-          <textarea id="custom" rows="2" placeholder="在此輸入想說的話，按右側按鈕即可發聲…"></textarea>
-          <div class="custom-speech-actions">
-            <button type="button" id="play-custom">🔊 播放語音</button>
-            <button type="button" id="clear">清空</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <main>
-    <!-- ==================== 復健練習畫面 ==================== -->
-    <section id="rehab-section" class="mode-section" aria-labelledby="rehab-heading">
-      <div class="section-status-bar">
-        <div class="section-heading-wrap">
-          <h2 id="rehab-heading" class="section-heading">單詞練習｜全部練習（100 詞）</h2>
-          <span id="shuffle-badge" class="shuffle-tag">隨機不重複</span>
-          <span class="swipe-hint">💡 點字卡發聲，左右滑動或按兩側翻頁</span>
-        </div>
-        <div class="progress-group">
-          <span id="rehab-progress">第 1–2 / 100 題（第 1 / 50 頁）</span>
-          <button type="button" id="restart-top-btn" class="reshuffle-inline-btn" title="重新洗牌或回到第一頁">重新洗牌</button>
-        </div>
-      </div>
+    <div id="stage-container" class="stage-container">
+      <button type="button" id="prev-page-btn" class="side-page-btn" aria-label="上一頁">
+        <span class="arrow">◀</span>
+        <span id="prev-text" class="btn-text">上一頁</span>
+      </button>
 
-      <!-- 方案 A：左側上一頁 + 中央大字卡區 + 右側下一頁 -->
-      <div id="rehab-stage" class="stage-container">
-        <button type="button" id="prev-page-btn" class="side-page-btn" aria-label="上一頁">
-          <span class="arrow">◀</span>
-          <span class="btn-text">上一頁</span>
-        </button>
+      <div id="card-grid" class="card-grid" data-count="2" data-cols="2" data-rows="1"></div>
 
-        <div id="rehab-grid" class="card-grid" data-count="2" data-cols="2" data-rows="1"></div>
-
-        <button type="button" id="next-page-btn" class="side-page-btn" aria-label="下一頁">
-          <span class="arrow" id="next-page-arrow">▶</span>
-          <span class="btn-text" id="next-page-text">下一頁</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 生活溝通畫面（同步具備每頁顯示張數、左右大按鈕與滑動換頁） ==================== -->
-    <section id="comm-section" class="mode-section" aria-labelledby="category-title" hidden>
-      <div class="section-status-bar">
-        <div class="section-heading-wrap">
-          <h2 id="category-title" class="section-heading" tabindex="-1">生活溝通｜最常用</h2>
-          <span class="swipe-hint">💡 點字卡發聲，左右滑動或按兩側翻頁</span>
-        </div>
-        <div class="progress-group">
-          <span id="comm-progress">第 1–2 / 12 句（第 1 / 6 頁）</span>
-          <button type="button" id="comm-first-page-btn" class="reshuffle-inline-btn">回第一頁</button>
-        </div>
-      </div>
-
-      <div id="comm-stage" class="stage-container">
-        <button type="button" id="comm-prev-btn" class="side-page-btn" aria-label="上一頁">
-          <span class="arrow">◀</span>
-          <span class="btn-text">上一頁</span>
-        </button>
-
-        <div id="comm-grid" class="card-grid" data-count="2" data-cols="2" data-rows="1"></div>
-
-        <button type="button" id="comm-next-btn" class="side-page-btn" aria-label="下一頁">
-          <span class="arrow" id="comm-next-arrow">▶</span>
-          <span class="btn-text" id="comm-next-text">下一頁</span>
-        </button>
-      </div>
-    </section>
+      <button type="button" id="next-page-btn" class="side-page-btn" aria-label="下一頁">
+        <span class="arrow" id="next-arrow">▶</span>
+        <span class="btn-text" id="next-text">下一頁</span>
+      </button>
+    </div>
   </main>
 
   <footer>
     <div class="footer-btn-group">
-      <a href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">👤 聯絡楊昀霖職能治療師</a>
-      <a href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">📘 中風復健懶人包</a>
+      <a id="link-ot" href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">👤 聯絡楊昀霖職能治療師</a>
+      <a id="link-guide" href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">📘 中風復健懶人包</a>
     </div>
     <div class="footer-info-group">
-      <span class="disclaimer-text">免責聲明：本工具協助日常溝通與復健練習，無法取代專業醫療評估或緊急求助。</span>
-      <span id="voice-note" class="voice-meta">語音依裝置提供，點選字卡即可發聲。</span>
+      <span id="disclaimer-text" class="disclaimer-text">免責聲明：本工具協助日常溝通與復健練習，無法取代專業醫療評估或緊急求助。</span>
+      <span id="voice-note">點選卡片即可發聲</span>
     </div>
   </footer>
-
-  <noscript>請開啟瀏覽器 JavaScript，才能使用字卡按鈕及語音功能。</noscript>
 
   <script src="data.js"></script>
   <script>
@@ -948,169 +860,275 @@
       const supported = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
 
       const STORAGE_KEYS = {
-        perPage: 'aphasia_v2_1_per_page',
-        imageVis: 'aphasia_v2_1_image_vis',
-        rate: 'aphasia_v2_1_speech_rate'
+        perPage: 'aphasia_v3_per_page',
+        showImage: 'aphasia_v3_show_image',
+        rate: 'aphasia_v3_speech_rate',
+        persona: 'aphasia_v3_comm_persona',
+        layout: 'aphasia_v3_layout_mode',
+        uiLang: 'aphasia_v3_ui_lang',
+        showSubId: 'aphasia_v3_show_sub_id',
+        textMode: 'aphasia_v3_text_mode',
+        favorites: 'aphasia_v3_favorites',
+        locked: 'aphasia_v3_settings_locked'
       };
 
       const VALID_PAGE_SIZES = [1, 2, 4, 6, 9];
+      const VALID_LAYOUTS = ['auto', 'horizontal', 'vertical'];
+      const VALID_TEXT_MODES = ['show', 'hint', 'hide'];
 
-      function loadSavedPerPage() {
-        try {
-          const saved = parseInt(localStorage.getItem(STORAGE_KEYS.perPage), 10);
-          return VALID_PAGE_SIZES.includes(saved) ? saved : 2;
-        } catch (e) {
-          return 2;
-        }
-      }
-
-      function saveSetting(key, val) {
-        try {
-          localStorage.setItem(key, String(val));
-        } catch (e) {}
-      }
-
-      // 狀態管理
-      let mode = 'rehab'; // 'rehab' | 'comm'
-      let rehabType = 'word'; // 'word' | 'sentence'
-      let perPage = loadSavedPerPage();
-
-      // 記錄單詞與句子各自的目前分類與目前題目起始索引 (anchorIndex)
-      const rehabState = {
-        word: {
-          category: '__ALL__',
-          anchorIndex: 0,
-          shuffledAll: null
+      const I18N = {
+        zh: {
+          tierNames: { word: '第一層｜基礎單詞', structure: '第二層｜語言結構', comm: '第三層｜生活溝通' },
+          tierBtns: { word: '1. 基礎單詞 (160)', structure: '2. 語言結構 (140)', comm: '3. 生活溝通 (300)' },
+          lblTier: '練習層級：',
+          lblCat: '主題分類：',
+          lblPerPage: '每頁張數：',
+          stop: '⏹ 停止',
+          ctrlOpen: '⚙️ 控制／設定',
+          ctrlClose: '✕ 收起設定',
+          ctrlLocked: '🔒 長按解鎖',
+          allRandomOpt: (n, u) => `全部隨機練習（共 ${n} ${u}）`,
+          favOpt: n => `⭐ 我的常用收藏（${n}）`,
+          allRandomHeading: (n, u) => `全部隨機（${n} ${u}）`,
+          favHeading: n => `⭐ 我的常用收藏（${n}）`,
+          resetAll: '↻ 重新洗牌',
+          resetCat: '↻ 回到第一頁',
+          layoutAuto: '◧ 排版：自動（左文右圖）',
+          layoutH: '◧ 排版：左文右圖',
+          layoutV: '⬓ 排版：上圖下文',
+          imgOn: '🖼️ 顯示圖片',
+          imgOff: '🔤 純文字模式',
+          txtShow: '👁️ 顯示文字',
+          txtHint: '💡 首字提示',
+          txtHide: '🙈 遮住文字',
+          rateNormal: '▶️ 正常語速',
+          rateSlow: '🐢 慢速停頓 (0.75x)',
+          langBtn: '🌐 介面：繁體中文',
+          subIdBtn: '🇮🇩 卡片印尼文副標',
+          favBtn: n => `⭐ 只看常用 (${n})`,
+          lockBtn: '🔒 鎖定設定',
+          fsOn: '⛶ 全螢幕',
+          fsOff: '⛶ 退出全螢幕',
+          customPlaceholder: '手打字發聲（輸入想說的話…）',
+          playCustom: '🔊 念出',
+          prevPage: '上一頁',
+          nextPage: '下一頁',
+          reshuffle: '新隨機',
+          backFirst: '回首頁',
+          toastDefault: '點字卡發聲｜左右滑動翻頁',
+          speaking: '正在說：',
+          spoken: '已播放：',
+          stopped: '已停止播放',
+          lockedToast: '設定已鎖定，長按右上角 1.2 秒可解鎖',
+          unlockedToast: '已解鎖設定面板',
+          cueTapHint: '點卡片揭曉',
+          emptyFav: '目前還沒有收藏任何卡片，點擊卡片右上角的 ☆ 即可加入常用！',
+          backToAll: '返回全部卡片',
+          linkOt: '👤 聯絡楊昀霖職能治療師',
+          linkGuide: '📘 中風復健懶人包',
+          disclaimer: '免責聲明：本工具協助日常溝通與復健練習，無法取代專業醫療評估或緊急求助。',
+          unitWord: '詞',
+          unitSent: '句',
+          progressSingle: (a, total, u, p, tp) => `第 ${a} / ${total} ${u}（第 ${p} / ${tp} 頁）`,
+          progressRange: (a, b, total, u, p, tp) => `第 ${a}–${b} / ${total} ${u}（第 ${p} / ${tp} 頁）`
         },
-        sentence: {
-          category: '__ALL__',
-          anchorIndex: 0,
-          shuffledAll: null
+        id: {
+          tierNames: { word: 'Tahap 1｜Kosakata Dasar', structure: 'Tahap 2｜Struktur Kalimat', comm: 'Tahap 3｜Komunikasi Harian' },
+          tierBtns: { word: '1. Kosakata (160)', structure: '2. Kalimat (140)', comm: '3. Komunikasi (300)' },
+          lblTier: 'Tingkat:',
+          lblCat: 'Kategori:',
+          lblPerPage: 'Kartu/Hal:',
+          stop: '⏹ Stop',
+          ctrlOpen: '⚙️ Pengaturan',
+          ctrlClose: '✕ Tutup',
+          ctrlLocked: '🔒 Tahan Buka',
+          allRandomOpt: (n, u) => `Semua Acak (${n} ${u})`,
+          favOpt: n => `⭐ Favorit Saya (${n})`,
+          allRandomHeading: (n, u) => `Semua Acak (${n} ${u})`,
+          favHeading: n => `⭐ Favorit Saya (${n})`,
+          resetAll: '↻ Acak Ulang',
+          resetCat: '↻ Ke Hal 1',
+          layoutAuto: '◧ Tata Letak: Otomatis',
+          layoutH: '◧ Tata Letak: Teks Kiri',
+          layoutV: '⬓ Tata Letak: Gambar Atas',
+          imgOn: '🖼️ Tampilkan Gambar',
+          imgOff: '🔤 Teks Saja',
+          txtShow: '👁️ Teks: Tampil',
+          txtHint: '💡 Petunjuk Awal',
+          txtHide: '🙈 Sembunyi Teks',
+          rateNormal: '▶️ Kecepatan Normal',
+          rateSlow: '🐢 Pelan + Jeda (0.75x)',
+          langBtn: '🌐 Bahasa: Indonesia',
+          subIdBtn: '🇮🇩 Subjudul Indonesia',
+          favBtn: n => `⭐ Favorit (${n})`,
+          lockBtn: '🔒 Kunci Pengaturan',
+          fsOn: '⛶ Layar Penuh',
+          fsOff: '⛶ Keluar Penuh',
+          customPlaceholder: 'Ketik kalimat Mandarin untuk diucapkan…',
+          playCustom: '🔊 Ucapkan',
+          prevPage: 'Sebel.',
+          nextPage: 'Lanjut',
+          reshuffle: 'Acak',
+          backFirst: 'Awal',
+          toastDefault: 'Ketuk kartu untuk bicara｜Geser untuk ganti hal',
+          speaking: 'Berbicara: ',
+          spoken: 'Selesai: ',
+          stopped: 'Dihentikan',
+          lockedToast: 'Terkunci. Tahan tombol 1.2 detik untuk membuka',
+          unlockedToast: 'Pengaturan dibuka',
+          cueTapHint: 'Ketuk utk buka',
+          emptyFav: 'Belum ada kartu favorit. Ketuk ikon ☆ di pojok kanan atas kartu untuk menyimpan!',
+          backToAll: 'Kembali ke Semua Kartu',
+          linkOt: '👤 Hubungi Terapis Okupasi',
+          linkGuide: '📘 Panduan Rehab Stroke',
+          disclaimer: 'Disclaimer: Alat bantu komunikasi & latihan harian, bukan pengganti evaluasi medis profesional.',
+          unitWord: 'kata',
+          unitSent: 'kalimat',
+          progressSingle: (a, total, u, p, tp) => `${a} / ${total} ${u} (Hal ${p} / ${tp})`,
+          progressRange: (a, b, total, u, p, tp) => `${a}–${b} / ${total} ${u} (Hal ${p} / ${tp})`
         }
       };
 
-      // 記錄生活溝通的分類與目前起始索引 (anchorIndex)
-      const commState = {
-        categoryIndex: 0,
-        anchorIndex: 0
+      const loadPref = (k, fallback) => {
+        try { const v = localStorage.getItem(k); return v === null ? fallback : v; }
+        catch (e) { return fallback; }
+      };
+      const savePref = (k, v) => {
+        try { localStorage.setItem(k, String(v)); } catch (e) {}
+      };
+
+      let currentTier = 'comm';
+      let perPage = (() => {
+        const v = parseInt(loadPref(STORAGE_KEYS.perPage, '2'), 10);
+        return VALID_PAGE_SIZES.includes(v) ? v : 2;
+      })();
+      let showImage = loadPref(STORAGE_KEYS.showImage, 'true') !== 'false';
+      let commPersona = loadPref(STORAGE_KEYS.persona, 'male') === 'female' ? 'female' : 'male';
+      let speechRate = parseFloat(loadPref(STORAGE_KEYS.rate, '1')) < 1 ? 0.75 : 1;
+      let layoutMode = (() => {
+        const v = loadPref(STORAGE_KEYS.layout, 'auto');
+        return VALID_LAYOUTS.includes(v) ? v : 'auto';
+      })();
+      let uiLang = loadPref(STORAGE_KEYS.uiLang, 'zh') === 'id' ? 'id' : 'zh';
+      let showSubId = loadPref(STORAGE_KEYS.showSubId, 'false') === 'true';
+      let textMode = (() => {
+        const v = loadPref(STORAGE_KEYS.textMode, 'show');
+        return VALID_TEXT_MODES.includes(v) ? v : 'show';
+      })();
+      let favorites = (() => {
+        try {
+          const arr = JSON.parse(loadPref(STORAGE_KEYS.favorites, '[]'));
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) { return new Set(); }
+      })();
+      let settingsLocked = loadPref(STORAGE_KEYS.locked, 'false') === 'true';
+
+      const tierState = {
+        word: { category: '__ALL__', anchorIndex: 0, shuffledAll: null },
+        structure: { category: '__ALL__', anchorIndex: 0, shuffledAll: null },
+        comm: { category: data.commCategories[0] || '__ALL__', anchorIndex: 0, shuffledAll: null }
       };
 
       let serial = 0;
       let timer;
-      let utterance = null;
-
-      // 滑動防誤觸狀態（當剛剛完成翻頁滑動時，短暫忽略卡片 click 避免誤發聲）
       let swipeJustHappened = false;
+      let lastSpeakAt = 0;
+      let lastSpeakId = null;
 
-      // Fisher-Yates 洗牌演算法（確保同一輪 100 題隨機且不重複）
+      const t = () => I18N[uiLang];
+      const catName = c => (uiLang === 'id' && data.categoryIdMap && data.categoryIdMap[c]) ? data.categoryIdMap[c] : c;
+
       function shuffleArray(arr) {
         const copy = arr.slice();
         for (let i = copy.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const temp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = temp;
+          [copy[i], copy[j]] = [copy[j], copy[i]];
         }
         return copy;
       }
 
-      // 取得完整句子清單（與生活溝通共用 phraseBank）
-      function getSentenceFromSharedBank(sItem) {
-        const shared = data.phraseBank && data.phraseBank[sItem.imageId];
-        return shared ? {
-          id: sItem.sentenceId,
-          category: sItem.category,
-          text: shared.text,
-          image: shared.image
-        } : {
-          id: sItem.sentenceId,
-          category: sItem.category,
-          text: sItem.text,
-          image: sItem.image
-        };
+      function initShuffled() {
+        tierState.word.shuffledAll = shuffleArray(data.words);
+        tierState.structure.shuffledAll = shuffleArray(data.structures);
+        tierState.comm.shuffledAll = shuffleArray(data.communication);
       }
 
-      function initShuffledPools() {
-        rehabState.word.shuffledAll = shuffleArray(data.words);
-        rehabState.sentence.shuffledAll = shuffleArray(data.sentences.map(getSentenceFromSharedBank));
+      function getTierSource() {
+        if (currentTier === 'word') return data.words;
+        if (currentTier === 'structure') return data.structures;
+        return data.communication;
       }
 
-      function reshuffleCurrentAll() {
-        const st = rehabState[rehabType];
-        if (rehabType === 'word') {
-          st.shuffledAll = shuffleArray(data.words);
-        } else {
-          st.shuffledAll = shuffleArray(data.sentences.map(getSentenceFromSharedBank));
+      function getTierCategories() {
+        if (currentTier === 'word') return data.wordCategories;
+        if (currentTier === 'structure') return data.structureCategories;
+        return data.commCategories;
+      }
+
+      function getTierFavCount() {
+        return getTierSource().filter(x => favorites.has(x.id)).length;
+      }
+
+      function getActivePool() {
+        const st = tierState[currentTier];
+        const src = getTierSource();
+        if (st.category === '__FAV__') {
+          return src.filter(item => favorites.has(item.id));
         }
-        st.anchorIndex = 0;
-        renderRehab();
-        $('status').textContent = '已重新隨機洗牌，開始新一輪練習';
-      }
-
-      function getActiveRehabPool() {
-        const st = rehabState[rehabType];
-        if (rehabType === 'word') {
-          if (st.category === '__ALL__') {
-            if (!st.shuffledAll) st.shuffledAll = shuffleArray(data.words);
-            return st.shuffledAll;
-          }
-          return data.words.filter(w => w.category === st.category);
-        } else {
-          const allSents = data.sentences.map(getSentenceFromSharedBank);
-          if (st.category === '__ALL__') {
-            if (!st.shuffledAll) st.shuffledAll = shuffleArray(allSents);
-            return st.shuffledAll;
-          }
-          return allSents.filter(s => s.category === st.category);
+        if (st.category === '__ALL__') {
+          if (!st.shuffledAll) st.shuffledAll = shuffleArray(src);
+          return st.shuffledAll;
         }
+        return src.filter(item => item.category === st.category);
       }
 
-      function getActiveCommPool() {
-        const c = data.categories[commState.categoryIndex] || data.categories[0];
-        return c.items.map(entry => {
-          const shared = (data.phraseBank && data.phraseBank[entry.imageId]) || entry;
-          return {
-            text: shared.text,
-            image: shared.image
-          };
-        });
-      }
-
-      // ==================== 語音合成 ====================
-      function voices() {
-        return supported ? synth.getVoices() : [];
-      }
-
+      // ==================== 語音合成（含慢速詞組微停頓） ====================
       function chooseVoice() {
-        const list = voices();
+        if (!supported) return null;
+        const list = synth.getVoices();
         return list.find(v => /^zh[-_]TW$/i.test(v.lang)) || list.find(v => /^zh/i.test(v.lang)) || null;
       }
 
       function voiceNote() {
         const v = chooseVoice();
-        $('voice-note').textContent = !supported
-          ? '此瀏覽器不支援語音；仍可用畫面文字溝通。'
-          : v
-            ? (/^zh[-_]TW$/i.test(v.lang) ? '使用裝置的台灣華語語音。' : '目前使用裝置的中文語音。')
-            : '點選卡片即可發聲；若無聲音請檢查音量或裝置語音設定。';
+        if (!supported) {
+          $('voice-note').textContent = uiLang === 'id' ? 'Browser tidak mendukung suara' : '此瀏覽器不支援語音';
+        } else if (v) {
+          $('voice-note').textContent = /^zh[-_]TW$/i.test(v.lang)
+            ? (uiLang === 'id' ? 'Suara Mandarin Taiwan' : '台灣華語語音')
+            : (uiLang === 'id' ? 'Suara Mandarin' : '中文語音');
+        } else {
+          $('voice-note').textContent = uiLang === 'id' ? 'Ketuk kartu untuk bicara' : '點選卡片即可發聲';
+        }
       }
 
       function stop() {
         serial++;
         clearTimeout(timer);
         if (supported) synth.cancel();
-        utterance = null;
         document.querySelectorAll('.selected').forEach(b => {
           b.classList.remove('selected');
           b.setAttribute('aria-pressed', 'false');
         });
       }
 
-      function speak(text, button) {
-        if (!text || !text.trim()) {
-          $('status').textContent = '請先選擇或輸入想說的話';
-          return;
+      function formatSlowSpeech(text) {
+        if (speechRate >= 1 || text.length <= 4) return text;
+        // 在常見句型轉折處加入微停頓逗號，幫助聽理解
+        return text
+          .replace(/(幫我|請幫我|在|用|把|所以|要記得|要先)/g, '，$1')
+          .replace(/^，/, '');
+      }
+
+      function speak(text, button, cardId) {
+        if (!text || !text.trim()) return;
+        const now = Date.now();
+        if (cardId && cardId === lastSpeakId && (now - lastSpeakAt) < 480) {
+          return; // 防手抖連點冷卻
         }
+        lastSpeakAt = now;
+        lastSpeakId = cardId || null;
+
         stop();
         const id = serial;
         if (button) {
@@ -1118,45 +1136,34 @@
           button.setAttribute('aria-pressed', 'true');
         }
         if (!supported) {
-          $('status').textContent = '顯示文字：' + text;
+          $('status').textContent = text;
           return;
         }
-        const u = new SpeechSynthesisUtterance(text);
-        utterance = u;
+        const spokenText = formatSlowSpeech(text);
+        const u = new SpeechSynthesisUtterance(spokenText);
         u.lang = 'zh-TW';
         const voice = chooseVoice();
         if (voice) u.voice = voice;
-        u.rate = Number($('rate').value) || 1;
-        $('status').textContent = '正在說：' + text;
-        u.onstart = () => {
-          if (id !== serial) return;
-          clearTimeout(timer);
-          $('status').textContent = '正在說：' + text;
-        };
+        u.rate = speechRate;
+        $('status').textContent = t().speaking + text;
         u.onend = () => {
           if (id !== serial) return;
           clearTimeout(timer);
-          $('status').textContent = '已播放：' + text;
-          utterance = null;
-        };
-        u.onerror = e => {
-          if (id !== serial) return;
-          clearTimeout(timer);
-          if (e.error !== 'canceled' && e.error !== 'interrupted') {
-            $('status').textContent = '語音未能播放，請檢查裝置音量。';
-          }
+          $('status').textContent = t().spoken + text;
+          if (button) button.classList.remove('selected');
         };
         try {
           synth.speak(u);
           timer = setTimeout(() => {
-            if (id === serial) $('status').textContent = '已選擇：' + text;
-          }, 5000);
-        } catch (e) {
-          $('status').textContent = '已選擇：' + text;
-        }
+            if (id === serial) {
+              $('status').textContent = text;
+              if (button) button.classList.remove('selected');
+            }
+          }, 5500);
+        } catch (e) {}
       }
 
-      // ==================== 螢幕比例與最佳網格排列計算 ====================
+      // ==================== 網格與排版計算 ====================
       function computeGridColsRows(count) {
         const isLandscape = window.innerWidth >= window.innerHeight * 1.05;
         if (count === 1) return { cols: 1, rows: 1 };
@@ -1166,178 +1173,208 @@
         return { cols: 3, rows: 3 };
       }
 
+      function shouldUseHorizontalCard() {
+        if (!showImage) return false;
+        if (perPage > 2) return false;
+        if (layoutMode === 'vertical') return false;
+        const isLandscape = window.innerWidth >= window.innerHeight * 1.05;
+        if (layoutMode === 'horizontal') return window.innerWidth >= 680;
+        // auto: 1張在橫屏/寬螢幕用左文右圖；2張在較寬桌面 (>=1024) 也用左文右圖
+        if (perPage === 1) return isLandscape && window.innerWidth >= 700;
+        return isLandscape && window.innerWidth >= 1024;
+      }
+
       function applyGridDimensions() {
         const { cols, rows } = computeGridColsRows(perPage);
-        ['rehab-grid', 'comm-grid'].forEach(gridId => {
-          const grid = $(gridId);
-          if (!grid) return;
-          grid.setAttribute('data-count', String(perPage));
-          grid.setAttribute('data-cols', String(cols));
-          grid.setAttribute('data-rows', String(rows));
+        const grid = $('card-grid');
+        grid.setAttribute('data-count', String(perPage));
+        grid.setAttribute('data-cols', String(cols));
+        grid.setAttribute('data-rows', String(rows));
+        const useH = shouldUseHorizontalCard();
+        grid.querySelectorAll('.rehab-card:not(.text-only)').forEach(c => {
+          c.classList.toggle('layout-horizontal', useH);
         });
       }
 
-      function syncPerPageUI() {
-        $('per-page-select').value = String(perPage);
+            function getItemText(item) {
+        return (currentTier === 'comm' && commPersona === 'female' && item.textFemale) ? item.textFemale : item.text;
+      }
+      function getItemTextId(item) {
+        return (currentTier === 'comm' && commPersona === 'female' && item.textIdFemale) ? item.textIdFemale : item.textId;
+      }
+
+      function maskText(text) {
+        if (textMode === 'show') return text;
+        if (textMode === 'hide') return '• • •';
+        // hint: 只顯示首字，其餘國字/英數轉為 ○
+        let firstDone = false;
+        return Array.from(text).map(ch => {
+          if (/[，。？！、\s]/.test(ch)) return ch;
+          if (!firstDone) { firstDone = true; return ch; }
+          return '○';
+        }).join('');
+      }
+
+      // ==================== 同步控制列與多語系 UI ====================
+      function populateCategorySelect() {
+        const sel = $('category-select');
+        sel.replaceChildren();
+        const st = tierState[currentTier];
+        const src = getTierSource();
+        const cats = getTierCategories();
+        const unit = currentTier === 'word' ? t().unitWord : t().unitSent;
+
+        const favOpt = document.createElement('option');
+        favOpt.value = '__FAV__';
+        favOpt.textContent = t().favOpt(getTierFavCount());
+        sel.append(favOpt);
+
+        const allOpt = document.createElement('option');
+        allOpt.value = '__ALL__';
+        allOpt.textContent = t().allRandomOpt(src.length, unit);
+        sel.append(allOpt);
+
+        cats.forEach(c => {
+          const cnt = src.filter(x => x.category === c).length;
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = `${catName(c)}（${cnt} ${unit}）`;
+          sel.append(opt);
+        });
+
+        sel.value = st.category;
+      }
+
+      function syncControlUI() {
+        document.documentElement.lang = uiLang === 'id' ? 'id' : 'zh-Hant';
+        const tr = t();
+
+        $('lbl-tier').textContent = tr.lblTier;
+        $('lbl-category').textContent = tr.lblCat;
+        $('lbl-perpage').textContent = tr.lblPerPage;
+        $('stop').textContent = tr.stop;
+        $('prev-text').textContent = tr.prevPage;
+        $('custom-input').placeholder = tr.customPlaceholder;
+        $('play-custom-btn').textContent = tr.playCustom;
+        $('link-ot').textContent = tr.linkOt;
+        $('link-guide').textContent = tr.linkGuide;
+        $('disclaimer-text').textContent = tr.disclaimer;
+
+        const ctrlBtn = $('control-toggle');
+        const isOpen = !$('control-drawer').hidden;
+        ctrlBtn.classList.toggle('is-locked', settingsLocked);
+        $('control-toggle-label').textContent = settingsLocked
+          ? tr.ctrlLocked
+          : (isOpen ? tr.ctrlClose : tr.ctrlOpen);
+
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+          const key = btn.getAttribute('data-tier');
+          btn.textContent = tr.tierBtns[key];
+          btn.setAttribute('aria-selected', String(key === currentTier));
+        });
         document.querySelectorAll('.per-page-btn').forEach(btn => {
-          const val = parseInt(btn.getAttribute('data-size'), 10);
-          btn.setAttribute('aria-pressed', String(val === perPage));
+          btn.setAttribute('aria-pressed', String(parseInt(btn.getAttribute('data-size'), 10) === perPage));
         });
+
+        const layoutBtn = $('toggle-layout-btn');
+        layoutBtn.textContent = layoutMode === 'auto' ? tr.layoutAuto : (layoutMode === 'horizontal' ? tr.layoutH : tr.layoutV);
+        layoutBtn.classList.toggle('is-active', layoutMode !== 'vertical');
+
+        const imgBtn = $('toggle-image-btn');
+        imgBtn.classList.toggle('is-active', showImage);
+        imgBtn.setAttribute('aria-pressed', String(showImage));
+        imgBtn.textContent = showImage ? tr.imgOn : tr.imgOff;
+
+        const txtBtn = $('toggle-textmode-btn');
+        txtBtn.textContent = textMode === 'show' ? tr.txtShow : (textMode === 'hint' ? tr.txtHint : tr.txtHide);
+        txtBtn.classList.toggle('is-warn', textMode !== 'show');
+
+        const rateBtn = $('toggle-rate-btn');
+        const isSlow = speechRate < 1;
+        rateBtn.classList.toggle('is-active', isSlow);
+        rateBtn.setAttribute('aria-pressed', String(isSlow));
+        rateBtn.textContent = isSlow ? tr.rateSlow : tr.rateNormal;
+
+        const langBtn = $('toggle-lang-btn');
+        langBtn.textContent = tr.langBtn;
+        langBtn.classList.toggle('is-active', uiLang === 'id');
+
+        const subBtn = $('toggle-subid-btn');
+        subBtn.textContent = tr.subIdBtn;
+        subBtn.classList.toggle('is-active', showSubId);
+        subBtn.setAttribute('aria-pressed', String(showSubId));
+
+        const favBtn = $('toggle-favonly-btn');
+        const favCount = getTierFavCount();
+        favBtn.textContent = tr.favBtn(favCount);
+        const isFavMode = tierState[currentTier].category === '__FAV__';
+        favBtn.classList.toggle('is-active', isFavMode);
+        favBtn.setAttribute('aria-pressed', String(isFavMode));
+
+        $('lock-settings-btn').textContent = tr.lockBtn;
+        $('fullscreen-toggle').textContent = document.fullscreenElement ? tr.fsOff : tr.fsOn;
+        voiceNote();
       }
 
-      function setPerPage(newSize) {
-        if (!VALID_PAGE_SIZES.includes(newSize)) return;
-        const stRehab = rehabState[rehabType];
-        const curRehabAnchor = stRehab.anchorIndex;
-        const curCommAnchor = commState.anchorIndex;
-
-        perPage = newSize;
-        stRehab.anchorIndex = Math.floor(curRehabAnchor / perPage) * perPage;
-        commState.anchorIndex = Math.floor(curCommAnchor / perPage) * perPage;
-
-        saveSetting(STORAGE_KEYS.perPage, perPage);
-        syncPerPageUI();
-        if (mode === 'rehab') {
-          renderRehab();
-        } else {
-          renderComm();
-        }
-      }
-
-      // ==================== 建立卡片 DOM（復健與溝通共用） ====================
-      function createCardElement(item, hideImgSetting) {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'rehab-card';
-        card.setAttribute('aria-pressed', 'false');
-        card.setAttribute('aria-label', item.text);
-
-        if (!hideImgSetting && item.image) {
-          const imgBox = document.createElement('div');
-          imgBox.className = 'img-box';
-          const img = document.createElement('img');
-          img.src = item.image;
-          img.alt = '';
-          img.width = 512;
-          img.height = 512;
-          img.onerror = () => {
-            imgBox.remove();
-            card.classList.add('text-only');
-          };
-          imgBox.append(img);
-          card.append(imgBox);
-        } else {
-          card.classList.add('text-only');
-        }
-
-        const label = document.createElement('span');
-        label.className = 'label';
-        label.textContent = item.text;
-        card.append(label);
-
-        card.onclick = e => {
-          if (swipeJustHappened) {
-            e.preventDefault();
-            return;
-          }
-          speak(item.text, card);
-        };
-
-        return card;
-      }
-
-      // ==================== 復健練習主題選單 ====================
-      function closeAllDrawers() {
-        $('settings-panel').hidden = true;
-        $('settings-toggle').setAttribute('aria-expanded', 'false');
-        $('rehab-cat-panel').hidden = true;
-        $('rehab-cat-toggle').setAttribute('aria-expanded', 'false');
-        $('category-panel').hidden = true;
-        $('categories').setAttribute('aria-expanded', 'false');
-        $('custom-input-panel').hidden = true;
-        $('custom-input-toggle').setAttribute('aria-expanded', 'false');
-      }
-
-      function buildRehabCategoryPanel() {
-        const panel = $('rehab-cat-panel');
-        panel.replaceChildren();
-        const st = rehabState[rehabType];
-
-        if (rehabType === 'word') {
-          const options = [
-            { key: '__ALL__', label: '全部練習（100 詞）', count: data.words.length + ' 詞' },
-            ...data.wordCategories.map(c => ({
-              key: c,
-              label: c,
-              count: data.words.filter(w => w.category === c).length + ' 詞'
-            }))
-          ];
-          options.forEach(opt => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('aria-current', String(st.category === opt.key));
-            b.innerHTML = `<span>${opt.label}</span><span class="badge">${opt.count}</span>`;
-            b.onclick = () => {
-              const isNewSelection = st.category !== opt.key;
-              st.category = opt.key;
-              if (isNewSelection) {
-                st.anchorIndex = 0;
-                if (opt.key === '__ALL__' && !st.shuffledAll) {
-                  st.shuffledAll = shuffleArray(data.words);
-                }
-              }
-              closeAllDrawers();
-              buildRehabCategoryPanel();
-              renderRehab();
-            };
-            panel.append(b);
-          });
-        } else {
-          const allSents = data.sentences.map(getSentenceFromSharedBank);
-          const options = [
-            { key: '__ALL__', label: '全部練習（100 句）', count: allSents.length + ' 句' },
-            ...data.sentenceCategories.map(c => ({
-              key: c,
-              label: c,
-              count: allSents.filter(s => s.category === c).length + ' 句'
-            }))
-          ];
-          options.forEach(opt => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('aria-current', String(st.category === opt.key));
-            b.innerHTML = `<span>${opt.label}</span><span class="badge">${opt.count}</span>`;
-            b.onclick = () => {
-              const isNewSelection = st.category !== opt.key;
-              st.category = opt.key;
-              if (isNewSelection) {
-                st.anchorIndex = 0;
-                if (opt.key === '__ALL__' && !st.shuffledAll) {
-                  st.shuffledAll = shuffleArray(allSents);
-                }
-              }
-              closeAllDrawers();
-              buildRehabCategoryPanel();
-              renderRehab();
-            };
-            panel.append(b);
-          });
-        }
-      }
-
-      // ==================== 渲染復健練習當頁卡片 ====================
-      function renderRehab() {
+      // ==================== 渲染卡片舞台 ====================
+      function renderStage() {
         stop();
-        const st = rehabState[rehabType];
-        const pool = getActiveRehabPool();
-        if (!pool.length) return;
+        const tr = t();
+        const st = tierState[currentTier];
+        const pool = getActivePool();
+
+        $('tier-badge').textContent = tr.tierNames[currentTier];
+
+        const isFav = st.category === '__FAV__';
+        const isAll = st.category === '__ALL__';
+        const unit = currentTier === 'word' ? tr.unitWord : tr.unitSent;
+
+        if (isFav) {
+          $('current-heading').textContent = tr.favHeading(pool.length);
+          $('reset-order-btn').textContent = tr.resetCat;
+        } else if (isAll) {
+          $('current-heading').textContent = tr.allRandomHeading(pool.length, unit);
+          $('reset-order-btn').textContent = tr.resetAll;
+        } else {
+          $('current-heading').textContent = catName(st.category);
+          $('reset-order-btn').textContent = tr.resetCat;
+        }
+
+        const grid = $('card-grid');
+        grid.replaceChildren();
+
+        if (!pool.length) {
+          $('progress-text').textContent = '0 / 0';
+          applyGridDimensions();
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          const p = document.createElement('p');
+          p.textContent = tr.emptyFav;
+          const backBtn = document.createElement('button');
+          backBtn.type = 'button';
+          backBtn.className = 'toggle-pill-btn is-active';
+          backBtn.textContent = tr.backToAll;
+          backBtn.onclick = () => {
+            st.category = '__ALL__';
+            st.anchorIndex = 0;
+            populateCategorySelect();
+            syncControlUI();
+            renderStage();
+          };
+          empty.append(p, backBtn);
+          grid.append(empty);
+          $('prev-page-btn').disabled = true;
+          $('next-page-btn').disabled = true;
+          return;
+        }
+
+        $('next-page-btn').disabled = false;
 
         if (st.anchorIndex >= pool.length) {
           st.anchorIndex = Math.max(0, Math.floor((pool.length - 1) / perPage) * perPage);
         }
-        if (st.anchorIndex < 0) {
-          st.anchorIndex = 0;
-        }
+        if (st.anchorIndex < 0) st.anchorIndex = 0;
+
         const pageIndex = Math.floor(st.anchorIndex / perPage);
         const startIdx = pageIndex * perPage;
         st.anchorIndex = startIdx;
@@ -1345,443 +1382,392 @@
         const pageItems = pool.slice(startIdx, endIdx);
         const totalPages = Math.ceil(pool.length / perPage);
 
-        const isAll = st.category === '__ALL__';
-        const modeTitle = rehabType === 'word' ? '單詞練習' : '句子練習';
-        const catTitle = isAll
-          ? (rehabType === 'word' ? '全部練習（100 詞）' : '全部練習（100 句）')
-          : st.category;
-        $('rehab-heading').textContent = `${modeTitle}｜${catTitle}`;
-        $('shuffle-badge').hidden = !isAll;
-        $('restart-top-btn').textContent = isAll ? '重新洗牌' : '回第一頁';
+        $('progress-text').textContent = startIdx + 1 === endIdx
+          ? tr.progressSingle(startIdx + 1, pool.length, unit, pageIndex + 1, totalPages)
+          : tr.progressRange(startIdx + 1, endIdx, pool.length, unit, pageIndex + 1, totalPages);
 
-        const rangeText = startIdx + 1 === endIdx
-          ? `第 ${startIdx + 1} / ${pool.length} 題`
-          : `第 ${startIdx + 1}–${endIdx} / ${pool.length} 題`;
-        $('rehab-progress').textContent = `${rangeText}（第 ${pageIndex + 1} / ${totalPages} 頁）`;
-
-        applyGridDimensions();
-        const hideImgSetting = $('image-visibility').value === 'hide';
-        const grid = $('rehab-grid');
-        grid.replaceChildren();
+        const useHorizontal = shouldUseHorizontalCard();
 
         pageItems.forEach(item => {
-          grid.append(createCardElement(item, hideImgSetting));
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'rehab-card';
+          if (useHorizontal) card.classList.add('layout-horizontal');
+          card.setAttribute('aria-pressed', 'false');
+          card.setAttribute('aria-label', getItemText(item));
+
+          // 收藏星號
+          const star = document.createElement('span');
+          star.className = 'fav-btn' + (favorites.has(item.id) ? ' is-fav' : '');
+          star.setAttribute('role', 'button');
+          star.setAttribute('tabindex', '0');
+          star.setAttribute('aria-label', '收藏');
+          star.textContent = favorites.has(item.id) ? '★' : '☆';
+          const toggleFav = ev => {
+            ev.stopPropagation();
+            ev.preventDefault();
+            if (favorites.has(item.id)) {
+              favorites.delete(item.id);
+              star.classList.remove('is-fav');
+              star.textContent = '☆';
+            } else {
+              favorites.add(item.id);
+              star.classList.add('is-fav');
+              star.textContent = '★';
+            }
+            savePref(STORAGE_KEYS.favorites, JSON.stringify(Array.from(favorites)));
+            populateCategorySelect();
+            syncControlUI();
+            if (st.category === '__FAV__') renderStage();
+          };
+          star.onclick = toggleFav;
+          star.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') toggleFav(ev); };
+          card.append(star);
+
+          const imgSrc = currentTier === 'comm' ? (commPersona === 'female' ? item.imageFemale : item.imageMale) : item.image;
+          if (showImage && imgSrc) {
+            const imgBox = document.createElement('div');
+            imgBox.className = 'img-box';
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = '';
+            img.onerror = () => {
+              imgBox.remove();
+              card.classList.remove('layout-horizontal');
+              card.classList.add('text-only');
+            };
+            imgBox.append(img);
+            card.append(imgBox);
+          } else {
+            card.classList.remove('layout-horizontal');
+            card.classList.add('text-only');
+          }
+
+          const textCol = document.createElement('div');
+          textCol.className = 'text-col';
+
+          const label = document.createElement('span');
+          label.className = 'label';
+          label.textContent = maskText(getItemText(item));
+          textCol.append(label);
+
+          let subLabel = null;
+          if (showSubId && getItemTextId(item)) {
+            subLabel = document.createElement('span');
+            subLabel.className = 'sub-label';
+            subLabel.textContent = textMode === 'hide' ? '' : getItemTextId(item);
+            textCol.append(subLabel);
+          }
+
+          let cueBadge = null;
+          if (textMode !== 'show') {
+            cueBadge = document.createElement('span');
+            cueBadge.className = 'cue-hint';
+            cueBadge.textContent = tr.cueTapHint;
+            textCol.append(cueBadge);
+          }
+
+          card.append(textCol);
+
+          card.onclick = e => {
+            if (swipeJustHappened) {
+              e.preventDefault();
+              return;
+            }
+            if (textMode !== 'show') {
+              label.textContent = getItemText(item);
+              if (subLabel && getItemTextId(item)) subLabel.textContent = getItemTextId(item);
+              if (cueBadge) cueBadge.remove();
+            }
+            speak(getItemText(item), card, item.id);
+          };
+
+          grid.append(card);
         });
 
-        // 左右兩側大按鈕狀態
+        applyGridDimensions();
+
         $('prev-page-btn').disabled = pageIndex <= 0;
         const isLastPage = pageIndex >= totalPages - 1;
         if (isLastPage) {
-          $('next-page-arrow').textContent = '↻';
-          $('next-page-text').textContent = isAll ? '新隨機' : '回首頁';
+          $('next-arrow').textContent = '↻';
+          $('next-text').textContent = isAll ? tr.reshuffle : tr.backFirst;
           $('next-page-btn').classList.add('restart-highlight');
         } else {
-          $('next-page-arrow').textContent = '▶';
-          $('next-page-text').textContent = '下一頁';
+          $('next-arrow').textContent = '▶';
+          $('next-text').textContent = tr.nextPage;
           $('next-page-btn').classList.remove('restart-highlight');
         }
       }
 
-      function goRehabPrevPage() {
-        const st = rehabState[rehabType];
+      function goPrevPage() {
+        const st = tierState[currentTier];
         const pageIndex = Math.floor(st.anchorIndex / perPage);
         if (pageIndex > 0) {
           st.anchorIndex = (pageIndex - 1) * perPage;
-          renderRehab();
+          renderStage();
         }
       }
 
-      function goRehabNextPage() {
-        const st = rehabState[rehabType];
-        const pool = getActiveRehabPool();
+      function goNextPage() {
+        const st = tierState[currentTier];
+        const pool = getActivePool();
+        if (!pool.length) return;
         const totalPages = Math.ceil(pool.length / perPage);
         const pageIndex = Math.floor(st.anchorIndex / perPage);
 
         if (pageIndex < totalPages - 1) {
           st.anchorIndex = (pageIndex + 1) * perPage;
-          renderRehab();
+          renderStage();
         } else {
           if (st.category === '__ALL__') {
-            reshuffleCurrentAll();
-          } else {
-            st.anchorIndex = 0;
-            renderRehab();
-            $('status').textContent = '已回到第一頁';
+            st.shuffledAll = shuffleArray(getTierSource());
           }
-        }
-      }
-
-      // ==================== 渲染生活溝通當頁卡片（分頁＋大卡網格） ====================
-      function renderComm() {
-        stop();
-        const c = data.categories[commState.categoryIndex] || data.categories[0];
-        const pool = getActiveCommPool();
-        if (!pool.length) return;
-
-        if (commState.anchorIndex >= pool.length) {
-          commState.anchorIndex = Math.max(0, Math.floor((pool.length - 1) / perPage) * perPage);
-        }
-        if (commState.anchorIndex < 0) {
-          commState.anchorIndex = 0;
-        }
-        const pageIndex = Math.floor(commState.anchorIndex / perPage);
-        const startIdx = pageIndex * perPage;
-        commState.anchorIndex = startIdx;
-        const endIdx = Math.min(startIdx + perPage, pool.length);
-        const pageItems = pool.slice(startIdx, endIdx);
-        const totalPages = Math.ceil(pool.length / perPage);
-
-        $('category-title').textContent = `生活溝通｜${c.name}`;
-        $('home').classList.toggle('active-primary', commState.categoryIndex === 0);
-
-        const rangeText = startIdx + 1 === endIdx
-          ? `第 ${startIdx + 1} / ${pool.length} 句`
-          : `第 ${startIdx + 1}–${endIdx} / ${pool.length} 句`;
-        $('comm-progress').textContent = `${rangeText}（第 ${pageIndex + 1} / ${totalPages} 頁）`;
-
-        applyGridDimensions();
-        const hideImgSetting = $('image-visibility').value === 'hide';
-        const grid = $('comm-grid');
-        grid.replaceChildren();
-
-        pageItems.forEach(item => {
-          grid.append(createCardElement(item, hideImgSetting));
-        });
-
-        // 更新分類面板選取狀態
-        [...$('category-panel').children].forEach((b, i) => {
-          b.setAttribute('aria-current', String(i === commState.categoryIndex));
-        });
-
-        // 左右兩側大按鈕狀態
-        $('comm-prev-btn').disabled = pageIndex <= 0;
-        const isLastPage = pageIndex >= totalPages - 1;
-        if (isLastPage) {
-          $('comm-next-arrow').textContent = '↻';
-          $('comm-next-text').textContent = '回首頁';
-          $('comm-next-btn').classList.add('restart-highlight');
-        } else {
-          $('comm-next-arrow').textContent = '▶';
-          $('comm-next-text').textContent = '下一頁';
-          $('comm-next-btn').classList.remove('restart-highlight');
-        }
-      }
-
-      function selectCommCategory(index) {
-        commState.categoryIndex = index;
-        commState.anchorIndex = 0;
-        closeAllDrawers();
-        renderComm();
-      }
-
-      function goCommPrevPage() {
-        const pageIndex = Math.floor(commState.anchorIndex / perPage);
-        if (pageIndex > 0) {
-          commState.anchorIndex = (pageIndex - 1) * perPage;
-          renderComm();
-        }
-      }
-
-      function goCommNextPage() {
-        const pool = getActiveCommPool();
-        const totalPages = Math.ceil(pool.length / perPage);
-        const pageIndex = Math.floor(commState.anchorIndex / perPage);
-
-        if (pageIndex < totalPages - 1) {
-          commState.anchorIndex = (pageIndex + 1) * perPage;
-          renderComm();
-        } else {
-          commState.anchorIndex = 0;
-          renderComm();
-          $('status').textContent = '已回到第一頁';
-        }
-      }
-
-      // 建立生活溝通分類選單
-      data.categories.forEach((c, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.innerHTML = `<span>${c.name}</span><span class="badge">${c.items.length} 句</span>`;
-        b.onclick = () => selectCommCategory(i);
-        $('category-panel').append(b);
-      });
-
-      // ==================== 左右滑動換頁（Touch Swipe + 滑鼠拖曳支援 + 防誤觸） ====================
-      function bindSwipeNavigation(element, onSwipePrev, onSwipeNext) {
-        let startX = 0;
-        let startY = 0;
-        let tracking = false;
-        const SWIPE_THRESHOLD = 50; // 橫向滑動超過 50px 才觸發換頁，防止點擊手抖誤判
-
-        element.addEventListener('touchstart', e => {
-          if (e.touches.length !== 1) {
-            tracking = false;
-            return;
-          }
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          tracking = true;
-        }, { passive: true });
-
-        element.addEventListener('touchend', e => {
-          if (!tracking || !e.changedTouches.length) return;
-          tracking = false;
-          const dx = e.changedTouches[0].clientX - startX;
-          const dy = e.changedTouches[0].clientY - startY;
-
-          if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.25) {
-            swipeJustHappened = true;
-            setTimeout(() => { swipeJustHappened = false; }, 350);
-            if (dx < 0) {
-              onSwipeNext();
-            } else {
-              onSwipePrev();
-            }
-          }
-        }, { passive: true });
-
-        // 支援桌面滑鼠按住左右拖曳換頁
-        let mouseDown = false;
-        element.addEventListener('mousedown', e => {
-          if (e.button !== 0) return;
-          startX = e.clientX;
-          startY = e.clientY;
-          mouseDown = true;
-        });
-
-        element.addEventListener('mouseup', e => {
-          if (!mouseDown) return;
-          mouseDown = false;
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-
-          if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.25) {
-            swipeJustHappened = true;
-            setTimeout(() => { swipeJustHappened = false; }, 350);
-            if (dx < 0) {
-              onSwipeNext();
-            } else {
-              onSwipePrev();
-            }
-          }
-        });
-      }
-
-      bindSwipeNavigation($('rehab-grid'), goRehabPrevPage, goRehabNextPage);
-      bindSwipeNavigation($('comm-grid'), goCommPrevPage, goCommNextPage);
-
-      // ==================== 按鈕與鍵盤事件綁定 ====================
-      $('prev-page-btn').onclick = goRehabPrevPage;
-      $('next-page-btn').onclick = goRehabNextPage;
-
-      $('comm-prev-btn').onclick = goCommPrevPage;
-      $('comm-next-btn').onclick = goCommNextPage;
-
-      $('restart-top-btn').onclick = () => {
-        const st = rehabState[rehabType];
-        if (st.category === '__ALL__') {
-          reshuffleCurrentAll();
-        } else {
           st.anchorIndex = 0;
-          renderRehab();
-          $('status').textContent = '已回到第一頁';
+          renderStage();
+        }
+      }
+
+      // ==================== 滑動換頁 ====================
+      function bindSwipe(el) {
+        let sx = 0, sy = 0, active = false;
+        const THRESHOLD = 50;
+
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) { active = false; return; }
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+          active = true;
+        }, { passive: true });
+
+        el.addEventListener('touchend', e => {
+          if (!active || !e.changedTouches.length) return;
+          active = false;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            swipeJustHappened = true;
+            setTimeout(() => { swipeJustHappened = false; }, 350);
+            if (dx < 0) goNextPage(); else goPrevPage();
+          }
+        }, { passive: true });
+
+        let mDown = false;
+        el.addEventListener('mousedown', e => {
+          if (e.button !== 0) return;
+          sx = e.clientX; sy = e.clientY; mDown = true;
+        });
+        el.addEventListener('mouseup', e => {
+          if (!mDown) return;
+          mDown = false;
+          const dx = e.clientX - sx;
+          const dy = e.clientY - sy;
+          if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            swipeJustHappened = true;
+            setTimeout(() => { swipeJustHappened = false; }, 350);
+            if (dx < 0) goNextPage(); else goPrevPage();
+          }
+        });
+      }
+      bindSwipe($('card-grid'));
+
+      // ==================== 控制面板與鎖定解鎖邏輯 ====================
+      let holdTimer = null;
+      const ctrlBtn = $('control-toggle');
+
+      function toggleDrawer(forceOpen) {
+        const drawer = $('control-drawer');
+        const willOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.hidden;
+        drawer.hidden = !willOpen;
+        ctrlBtn.setAttribute('aria-expanded', String(willOpen));
+        syncControlUI();
+      }
+
+      ctrlBtn.addEventListener('pointerdown', e => {
+        if (!settingsLocked) return;
+        ctrlBtn.classList.add('holding');
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          ctrlBtn.classList.remove('holding');
+          settingsLocked = false;
+          savePref(STORAGE_KEYS.locked, 'false');
+          toggleDrawer(true);
+          $('status').textContent = t().unlockedToast;
+        }, 1150);
+      });
+      const cancelHold = () => {
+        ctrlBtn.classList.remove('holding');
+        if (holdTimer) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
         }
       };
+      ctrlBtn.addEventListener('pointerup', cancelHold);
+      ctrlBtn.addEventListener('pointerleave', cancelHold);
+      ctrlBtn.addEventListener('pointercancel', cancelHold);
 
-      $('comm-first-page-btn').onclick = () => {
-        commState.anchorIndex = 0;
-        renderComm();
-        $('status').textContent = '已回到第一頁';
-      };
-
-      // 支援鍵盤左右方向鍵翻頁
-      document.addEventListener('keydown', e => {
-        if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) {
+      ctrlBtn.onclick = () => {
+        if (settingsLocked) {
+          $('status').textContent = t().lockedToast;
           return;
         }
-        if (e.key === 'ArrowLeft') {
-          if (mode === 'rehab') goRehabPrevPage();
-          else goCommPrevPage();
-        } else if (e.key === 'ArrowRight') {
-          if (mode === 'rehab') goRehabNextPage();
-          else goCommNextPage();
-        }
+        toggleDrawer();
+      };
+
+      $('lock-settings-btn').onclick = () => {
+        settingsLocked = true;
+        savePref(STORAGE_KEYS.locked, 'true');
+        toggleDrawer(false);
+        $('status').textContent = t().lockedToast;
+      };
+
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.onclick = () => {
+          const nextTier = btn.getAttribute('data-tier');
+          if (nextTier === currentTier) return;
+          currentTier = nextTier;
+          populateCategorySelect();
+          syncControlUI();
+          renderStage();
+        };
       });
 
-      $('btn-word-mode').onclick = () => {
-        if (rehabType === 'word') return;
-        rehabType = 'word';
-        $('btn-word-mode').classList.add('active-primary');
-        $('btn-sentence-mode').classList.remove('active-primary');
-        closeAllDrawers();
-        buildRehabCategoryPanel();
-        renderRehab();
+      $('category-select').onchange = () => {
+        const st = tierState[currentTier];
+        st.category = $('category-select').value;
+        st.anchorIndex = 0;
+        syncControlUI();
+        renderStage();
       };
 
-      $('btn-sentence-mode').onclick = () => {
-        if (rehabType === 'sentence') return;
-        rehabType = 'sentence';
-        $('btn-sentence-mode').classList.add('active-primary');
-        $('btn-word-mode').classList.remove('active-primary');
-        closeAllDrawers();
-        buildRehabCategoryPanel();
-        renderRehab();
-      };
-
-      $('rehab-cat-toggle').onclick = () => {
-        const willOpen = $('rehab-cat-panel').hidden;
-        closeAllDrawers();
-        $('rehab-cat-panel').hidden = !willOpen;
-        $('rehab-cat-toggle').setAttribute('aria-expanded', String(willOpen));
-      };
-
-      $('categories').onclick = () => {
-        const willOpen = $('category-panel').hidden;
-        closeAllDrawers();
-        $('category-panel').hidden = !willOpen;
-        $('categories').setAttribute('aria-expanded', String(willOpen));
-      };
-
-      $('custom-input-toggle').onclick = () => {
-        const willOpen = $('custom-input-panel').hidden;
-        closeAllDrawers();
-        $('custom-input-panel').hidden = !willOpen;
-        $('custom-input-toggle').setAttribute('aria-expanded', String(willOpen));
-        if (willOpen) {
-          $('custom').focus();
+      $('reset-order-btn').onclick = () => {
+        const st = tierState[currentTier];
+        if (st.category === '__ALL__') {
+          st.shuffledAll = shuffleArray(getTierSource());
         }
-      };
-
-      $('settings-toggle').onclick = () => {
-        const willOpen = $('settings-panel').hidden;
-        closeAllDrawers();
-        $('settings-panel').hidden = !willOpen;
-        $('settings-toggle').setAttribute('aria-expanded', String(willOpen));
+        st.anchorIndex = 0;
+        renderStage();
       };
 
       document.querySelectorAll('.per-page-btn').forEach(btn => {
         btn.onclick = () => {
           const val = parseInt(btn.getAttribute('data-size'), 10);
-          setPerPage(val);
+          if (!VALID_PAGE_SIZES.includes(val)) return;
+          const st = tierState[currentTier];
+          perPage = val;
+          st.anchorIndex = Math.floor(st.anchorIndex / perPage) * perPage;
+          savePref(STORAGE_KEYS.perPage, perPage);
+          syncControlUI();
+          renderStage();
         };
       });
 
-      $('per-page-select').onchange = () => {
-        const val = parseInt($('per-page-select').value, 10);
-        setPerPage(val);
+      $('toggle-layout-btn').onclick = () => {
+        const idx = VALID_LAYOUTS.indexOf(layoutMode);
+        layoutMode = VALID_LAYOUTS[(idx + 1) % VALID_LAYOUTS.length];
+        savePref(STORAGE_KEYS.layout, layoutMode);
+        syncControlUI();
+        renderStage();
       };
 
-      $('image-visibility').onchange = () => {
-        saveSetting(STORAGE_KEYS.imageVis, $('image-visibility').value);
-        if (mode === 'rehab') {
-          renderRehab();
-        } else {
-          renderComm();
-        }
+      $('toggle-image-btn').onclick = () => {
+        showImage = !showImage;
+        savePref(STORAGE_KEYS.showImage, showImage);
+        syncControlUI();
+        renderStage();
       };
 
-      $('rate').onchange = () => {
-        saveSetting(STORAGE_KEYS.rate, $('rate').value);
+      $('toggle-textmode-btn').onclick = () => {
+        const idx = VALID_TEXT_MODES.indexOf(textMode);
+        textMode = VALID_TEXT_MODES[(idx + 1) % VALID_TEXT_MODES.length];
+        savePref(STORAGE_KEYS.textMode, textMode);
+        syncControlUI();
+        renderStage();
       };
 
-      // ==================== 全螢幕切換 ====================
-      function syncFullscreenState() {
-        const isFs = !!document.fullscreenElement;
-        document.body.classList.toggle('is-fullscreen', isFs);
-        const btn = $('fullscreen-toggle');
-        if (btn) {
-          btn.setAttribute('aria-pressed', String(isFs));
-          btn.textContent = isFs ? '退出全螢幕' : '全螢幕';
-        }
-        applyGridDimensions();
-      }
+      $('toggle-rate-btn').onclick = () => {
+        speechRate = speechRate === 1 ? 0.75 : 1;
+        savePref(STORAGE_KEYS.rate, speechRate);
+        syncControlUI();
+      };
+
+      $('toggle-lang-btn').onclick = () => {
+        uiLang = uiLang === 'zh' ? 'id' : 'zh';
+        savePref(STORAGE_KEYS.uiLang, uiLang);
+        populateCategorySelect();
+        syncControlUI();
+        renderStage();
+        $('status').textContent = t().toastDefault;
+      };
+
+      $('toggle-subid-btn').onclick = () => {
+        showSubId = !showSubId;
+        savePref(STORAGE_KEYS.showSubId, showSubId);
+        syncControlUI();
+        renderStage();
+      };
+
+      $('toggle-favonly-btn').onclick = () => {
+        const st = tierState[currentTier];
+        st.category = st.category === '__FAV__' ? '__ALL__' : '__FAV__';
+        st.anchorIndex = 0;
+        populateCategorySelect();
+        syncControlUI();
+        renderStage();
+      };
+
+      $('toggle-persona-btn').onclick = () => {
+        commPersona = commPersona === 'male' ? 'female' : 'male';
+        savePref(STORAGE_KEYS.persona, commPersona);
+        syncControlUI();
+        renderStage();
+      };
 
       $('fullscreen-toggle').onclick = () => {
         if (!document.fullscreenElement) {
-          if (document.documentElement.requestFullscreen) {
-            document.documentElement.requestFullscreen().catch(() => {});
-          }
+          document.documentElement.requestFullscreen?.().catch(() => {});
         } else {
-          if (document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-          }
+          document.exitFullscreen?.().catch(() => {});
         }
       };
-      document.addEventListener('fullscreenchange', syncFullscreenState);
-      window.addEventListener('resize', applyGridDimensions);
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = !!document.fullscreenElement;
+        document.body.classList.toggle('is-fullscreen', isFs);
+        $('fullscreen-toggle').classList.toggle('is-active', isFs);
+        syncControlUI();
+      });
 
-      // ==================== 模式切換 ====================
-      function setMode(nextMode) {
-        stop();
-        mode = nextMode;
-        closeAllDrawers();
+      $('play-custom-btn').onclick = () => speak($('custom-input').value);
+      $('custom-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') speak($('custom-input').value);
+      });
 
-        if (mode === 'rehab') {
-          $('tab-rehab').setAttribute('aria-selected', 'true');
-          $('tab-comm').setAttribute('aria-selected', 'false');
-          $('main-title').textContent = '失語症復健練習';
-          $('rehab-section').hidden = false;
-          $('comm-section').hidden = true;
-          $('btn-word-mode').hidden = false;
-          $('btn-sentence-mode').hidden = false;
-          $('rehab-cat-toggle').hidden = false;
-          $('home').hidden = true;
-          $('categories').hidden = true;
-          $('custom-input-toggle').hidden = true;
-          renderRehab();
-        } else {
-          $('tab-comm').setAttribute('aria-selected', 'true');
-          $('tab-rehab').setAttribute('aria-selected', 'false');
-          $('main-title').textContent = '失語症生活溝通';
-          $('rehab-section').hidden = true;
-          $('comm-section').hidden = false;
-          $('btn-word-mode').hidden = true;
-          $('btn-sentence-mode').hidden = true;
-          $('rehab-cat-toggle').hidden = true;
-          $('home').hidden = false;
-          $('categories').hidden = false;
-          $('custom-input-toggle').hidden = false;
-          renderComm();
-        }
-      }
-
-      $('tab-rehab').onclick = () => setMode('rehab');
-      $('tab-comm').onclick = () => setMode('comm');
-
-      $('home').onclick = () => selectCommCategory(0);
+      $('prev-page-btn').onclick = goPrevPage;
+      $('next-page-btn').onclick = goNextPage;
       $('stop').onclick = () => {
         stop();
-        $('status').textContent = '已停止播放';
-      };
-      $('play-custom').onclick = () => speak($('custom').value);
-      $('clear').onclick = () => {
-        stop();
-        $('custom').value = '';
-        $('status').textContent = '已清空文字';
-        $('custom').focus();
+        $('status').textContent = t().stopped;
       };
 
-      // 載入儲存的圖片與語速設定
-      try {
-        const savedVis = localStorage.getItem(STORAGE_KEYS.imageVis);
-        if (savedVis === 'show' || savedVis === 'hide') {
-          $('image-visibility').value = savedVis;
-        }
-        const savedRate = localStorage.getItem(STORAGE_KEYS.rate);
-        if (savedRate === '1' || savedRate === '0.8') {
-          $('rate').value = savedRate;
-        }
-      } catch (e) {}
+      document.addEventListener('keydown', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+        if (e.key === 'ArrowLeft') goPrevPage();
+        else if (e.key === 'ArrowRight') goNextPage();
+      });
 
+      window.addEventListener('resize', applyGridDimensions);
       if (supported) synth.addEventListener('voiceschanged', voiceNote);
-      window.addEventListener('pagehide', stop);
 
-      initShuffledPools();
-      syncPerPageUI();
-      buildRehabCategoryPanel();
-      renderComm();
-      renderRehab();
+      initShuffled();
+      populateCategorySelect();
+      syncControlUI();
+      renderStage();
       voiceNote();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
