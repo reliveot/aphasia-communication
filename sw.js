@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aphasia-aac-v3-3';
+const CACHE_NAME = 'aphasia-aac-v3-4';
 const CORE_ASSETS = ['./', './index.html', './data.js', './data.json', './manifest.json'];
 
 self.addEventListener('install', event => {
