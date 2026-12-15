@@ -1,0 +1,2394 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176354">
+  <link rel="manifest" href="manifest.json">
+  <title>失語症復健與生活溝通工具 V3.3｜吱吱復健</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: #17382f;
+      background: #f4f6f2;
+      font-synthesis: none;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #f4f6f2;
+      overflow-x: hidden;
+    }
+    button, select, textarea, input {
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #bc6314;
+      outline-offset: 2px;
+    }
+
+    /* ==================== 極簡頂部狀態列 ==================== */
+    .minimal-header {
+      background: #ffffff;
+      border-bottom: 1px solid #d5e2d8;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .mode-badge {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #176354;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .current-title {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      color: #17382f;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .progress-pill {
+      font-size: 14px;
+      font-weight: 750;
+      color: #496558;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .status-toast {
+      font-size: 13px;
+      color: #3f584b;
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-btn {
+      min-height: 38px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1.5px solid #aec5b8;
+      background: #f4f8f5;
+      color: #163f33;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .mini-btn:hover {
+      background: #e3efe6;
+      border-color: #176354;
+    }
+    .mini-btn.control-trigger {
+      background: #176354;
+      border-color: #176354;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(23, 99, 84, 0.22);
+    }
+    .mini-btn.control-trigger[aria-expanded="true"] {
+      background: #bc6314;
+      border-color: #bc6314;
+    }
+    .mini-btn.control-trigger.is-locked {
+      background: #53665d;
+      border-color: #53665d;
+    }
+    .unlock-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(188, 99, 20, 0.55);
+      pointer-events: none;
+      transition: none;
+    }
+    .mini-btn.control-trigger.holding .unlock-progress {
+      width: 100%;
+      transition: width 1.1s linear;
+    }
+
+    /* ==================== 喚出式控制面板 ==================== */
+    .control-drawer {
+      background: #e9f2eb;
+      border-bottom: 1.5px solid #bdd0c2;
+      padding: 10px 12px;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 6px rgba(18, 50, 35, 0.04);
+    }
+    .control-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .control-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .control-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #365043;
+      white-space: nowrap;
+    }
+
+    .tier-switch {
+      display: inline-flex;
+      background: #d6e4da;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .tier-btn {
+      min-height: 36px;
+      padding: 4px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #163f33;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tier-btn[aria-selected="true"] {
+      background: #176354;
+      color: #ffffff;
+    }
+
+    .ctrl-select {
+      min-height: 38px;
+      border: 1.5px solid #9ab5a6;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #17382f;
+      font-size: 15px;
+      font-weight: 750;
+      padding: 4px 10px;
+      max-width: 100%;
+    }
+
+    .per-page-group {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #9ab5a6;
+      border-radius: 9px;
+      padding: 2px 4px;
+      gap: 2px;
+    }
+    .per-page-btn {
+      min-width: 32px;
+      min-height: 32px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #17382f;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 2px 6px;
+    }
+    .per-page-btn[aria-pressed="true"] {
+      background: #176354;
+      color: #ffffff;
+    }
+
+    .toggle-pill-btn {
+      min-height: 38px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #9ab5a6;
+      background: #ffffff;
+      color: #163f33;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .toggle-pill-btn.is-active {
+      background: #176354;
+      color: #ffffff;
+      border-color: #176354;
+    }
+    .toggle-pill-btn.is-warn {
+      background: #bc6314;
+      color: #ffffff;
+      border-color: #bc6314;
+    }
+
+    .custom-say-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .custom-say-row input {
+      flex: 1;
+      min-height: 38px;
+      border: 1.5px solid #9ab5a6;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #17382f;
+    }
+
+    /* ==================== 主舞台區 ==================== */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 10px;
+      min-height: 0;
+    }
+
+    .stage-container {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      min-height: 0;
+      width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .side-page-btn {
+      width: clamp(56px, 6.5vw, 88px);
+      flex-shrink: 0;
+      border: 2px solid #9ab5a6;
+      border-radius: 16px;
+      background: #edf4ee;
+      color: #163f33;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 6px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(20, 52, 38, 0.06);
+      transition: background-color 0.12s ease, transform 0.08s ease, border-color 0.12s ease;
+    }
+    .side-page-btn .arrow {
+      font-size: clamp(22px, 2.8vw, 32px);
+      line-height: 1;
+    }
+    .side-page-btn .btn-text {
+      font-size: clamp(16px, 1.8vw, 20px);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+    }
+    html[lang="id"] .side-page-btn .btn-text {
+      writing-mode: horizontal-tb;
+      text-orientation: mixed;
+      letter-spacing: 0;
+      font-size: clamp(11px, 1.1vw, 13px);
+      text-align: center;
+      word-break: break-word;
+    }
+    .side-page-btn:hover:not(:disabled) {
+      background: #dfece2;
+      border-color: #176354;
+    }
+    .side-page-btn:active:not(:disabled) {
+      background: #c7e1b6;
+      transform: scale(0.98);
+    }
+    .side-page-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .side-page-btn.restart-highlight {
+      background: #bc6314;
+      color: #ffffff;
+      border-color: #bc6314;
+    }
+
+    /* 動態多卡網格 */
+    .card-grid {
+      flex: 1;
+      display: grid;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      align-items: stretch;
+      justify-items: stretch;
+      touch-action: pan-y;
+    }
+    .card-grid[data-cols="1"][data-rows="1"] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .card-grid[data-cols="2"][data-rows="1"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr);
+    }
+    .card-grid[data-cols="1"][data-rows="2"] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .card-grid[data-cols="2"][data-rows="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    .card-grid[data-cols="3"][data-rows="2"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    .card-grid[data-cols="2"][data-rows="3"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+    .card-grid[data-cols="3"][data-rows="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+
+    /* 觸控大卡片 */
+    .rehab-card {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #ffffff;
+      border: 2.5px solid #cbd9ce;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      color: #18392d;
+      box-shadow: 0 2px 8px rgba(25, 53, 34, 0.06);
+      text-align: center;
+      position: relative;
+      transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    /* 收藏星號按鈕 */
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 99px;
+      border: 1.5px solid #d5e2d8;
+      background: rgba(255, 255, 255, 0.92);
+      color: #889b90;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      transition: transform 0.1s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .fav-btn:hover {
+      transform: scale(1.08);
+      border-color: #d97706;
+    }
+    .fav-btn.is-fav {
+      color: #d97706;
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .card-grid[data-count="6"] .fav-btn,
+    .card-grid[data-count="9"] .fav-btn {
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      top: 5px;
+      right: 5px;
+    }
+
+    .rehab-card .img-box {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background: #f5f4ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+      pointer-events: none;
+    }
+    .rehab-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .rehab-card .text-col {
+      background: #ffffff;
+      border-top: 1px solid #e6eee8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 10px;
+      pointer-events: none;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+    .rehab-card .label {
+      font-weight: 800;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .rehab-card .sub-label {
+      font-size: clamp(12px, 1.35vw, 17px);
+      font-weight: 650;
+      color: #4a6b5d;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .rehab-card .cue-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: #bc6314;
+      background: #fef3c7;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-top: 2px;
+    }
+
+    /* 橫向大圖排版：左文右圖 */
+    .rehab-card.layout-horizontal {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .rehab-card.layout-horizontal .text-col {
+      order: 1;
+      flex: 0 0 37%;
+      min-width: 0;
+      border-top: 0;
+      border-right: 1.5px solid #e6eee8;
+      padding: 18px 20px;
+      justify-content: center;
+      text-align: center;
+    }
+    .rehab-card.layout-horizontal .img-box {
+      order: 2;
+      flex: 1 1 63%;
+      width: auto;
+      height: 100%;
+      padding: 10px;
+    }
+    .card-grid[data-count="1"] .rehab-card.layout-horizontal .label {
+      font-size: clamp(32px, 4.4vw, 56px);
+      line-height: 1.22;
+    }
+    .card-grid[data-count="1"] .rehab-card.layout-horizontal .sub-label {
+      font-size: clamp(16px, 2vw, 24px);
+      margin-top: 6px;
+    }
+    .card-grid[data-count="2"] .rehab-card.layout-horizontal .label {
+      font-size: clamp(22px, 2.7vw, 34px);
+    }
+
+    .card-grid[data-count="1"] .rehab-card:not(.layout-horizontal) .text-col {
+      padding: 14px 18px;
+      min-height: 72px;
+    }
+    .card-grid[data-count="1"] .rehab-card:not(.layout-horizontal) .label {
+      font-size: clamp(28px, 4.2vw, 44px);
+    }
+    .card-grid[data-count="2"] .rehab-card:not(.layout-horizontal) .text-col {
+      padding: 10px 12px;
+      min-height: 56px;
+    }
+    .card-grid[data-count="2"] .rehab-card:not(.layout-horizontal) .label {
+      font-size: clamp(22px, 3vw, 32px);
+    }
+    .card-grid[data-count="4"] .rehab-card .text-col {
+      padding: 8px 10px;
+      min-height: 46px;
+    }
+    .card-grid[data-count="4"] .rehab-card .label {
+      font-size: clamp(18px, 2.3vw, 26px);
+    }
+    .card-grid[data-count="6"] .rehab-card .text-col {
+      padding: 6px 8px;
+      min-height: 40px;
+    }
+    .card-grid[data-count="6"] .rehab-card .label {
+      font-size: clamp(16px, 1.9vw, 22px);
+    }
+    .card-grid[data-count="9"] .rehab-card .text-col {
+      padding: 4px 6px;
+      min-height: 34px;
+    }
+    .card-grid[data-count="9"] .rehab-card .label {
+      font-size: clamp(14px, 1.6vw, 20px);
+      line-height: 1.18;
+    }
+
+    /* 純文字卡片 */
+    .rehab-card.text-only {
+      background: #fafff9;
+      justify-content: center;
+      flex-direction: column !important;
+    }
+    .rehab-card.text-only .img-box {
+      display: none !important;
+    }
+    .rehab-card.text-only .text-col {
+      border-top: 0;
+      border-right: 0;
+      background: transparent;
+      flex: 1;
+      padding: 18px;
+    }
+    .rehab-card.text-only .label {
+      font-size: clamp(26px, 3.8vw, 46px);
+    }
+    .card-grid[data-count="6"] .rehab-card.text-only .label,
+    .card-grid[data-count="9"] .rehab-card.text-only .label {
+      font-size: clamp(18px, 2.3vw, 28px);
+    }
+
+    /* 播放中選取高亮＋底部進度線 */
+    .rehab-card.selected {
+      border: 4px solid #176354;
+      background: #d9edc9;
+      box-shadow: 0 0 0 3px #b7d79b;
+    }
+    .rehab-card.selected .text-col {
+      background: #d9edc9;
+      color: #10381e;
+    }
+    .rehab-card.selected::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 5px;
+      background: #176354;
+      animation: speakBar 1.8s ease-out forwards;
+    }
+    @keyframes speakBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .rehab-card:active {
+      background: #c7e1b6;
+      transform: scale(0.99);
+    }
+
+    /* 空收藏提示 */
+    .empty-state {
+      grid-column: 1 / -1;
+      grid-row: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px dashed #b9ccc0;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      color: #365043;
+      gap: 12px;
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* ==================== 解法 A：1～2 張卡片比例約束（不裁切、消空白） ==================== */
+    .card-grid {
+      align-content: center;
+    }
+    .card-grid[data-cols="1"][data-rows="1"] {
+      align-items: center;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .card-grid[data-cols="1"][data-rows="1"] .rehab-card {
+      max-height: 620px;
+    }
+    .card-grid[data-cols="2"][data-rows="1"] {
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .card-grid[data-cols="2"][data-rows="1"] .rehab-card {
+      max-height: 540px;
+    }
+    .card-grid[data-cols="2"][data-rows="1"] .rehab-card.layout-horizontal {
+      max-height: 440px;
+    }
+    .card-grid[data-cols="1"][data-rows="2"] {
+      align-items: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .card-grid[data-cols="1"][data-rows="2"] .rehab-card {
+      max-height: 360px;
+    }
+
+    /* 多張模式下的左文右圖微調（4/6/9張也適用） */
+    .card-grid[data-count="4"] .rehab-card.layout-horizontal .text-col,
+    .card-grid[data-count="6"] .rehab-card.layout-horizontal .text-col {
+      flex: 0 0 42%;
+      padding: 8px 10px;
+    }
+    .card-grid[data-count="4"] .rehab-card.layout-horizontal .img-box,
+    .card-grid[data-count="6"] .rehab-card.layout-horizontal .img-box {
+      flex: 1 1 58%;
+      padding: 6px;
+    }
+    .card-grid[data-count="9"] .rehab-card.layout-horizontal .text-col {
+      flex: 0 0 45%;
+      padding: 4px 6px;
+    }
+    .card-grid[data-count="9"] .rehab-card.layout-horizontal .img-box {
+      flex: 1 1 55%;
+      padding: 4px;
+    }
+
+    /* ==================== 大圖字幕模式（純白字＋俐落黑邊，無陰影無漸層） ==================== */
+    .card-grid.overlay-text .rehab-card:not(.text-only) {
+      display: block;
+      position: relative;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .img-box {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .text-col {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 12px 10px;
+      min-height: 40px;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .label {
+      color: #ffffff;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      -webkit-text-stroke: 2px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        -2px -2px 0 #000000,
+         2px -2px 0 #000000,
+        -2px  2px 0 #000000,
+         2px  2px 0 #000000;
+    }
+    .card-grid.overlay-text .rehab-card:not(.text-only) .sub-label {
+      color: #ffffff;
+      font-weight: 800;
+      -webkit-text-stroke: 1.1px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        -1.5px -1.5px 0 #000000,
+         1.5px -1.5px 0 #000000,
+        -1.5px  1.5px 0 #000000,
+         1.5px  1.5px 0 #000000;
+    }
+    .card-grid.overlay-text[data-count="6"] .rehab-card:not(.text-only) .text-col,
+    .card-grid.overlay-text[data-count="9"] .rehab-card:not(.text-only) .text-col {
+      padding: 6px 6px 6px;
+      min-height: 28px;
+    }
+    .card-grid.overlay-text[data-count="9"] .rehab-card:not(.text-only) .label {
+      -webkit-text-stroke: 1.3px #000000;
+    }
+    .card-grid.overlay-text .rehab-card.selected .text-col {
+      background: rgba(23, 99, 84, 0.25);
+    }
+
+    /* ==================== 設定頁：分級示範 ＋ 動態積木遮罩 ＋ 5秒等待條 ＋ 聽音選圖 ==================== */
+    .ladder-box {
+      background: #ffffff;
+      border: 1.5px solid #c5d7ca;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ladder-row, .mask-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ladder-btn {
+      min-height: 36px;
+      padding: 4px 11px;
+      border-radius: 9px;
+      border: 1.5px solid #9ab5a6;
+      background: #f8fbf9;
+      color: #17382f;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .ladder-btn.is-active {
+      background: #176354;
+      color: #ffffff;
+      border-color: #176354;
+    }
+    .ladder-tip {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8a4b08;
+      background: #fef6e7;
+      border-left: 4px solid #d97706;
+      padding: 5px 10px;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+    .mask-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1.5px solid #9ab5a6;
+      background: #ffffff;
+      color: #17382f;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .mask-chip.is-active {
+      background: #bc6314;
+      color: #ffffff;
+      border-color: #bc6314;
+    }
+    .toggle-pill-btn:disabled,
+    .mask-chip:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .mask-chip.is-reset.is-active {
+      background: #176354;
+      border-color: #176354;
+      color: #ffffff;
+    }
+
+    /* 5秒等待提示條 ＋ 聽音選圖互動列 */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      width: 100%;
+      gap: 6px;
+    }
+    .quiz-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #eef6f0;
+      border: 1.5px solid #9ab5a6;
+      border-radius: 12px;
+      padding: 5px 10px;
+      flex-shrink: 0;
+    }
+    .quiz-status {
+      font-size: 14px;
+      font-weight: 800;
+      color: #17382f;
+    }
+    .quiz-status.is-ok { color: #15803d; }
+    .quiz-status.is-retry { color: #b45309; }
+    .rehab-card.quiz-wrong {
+      opacity: 0.42;
+      filter: grayscale(40%);
+    }
+    .rehab-card.quiz-correct {
+      border: 4px solid #16a34a;
+      background: #dcfce7;
+      box-shadow: 0 0 0 3px #86efac;
+    }
+
+    /* ==================== 極簡頂部 ＋ 鎖定／全螢幕浮動化 ==================== */
+    .minimal-header {
+      padding: 4px 10px;
+      min-height: 40px;
+    }
+    body.is-locked .minimal-header,
+    body.is-fullscreen .minimal-header {
+      position: fixed;
+      top: 6px;
+      right: 8px;
+      left: auto;
+      background: transparent;
+      border-bottom: 0;
+      padding: 0;
+      min-height: 0;
+      pointer-events: none;
+    }
+    body.is-locked .minimal-header .header-left,
+    body.is-fullscreen .minimal-header .header-left,
+    body.is-locked .minimal-header .status-toast,
+    body.is-fullscreen .minimal-header .status-toast {
+      display: none;
+    }
+    body.is-locked .minimal-header .header-right,
+    body.is-fullscreen .minimal-header .header-right {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 3px 6px;
+      border-radius: 99px;
+      border: 1px solid #cbd9ce;
+      box-shadow: 0 2px 10px rgba(18, 50, 35, 0.12);
+    }
+
+    /* ==================== 設定抽屜內資訊列（取代固定頁尾） ==================== */
+    .drawer-footer-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px solid #c9dacd;
+      font-size: 12px;
+      color: #4b5d50;
+    }
+    .footer-btn-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: #ffffff;
+      border: 1.5px solid #9ab5a6;
+      color: #176354;
+      font-size: 12.5px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .footer-action-btn:hover {
+      background: #176354;
+      border-color: #176354;
+      color: #ffffff;
+    }
+    .footer-info-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      color: #55675a;
+      font-size: 12px;
+    }
+    .disclaimer-text {
+      font-weight: 650;
+      color: #495d50;
+    }
+
+    /* ==================== 直式／窄螢幕底部精簡翻頁列 ==================== */
+    @media (max-width: 768px), (orientation: portrait) and (max-width: 900px) {
+      .minimal-header {
+        padding: 4px 8px;
+      }
+      .status-toast {
+        display: none;
+      }
+      main {
+        padding: 6px;
+      }
+      .stage-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(0, 1fr) 42px;
+        gap: 6px;
+      }
+      .stage-wrap {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+      #card-grid {
+        gap: 6px;
+      }
+      #prev-page-btn {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      #next-page-btn {
+        grid-column: 2;
+        grid-row: 2;
+      }
+      .side-page-btn {
+        width: 100%;
+        height: 42px;
+        min-height: 42px;
+        border-radius: 12px;
+        padding: 4px 10px;
+        flex-direction: row;
+        gap: 6px;
+      }
+      .side-page-btn .arrow {
+        font-size: 16px;
+      }
+      .side-page-btn .btn-text {
+        font-size: 15px;
+        writing-mode: horizontal-tb;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="minimal-header">
+    <div class="header-left">
+      <span id="tier-badge" class="mode-badge">第三層｜生活溝通</span>
+      <h1 id="current-heading" class="current-title">1. 緊急與身體不適</h1>
+      <span id="progress-text" class="progress-pill">第 1–2 / 45 句（第 1 / 23 頁）</span>
+    </div>
+
+    <div class="header-right">
+      <span id="status" class="status-toast" role="status" aria-live="polite">點字卡發聲｜左右滑動翻頁</span>
+      <button type="button" id="control-toggle" class="mini-btn control-trigger" aria-expanded="false" aria-controls="control-drawer">
+        <span class="unlock-progress" aria-hidden="true"></span>
+        <span id="control-toggle-label">⚙️ 控制／設定</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="control-drawer" class="control-drawer" aria-label="模式與顯示設定" hidden>
+    <div class="control-inner">
+      <!-- 第一排：練習層級 ＋ 主題分類 ＋ 洗牌 -->
+      <div class="control-row">
+        <span id="lbl-tier" class="control-label">練習層級：</span>
+        <div class="tier-switch" role="tablist" aria-label="三層階梯模式">
+          <button type="button" class="tier-btn" data-tier="word" role="tab" aria-selected="false">1. 基礎單詞 (160)</button>
+          <button type="button" class="tier-btn" data-tier="structure" role="tab" aria-selected="false">2. 語言結構 (140)</button>
+          <button type="button" class="tier-btn" data-tier="comm" role="tab" aria-selected="true">3. 生活溝通 (300)</button>
+        </div>
+
+        <span id="lbl-category" class="control-label">主題分類：</span>
+        <select id="category-select" class="ctrl-select" aria-label="選擇主題分類"></select>
+        <button type="button" id="reset-order-btn" class="toggle-pill-btn">↻ 重新洗牌／回首頁</button>
+      </div>
+
+      <!-- 第二排：每頁張數 ＋ 排版 ＋ 圖片 ＋ 遮字練習 ＋ 語速 -->
+      <div class="control-row">
+        <span id="lbl-perpage" class="control-label">每頁張數：</span>
+        <div class="per-page-group" role="group" aria-label="每頁顯示數量">
+          <button type="button" class="per-page-btn" data-size="1" aria-pressed="false">1</button>
+          <button type="button" class="per-page-btn" data-size="2" aria-pressed="true">2</button>
+          <button type="button" class="per-page-btn" data-size="4" aria-pressed="false">4</button>
+          <button type="button" class="per-page-btn" data-size="6" aria-pressed="false">6</button>
+          <button type="button" class="per-page-btn" data-size="9" aria-pressed="false">9</button>
+        </div>
+
+        <button type="button" id="toggle-layout-btn" class="toggle-pill-btn is-active">⬓ 排版：上圖下文</button>
+        <button type="button" id="toggle-image-btn" class="toggle-pill-btn is-active" aria-pressed="true">🖼️ 顯示圖片</button>
+        <button type="button" id="toggle-quiz-btn" class="toggle-pill-btn" aria-pressed="false">🎧 聽音選圖</button>
+        <button type="button" id="toggle-rate-btn" class="toggle-pill-btn" aria-pressed="false">▶️ 正常 (1.0x)</button>
+        <button type="button" id="toggle-persona-btn" class="toggle-pill-btn is-active" aria-pressed="false" hidden>👨 目前：男｜↻ 換人</button>
+      </div>
+
+      <!-- 第三排：介面語言 ＋ 印尼文副標 ＋ 常用收藏 ＋ 鎖定設定 ＋ 全螢幕 ＋ 手打字發聲 -->
+      <div class="control-row">
+        <button type="button" id="toggle-lang-btn" class="toggle-pill-btn">🌐 Bahasa Indonesia</button>
+        <button type="button" id="toggle-subid-btn" class="toggle-pill-btn" aria-pressed="false">🇮🇩 卡片印尼文副標</button>
+        <button type="button" id="toggle-favonly-btn" class="toggle-pill-btn" aria-pressed="false">⭐ 只看常用 (0)</button>
+        <button type="button" id="lock-settings-btn" class="toggle-pill-btn">🔒 鎖定設定</button>
+        <button type="button" id="fullscreen-toggle" class="toggle-pill-btn" aria-pressed="false">⛶ 全螢幕</button>
+
+        <div class="custom-say-row">
+          <input type="text" id="custom-input" placeholder="手打字發聲（輸入想說的話…）" aria-label="手打字發聲">
+          <button type="button" id="play-custom-btn" class="toggle-pill-btn is-active">🔊 念出</button>
+        </div>
+      </div>
+      <!-- 第四排：治療分級示範（Lv.1–Lv.4）＋ 動態語意積木遮罩 -->
+      <div class="ladder-box">
+        <div class="ladder-row">
+          <span id="lbl-ladder" class="control-label">示範分級：</span>
+          <button type="button" class="ladder-btn" data-lv="1">Lv.1 看圖跟讀</button>
+          <button type="button" class="ladder-btn" data-lv="2">Lv.2 聽音指圖</button>
+          <button type="button" class="ladder-btn" data-lv="3">Lv.3 語境填空</button>
+          <button type="button" class="ladder-btn" data-lv="4">Lv.4 看圖說話</button>
+        </div>
+        <div id="ladder-tip" class="ladder-tip" hidden></div>
+        <div class="mask-row">
+          <span id="lbl-mask" class="control-label">遮字練習：</span>
+          <div id="mask-chips" class="mask-row"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer-info">
+        <div class="footer-btn-group">
+      <a id="link-ot" href="https://reliveot.github.io/card/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">👤 聯絡楊昀霖職能治療師</a>
+      <a id="link-guide" href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener noreferrer" class="footer-action-btn">📘 中風復健懶人包</a>
+    </div>
+    <div class="footer-info-group">
+      <span id="disclaimer-text" class="disclaimer-text">免責聲明：本工具協助日常溝通與復健練習，無法取代專業醫療評估或緊急求助。</span>
+      <span id="voice-note">點選卡片即可發聲</span>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div id="stage-container" class="stage-container">
+      <button type="button" id="prev-page-btn" class="side-page-btn" aria-label="上一頁">
+        <span class="arrow">◀</span>
+        <span id="prev-text" class="btn-text">上一頁</span>
+      </button>
+
+      <div class="stage-wrap">
+        <div id="quiz-bar" class="quiz-bar" hidden>
+          <button type="button" id="quiz-play-btn" class="toggle-pill-btn is-active">🔊 播放題目</button>
+          <span id="quiz-status" class="quiz-status">聽聲音，點選對應的圖片</span>
+          <button type="button" id="quiz-next-btn" class="toggle-pill-btn">↻ 換一題</button>
+        </div>
+        <div id="card-grid" class="card-grid" data-count="2" data-cols="2" data-rows="1"></div>
+      </div>
+
+      <button type="button" id="next-page-btn" class="side-page-btn" aria-label="下一頁">
+        <span class="arrow" id="next-arrow">▶</span>
+        <span class="btn-text" id="next-text">下一頁</span>
+      </button>
+    </div>
+  </main>
+
+<script src="data.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const data = window.APP_DATA;
+      const $ = id => document.getElementById(id);
+      const synth = window.speechSynthesis;
+      const supported = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
+
+      const STORAGE_KEYS = {
+        perPage: 'aphasia_v3_per_page',
+        showImage: 'aphasia_v3_show_image',
+        rate: 'aphasia_v3_speech_rate',
+        persona: 'aphasia_v3_comm_persona',
+        layout: 'aphasia_v3_layout_mode',
+        uiLang: 'aphasia_v3_ui_lang',
+        showSubId: 'aphasia_v3_show_sub_id',
+        favorites: 'aphasia_v3_favorites',
+        locked: 'aphasia_v3_settings_locked'
+      };
+
+      const VALID_PAGE_SIZES = [1, 2, 4, 6, 9];
+      const VALID_LAYOUTS = ['vertical', 'horizontal', 'overlay'];
+
+      const I18N = {
+        zh: {
+          tierNames: { word: '第一層｜基礎單詞', structure: '第二層｜語言結構', comm: '第三層｜生活溝通' },
+          tierBtns: { word: '1. 基礎單詞 (160)', structure: '2. 語言結構 (140)', comm: '3. 生活溝通 (300)' },
+          lblTier: '練習層級：',
+          lblCat: '主題分類：',
+          lblPerPage: '每頁張數：',
+          stop: '⏹ 停止',
+          ctrlOpen: '⚙️ 控制／設定',
+          ctrlClose: '✕ 收起設定',
+          ctrlLocked: '🔒 長按解鎖',
+          allRandomOpt: (n, u) => `全部隨機練習（共 ${n} ${u}）`,
+          favOpt: n => `⭐ 我的常用收藏（${n}）`,
+          allRandomHeading: (n, u) => `全部隨機（${n} ${u}）`,
+          favHeading: n => `⭐ 我的常用收藏（${n}）`,
+          resetAll: '↻ 重新洗牌',
+          resetCat: '↻ 回到第一頁',
+          layoutV: '⬓ 排版：上圖下文',
+          layoutH: '◧ 排版：左文右圖',
+          layoutO: '🎬 排版：大圖字幕',
+          imgOn: '🖼️ 顯示圖片',
+          imgOff: '🔤 純文字模式',
+          lblLadder: '示範分級：',
+          lblMask: '遮字練習：',
+          quizBtn: '🎧 聽音選圖',
+          quizPlay: '🔊 播放題目',
+          quizNext: '↻ 換一題',
+          quizPrompt: '聽聲音，點選對應的圖片',
+          quizOk: '✅ 答對了！',
+          quizRetry: '再聽一次看看',
+          maskShowAll: '👁️ 全部顯示',
+          maskHideAll: '🙈 全部遮住',
+          maskWordHint: '💡 首字提示',
+          roles: { agent: '主詞', time: '時間', place: '地點', tool: '工具', verb: '動作', object: '對象', state: '狀態', starter: '開頭', target: '關鍵需求' },
+          ladders: {
+            1: { btn: 'Lv.1 看圖跟讀', tip: '💡 家屬引導：先讓個案看圖、聽慢速示範，再跟著慢慢念一次。' },
+            2: { btn: 'Lv.2 聽音指圖', tip: '💡 家屬引導：按「播放題目」，請個案不靠文字、聽聲音指出對的圖片。' },
+            3: { btn: 'Lv.3 語境填空', tip: '💡 家屬引導：保留句型線索、遮住關鍵詞，給個案 5 秒思考時間，卡住再點卡片提示。' },
+            4: { btn: 'Lv.4 看圖說話', tip: '💡 家屬引導：拿掉所有文字線索，給個案 5 秒看圖自己說出完整句子，說完再點卡片核對。' }
+          },
+          rateVSlow: '🐢 特慢 (0.5x)',
+          rateSlow: '🚶 慢速 (0.75x)',
+          rateNormal: '▶️ 正常 (1.0x)',
+          rateFast: '🐇 稍快 (1.2x)',
+          langBtn: '🌐 Bahasa Indonesia',
+          subIdBtn: '🇮🇩 卡片印尼文副標',
+          favBtn: n => `⭐ 只看常用 (${n})`,
+          lockBtn: '🔒 鎖定設定',
+          personaM: '👨 目前：男｜↻ 換人',
+          personaF: '👩 目前：女｜↻ 換人',
+          personaGM: '👴 目前：爺爺｜↻ 換人',
+          personaGF: '👵 目前：奶奶｜↻ 換人',
+          fsOn: '⛶ 全螢幕',
+          fsOff: '⛶ 退出全螢幕',
+          customPlaceholder: '手打字發聲（輸入想說的話…）',
+          playCustom: '🔊 念出',
+          prevPage: '上一頁',
+          nextPage: '下一頁',
+          reshuffle: '新隨機',
+          backFirst: '回首頁',
+          toastDefault: '點字卡發聲｜左右滑動翻頁',
+          speaking: '正在說：',
+          spoken: '已播放：',
+          stopped: '已停止播放',
+          lockedToast: '設定已鎖定，長按右上角 1.2 秒可解鎖',
+          unlockedToast: '已解鎖設定面板',
+          cueTapHint: '點卡片揭曉',
+          emptyFav: '目前還沒有收藏任何卡片，點擊卡片右上角的 ☆ 即可加入常用！',
+          backToAll: '返回全部卡片',
+          linkOt: '👤 聯絡楊昀霖職能治療師',
+          linkGuide: '📘 中風復健懶人包',
+          disclaimer: '免責聲明：本工具協助日常溝通與復健練習，無法取代專業醫療評估或緊急求助。',
+          unitWord: '詞',
+          unitSent: '句',
+          progressSingle: (a, total, u, p, tp) => `第 ${a} / ${total} ${u}（第 ${p} / ${tp} 頁）`,
+          progressRange: (a, b, total, u, p, tp) => `第 ${a}–${b} / ${total} ${u}（第 ${p} / ${tp} 頁）`
+        },
+        id: {
+          tierNames: { word: 'Tahap 1｜Kosakata Dasar', structure: 'Tahap 2｜Struktur Kalimat', comm: 'Tahap 3｜Komunikasi Harian' },
+          tierBtns: { word: '1. Kosakata (160)', structure: '2. Kalimat (140)', comm: '3. Komunikasi (300)' },
+          lblTier: 'Tingkat:',
+          lblCat: 'Kategori:',
+          lblPerPage: 'Kartu/Hal:',
+          stop: '⏹ Stop',
+          ctrlOpen: '⚙️ Pengaturan',
+          ctrlClose: '✕ Tutup',
+          ctrlLocked: '🔒 Tahan Buka',
+          allRandomOpt: (n, u) => `Semua Acak (${n} ${u})`,
+          favOpt: n => `⭐ Favorit Saya (${n})`,
+          allRandomHeading: (n, u) => `Semua Acak (${n} ${u})`,
+          favHeading: n => `⭐ Favorit Saya (${n})`,
+          resetAll: '↻ Acak Ulang',
+          resetCat: '↻ Ke Hal 1',
+          layoutV: '⬓ Tata Letak: Atas-Bawah',
+          layoutH: '◧ Tata Letak: Teks Kiri',
+          layoutO: '🎬 Tata Letak: Subtitle',
+          imgOn: '🖼️ Tampilkan Gambar',
+          imgOff: '🔤 Teks Saja',
+          lblLadder: 'Tingkat Latihan:',
+          lblMask: 'Tutup Teks:',
+          quizBtn: '🎧 Tebak Gambar',
+          quizPlay: '🔊 Putar Soal',
+          quizNext: '↻ Soal Lain',
+          quizPrompt: 'Dengar suara, ketuk gambar yang tepat',
+          quizOk: '✅ Benar!',
+          quizRetry: 'Coba dengar lagi',
+          maskShowAll: '👁️ Tampilkan Semua',
+          maskHideAll: '🙈 Tutup Semua',
+          maskWordHint: '💡 Huruf Awal',
+          roles: { agent: 'Subjek', time: 'Waktu', place: 'Tempat', tool: 'Alat', verb: 'Kata Kerja', object: 'Objek', state: 'Kondisi', starter: 'Awalan', target: 'Inti' },
+          ladders: {
+            1: { btn: 'Lv.1 Ikuti Baca', tip: '💡 Panduan: Lihat gambar, dengar suara pelan, lalu tirukan perlahan.' },
+            2: { btn: 'Lv.2 Tunjuk Gambar', tip: '💡 Panduan: Putar suara soal, minta pasien menunjuk gambar yang sesuai.' },
+            3: { btn: 'Lv.3 Lengkapi Kalimat', tip: '💡 Panduan: Sebagian kata ditutup; beri waktu 5 detik sebelum membantu.' },
+            4: { btn: 'Lv.4 Bicara Mandiri', tip: '💡 Panduan: Semua teks ditutup; minta pasien berbicara dari gambar saja.' }
+          },
+          rateVSlow: '🐢 Sangat Pelan (0.5x)',
+          rateSlow: '🚶 Pelan (0.75x)',
+          rateNormal: '▶️ Normal (1.0x)',
+          rateFast: '🐇 Cepat (1.2x)',
+          langBtn: '🌐 繁體中文',
+          subIdBtn: '🇮🇩 Subjudul Indonesia',
+          favBtn: n => `⭐ Favorit (${n})`,
+          lockBtn: '🔒 Kunci Pengaturan',
+          personaM: '👨 Pria｜↻ Ganti',
+          personaF: '👩 Wanita｜↻ Ganti',
+          personaGM: '👴 Kakek｜↻ Ganti',
+          personaGF: '👵 Nenek｜↻ Ganti',
+          fsOn: '⛶ Layar Penuh',
+          fsOff: '⛶ Keluar Penuh',
+          customPlaceholder: 'Ketik kalimat Mandarin untuk diucapkan…',
+          playCustom: '🔊 Ucapkan',
+          prevPage: 'Sebel.',
+          nextPage: 'Lanjut',
+          reshuffle: 'Acak',
+          backFirst: 'Awal',
+          toastDefault: 'Ketuk kartu untuk bicara｜Geser untuk ganti hal',
+          speaking: 'Berbicara: ',
+          spoken: 'Selesai: ',
+          stopped: 'Dihentikan',
+          lockedToast: 'Terkunci. Tahan tombol 1.2 detik untuk membuka',
+          unlockedToast: 'Pengaturan dibuka',
+          cueTapHint: 'Ketuk utk buka',
+          emptyFav: 'Belum ada kartu favorit. Ketuk ikon ☆ di pojok kanan atas kartu untuk menyimpan!',
+          backToAll: 'Kembali ke Semua Kartu',
+          linkOt: '👤 Hubungi Terapis Okupasi',
+          linkGuide: '📘 Panduan Rehab Stroke',
+          disclaimer: 'Disclaimer: Alat bantu komunikasi & latihan harian, bukan pengganti evaluasi medis profesional.',
+          unitWord: 'kata',
+          unitSent: 'kalimat',
+          progressSingle: (a, total, u, p, tp) => `${a} / ${total} ${u} (Hal ${p} / ${tp})`,
+          progressRange: (a, b, total, u, p, tp) => `${a}–${b} / ${total} ${u} (Hal ${p} / ${tp})`
+        }
+      };
+
+      const loadPref = (k, fallback) => {
+        try { const v = localStorage.getItem(k); return v === null ? fallback : v; }
+        catch (e) { return fallback; }
+      };
+      const savePref = (k, v) => {
+        try { localStorage.setItem(k, String(v)); } catch (e) {}
+      };
+
+      let currentTier = 'comm';
+      let perPage = (() => {
+        const v = parseInt(loadPref(STORAGE_KEYS.perPage, '2'), 10);
+        return VALID_PAGE_SIZES.includes(v) ? v : 2;
+      })();
+      let showImage = loadPref(STORAGE_KEYS.showImage, 'true') !== 'false';
+      const PERSONAS = ['male', 'female', 'grandpa', 'grandma'];
+      let rawPersona = loadPref(STORAGE_KEYS.persona, 'male');
+      let commPersona = PERSONAS.includes(rawPersona) ? rawPersona : 'male';
+      const SPEECH_RATES = [1, 0.75, 0.5, 1.2];
+      let rawRate = parseFloat(loadPref(STORAGE_KEYS.rate, '1'));
+      let speechRate = SPEECH_RATES.includes(rawRate) ? rawRate : 1;
+      let layoutMode = (() => {
+        const v = loadPref(STORAGE_KEYS.layout, 'vertical');
+        return VALID_LAYOUTS.includes(v) ? v : 'vertical';
+      })();
+      let uiLang = loadPref(STORAGE_KEYS.uiLang, 'zh') === 'id' ? 'id' : 'zh';
+      let showSubId = loadPref(STORAGE_KEYS.showSubId, 'false') === 'true';
+      let fullHide = false;
+      let wordHint = false;
+      let maskedRoles = new Set();
+      let activeLadder = null;
+      let listenQuiz = false;
+      let quizTargetId = null;
+      let favorites = (() => {
+        try {
+          const arr = JSON.parse(loadPref(STORAGE_KEYS.favorites, '[]'));
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) { return new Set(); }
+      })();
+      let settingsLocked = loadPref(STORAGE_KEYS.locked, 'false') === 'true';
+
+      const tierState = {
+        word: { category: '__ALL__', anchorIndex: 0, shuffledAll: null },
+        structure: { category: '__ALL__', anchorIndex: 0, shuffledAll: null },
+        comm: { category: data.commCategories[0] || '__ALL__', anchorIndex: 0, shuffledAll: null }
+      };
+
+      let serial = 0;
+      let timer;
+      let swipeJustHappened = false;
+      let lastSpeakAt = 0;
+      let lastSpeakId = null;
+
+      const t = () => I18N[uiLang];
+      const catName = c => (uiLang === 'id' && data.categoryIdMap && data.categoryIdMap[c]) ? data.categoryIdMap[c] : c;
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function initShuffled() {
+        tierState.word.shuffledAll = shuffleArray(data.words);
+        tierState.structure.shuffledAll = shuffleArray(data.structures);
+        tierState.comm.shuffledAll = shuffleArray(data.communication);
+      }
+
+      function getTierSource() {
+        if (currentTier === 'word') return data.words;
+        if (currentTier === 'structure') return data.structures;
+        return data.communication;
+      }
+
+      function getTierCategories() {
+        if (currentTier === 'word') return data.wordCategories;
+        if (currentTier === 'structure') return data.structureCategories;
+        return data.commCategories;
+      }
+
+      function getTierFavCount() {
+        return getTierSource().filter(x => favorites.has(x.id)).length;
+      }
+
+      function getActivePool() {
+        const st = tierState[currentTier];
+        const src = getTierSource();
+        if (st.category === '__FAV__') {
+          return src.filter(item => favorites.has(item.id));
+        }
+        if (st.category === '__ALL__') {
+          if (!st.shuffledAll) st.shuffledAll = shuffleArray(src);
+          return st.shuffledAll;
+        }
+        return src.filter(item => item.category === st.category);
+      }
+
+      // ==================== 語音合成（含慢速詞組微停頓） ====================
+      function chooseVoice() {
+        if (!supported) return null;
+        const list = synth.getVoices();
+        return list.find(v => /^zh[-_]TW$/i.test(v.lang)) || list.find(v => /^zh/i.test(v.lang)) || null;
+      }
+
+      function voiceNote() {
+        const v = chooseVoice();
+        if (!supported) {
+          $('voice-note').textContent = uiLang === 'id' ? 'Browser tidak mendukung suara' : '此瀏覽器不支援語音';
+        } else if (v) {
+          $('voice-note').textContent = /^zh[-_]TW$/i.test(v.lang)
+            ? (uiLang === 'id' ? 'Suara Mandarin Taiwan' : '台灣華語語音')
+            : (uiLang === 'id' ? 'Suara Mandarin' : '中文語音');
+        } else {
+          $('voice-note').textContent = uiLang === 'id' ? 'Ketuk kartu untuk bicara' : '點選卡片即可發聲';
+        }
+      }
+
+      function stop() {
+        serial++;
+        clearTimeout(timer);
+        if (supported) synth.cancel();
+        document.querySelectorAll('.selected').forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+
+      function formatSlowSpeech(text) {
+        if (speechRate >= 1 || text.length <= 4) return text;
+        // 在常見句型轉折處加入微停頓逗號，幫助聽理解
+        return text
+          .replace(/(幫我|請幫我|在|用|把|所以|要記得|要先)/g, '，$1')
+          .replace(/^，/, '');
+      }
+
+      function findSlotsById(cardId) {
+        if (!cardId) return null;
+        const all = [...(data.structures || []), ...(data.communication || [])];
+        const found = all.find(x => x.id === cardId);
+        return found && Array.isArray(found.slots) && found.slots.length > 1 ? found.slots : null;
+      }
+
+      function speak(text, button, cardId) {
+        if (!text || !text.trim()) return;
+        const now = Date.now();
+        if (cardId && cardId === lastSpeakId && (now - lastSpeakAt) < 480) {
+          return; // 防手抖連點冷卻
+        }
+        lastSpeakAt = now;
+        lastSpeakId = cardId || null;
+
+        stop();
+        const id = serial;
+        if (button) {
+          button.classList.add('selected');
+          button.setAttribute('aria-pressed', 'true');
+        }
+        if (!supported) {
+          $('status').textContent = text;
+          return;
+        }
+
+        const voice = chooseVoice();
+        $('status').textContent = t().speaking + text;
+
+        // 慢速 / 特慢模式：若有語意積木，採積木分段＋詞間停頓，確保各種手機都能明顯聽出放慢與停頓
+        const slots = speechRate < 1 ? findSlotsById(cardId) : null;
+        if (slots) {
+          const segments = slots
+            .map(s => String(s.text || '').replace(/[，。！？、,.!?]/g, '').trim())
+            .filter(Boolean);
+          if (segments.length > 1) {
+            const pauseMs = speechRate <= 0.55 ? 360 : 220;
+            let segIdx = 0;
+            const finish = () => {
+              if (id !== serial) return;
+              clearTimeout(timer);
+              $('status').textContent = t().spoken + text;
+              if (button) button.classList.remove('selected');
+            };
+            const speakNext = () => {
+              if (id !== serial) return;
+              if (segIdx >= segments.length) {
+                finish();
+                return;
+              }
+              const u = new SpeechSynthesisUtterance(segments[segIdx]);
+              u.lang = 'zh-TW';
+              if (voice) u.voice = voice;
+              u.rate = speechRate;
+              u.onend = () => {
+                if (id !== serial) return;
+                segIdx++;
+                if (segIdx < segments.length) {
+                  timer = setTimeout(speakNext, pauseMs);
+                } else {
+                  finish();
+                }
+              };
+              u.onerror = () => { finish(); };
+              try { synth.speak(u); } catch (e) { finish(); }
+            };
+            timer = setTimeout(finish, segments.length * 3800);
+            speakNext();
+            return;
+          }
+        }
+
+        const spokenText = formatSlowSpeech(text);
+        const u = new SpeechSynthesisUtterance(spokenText);
+        u.lang = 'zh-TW';
+        if (voice) u.voice = voice;
+        u.rate = speechRate;
+        u.onend = () => {
+          if (id !== serial) return;
+          clearTimeout(timer);
+          $('status').textContent = t().spoken + text;
+          if (button) button.classList.remove('selected');
+        };
+        try {
+          synth.speak(u);
+          timer = setTimeout(() => {
+            if (id === serial) {
+              $('status').textContent = text;
+              if (button) button.classList.remove('selected');
+            }
+          }, speechRate < 1 ? 8500 : 5500);
+        } catch (e) {}
+      }
+
+      // ==================== 網格與排版計算 ====================
+      function computeGridColsRows(count) {
+        const isLandscape = window.innerWidth >= window.innerHeight * 1.05;
+        if (count === 1) return { cols: 1, rows: 1 };
+        if (count === 2) return isLandscape ? { cols: 2, rows: 1 } : { cols: 1, rows: 2 };
+        if (count === 4) return { cols: 2, rows: 2 };
+        if (count === 6) return isLandscape ? { cols: 3, rows: 2 } : { cols: 2, rows: 3 };
+        return { cols: 3, rows: 3 };
+      }
+
+      function shouldUseHorizontalCard() {
+        if (!showImage) return false;
+        return layoutMode === 'horizontal';
+      }
+
+      function applyGridDimensions() {
+        const { cols, rows } = computeGridColsRows(perPage);
+        const grid = $('card-grid');
+        grid.setAttribute('data-count', String(perPage));
+        grid.setAttribute('data-cols', String(cols));
+        grid.setAttribute('data-rows', String(rows));
+        grid.classList.toggle('overlay-text', !!(layoutMode === 'overlay' && showImage));
+        const useH = shouldUseHorizontalCard();
+        grid.querySelectorAll('.rehab-card:not(.text-only)').forEach(c => {
+          c.classList.toggle('layout-horizontal', useH);
+        });
+      }
+
+            function getItemText(item) {
+        return (currentTier === 'comm' && (commPersona === 'female' || commPersona === 'grandma') && item.textFemale) ? item.textFemale : item.text;
+      }
+      function getItemTextId(item) {
+        return (currentTier === 'comm' && (commPersona === 'female' || commPersona === 'grandma') && item.textIdFemale) ? item.textIdFemale : item.textId;
+      }
+
+      function isAnyMaskActive() {
+        return fullHide || wordHint || maskedRoles.size > 0;
+      }
+
+      function resetMasksOnSwitch() {
+        fullHide = false;
+        wordHint = false;
+        maskedRoles.clear();
+        activeLadder = null;
+      }
+
+      function getAvailableRolesForPool(pool) {
+        if (currentTier === 'word') return [];
+        const order = currentTier === 'structure'
+          ? ['agent', 'time', 'place', 'tool', 'verb', 'object', 'state']
+          : ['starter', 'verb', 'target'];
+        const found = new Set();
+        pool.forEach(it => {
+          if (Array.isArray(it.slots)) {
+            it.slots.forEach(s => { if (s.role !== 'func') found.add(s.role); });
+          }
+        });
+        return order.filter(r => found.has(r));
+      }
+
+      function maskItemText(item) {
+        const text = getItemText(item);
+        if (fullHide) return '• • •';
+        if (currentTier === 'word') {
+          if (!wordHint) return text;
+          let firstDone = false;
+          return Array.from(text).map(ch => {
+            if (/[，。？！、\s]/.test(ch)) return ch;
+            if (!firstDone) { firstDone = true; return ch; }
+            return '○';
+          }).join('');
+        }
+        if (maskedRoles.size === 0) return text;
+        if (!Array.isArray(item.slots) || !item.slots.length) return '• • •';
+        let anyMasked = false;
+        const out = item.slots.map(s => {
+          if (s.role !== 'func' && maskedRoles.has(s.role)) {
+            anyMasked = true;
+            return '○'.repeat(Math.max(1, Array.from(s.text).length));
+          }
+          return s.text;
+        }).join('');
+        return anyMasked ? out : text;
+      }
+
+      function renderMaskChips() {
+        const wrap = $('mask-chips');
+        wrap.replaceChildren();
+        const tr = t();
+
+        const showBtn = document.createElement('button');
+        showBtn.type = 'button';
+        showBtn.className = 'mask-chip is-reset' + (!isAnyMaskActive() ? ' is-active' : '');
+        showBtn.textContent = tr.maskShowAll;
+        showBtn.onclick = () => {
+          resetMasksOnSwitch();
+          syncControlUI();
+          renderStage();
+        };
+        wrap.append(showBtn);
+
+        if (currentTier === 'word') {
+          const hBtn = document.createElement('button');
+          hBtn.type = 'button';
+          hBtn.className = 'mask-chip' + (wordHint ? ' is-active' : '');
+          hBtn.textContent = tr.maskWordHint;
+          hBtn.onclick = () => {
+            fullHide = false;
+            wordHint = !wordHint;
+            activeLadder = null;
+            syncControlUI();
+            renderStage();
+          };
+          wrap.append(hBtn);
+        } else {
+          const roles = getAvailableRolesForPool(getActivePool());
+          roles.forEach(role => {
+            const rBtn = document.createElement('button');
+            rBtn.type = 'button';
+            rBtn.className = 'mask-chip' + (!fullHide && maskedRoles.has(role) ? ' is-active' : '');
+            rBtn.textContent = tr.roles[role] || role;
+            rBtn.onclick = () => {
+              fullHide = false;
+              activeLadder = null;
+              if (maskedRoles.has(role)) maskedRoles.delete(role);
+              else maskedRoles.add(role);
+              syncControlUI();
+              renderStage();
+            };
+            wrap.append(rBtn);
+          });
+        }
+
+        const hideBtn = document.createElement('button');
+        hideBtn.type = 'button';
+        hideBtn.className = 'mask-chip' + (fullHide ? ' is-active' : '');
+        hideBtn.textContent = tr.maskHideAll;
+        hideBtn.disabled = !showImage || listenQuiz;
+        hideBtn.onclick = () => {
+          if (!showImage || listenQuiz) return;
+          fullHide = !fullHide;
+          wordHint = false;
+          if (fullHide) maskedRoles.clear();
+          activeLadder = null;
+          syncControlUI();
+          renderStage();
+        };
+        wrap.append(hideBtn);
+
+        if (listenQuiz) {
+          wrap.querySelectorAll('.mask-chip').forEach(b => { b.disabled = true; });
+        }
+      }
+
+      // ==================== 同步控制列與多語系 UI ====================
+      function populateCategorySelect() {
+        const sel = $('category-select');
+        sel.replaceChildren();
+        const st = tierState[currentTier];
+        const src = getTierSource();
+        const cats = getTierCategories();
+        const unit = currentTier === 'word' ? t().unitWord : t().unitSent;
+
+        const favOpt = document.createElement('option');
+        favOpt.value = '__FAV__';
+        favOpt.textContent = t().favOpt(getTierFavCount());
+        sel.append(favOpt);
+
+        const allOpt = document.createElement('option');
+        allOpt.value = '__ALL__';
+        allOpt.textContent = t().allRandomOpt(src.length, unit);
+        sel.append(allOpt);
+
+        cats.forEach(c => {
+          const cnt = src.filter(x => x.category === c).length;
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = `${catName(c)}（${cnt} ${unit}）`;
+          sel.append(opt);
+        });
+
+        sel.value = st.category;
+      }
+
+      function syncControlUI() {
+        document.documentElement.lang = uiLang === 'id' ? 'id' : 'zh-Hant';
+        const tr = t();
+
+        $('lbl-tier').textContent = tr.lblTier;
+        $('lbl-category').textContent = tr.lblCat;
+        $('lbl-perpage').textContent = tr.lblPerPage;
+        $('prev-text').textContent = tr.prevPage;
+        $('custom-input').placeholder = tr.customPlaceholder;
+        $('play-custom-btn').textContent = tr.playCustom;
+        $('link-ot').textContent = tr.linkOt;
+        $('link-guide').textContent = tr.linkGuide;
+        $('disclaimer-text').textContent = tr.disclaimer;
+
+        const ctrlBtn = $('control-toggle');
+        const isOpen = !$('control-drawer').hidden;
+        ctrlBtn.classList.toggle('is-locked', settingsLocked);
+        document.body.classList.toggle('is-locked', settingsLocked);
+        $('control-toggle-label').textContent = settingsLocked
+          ? tr.ctrlLocked
+          : (isOpen ? tr.ctrlClose : tr.ctrlOpen);
+
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+          const key = btn.getAttribute('data-tier');
+          btn.textContent = tr.tierBtns[key];
+          btn.setAttribute('aria-selected', String(key === currentTier));
+        });
+        document.querySelectorAll('.per-page-btn').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(parseInt(btn.getAttribute('data-size'), 10) === perPage));
+        });
+
+        const layoutBtn = $('toggle-layout-btn');
+        layoutBtn.textContent = layoutMode === 'overlay' ? tr.layoutO : (layoutMode === 'horizontal' ? tr.layoutH : tr.layoutV);
+        layoutBtn.classList.toggle('is-active', showImage && layoutMode !== 'vertical');
+        layoutBtn.disabled = !showImage || listenQuiz;
+
+        const imgBtn = $('toggle-image-btn');
+        imgBtn.classList.toggle('is-active', showImage);
+        imgBtn.setAttribute('aria-pressed', String(showImage));
+        imgBtn.textContent = showImage ? tr.imgOn : tr.imgOff;
+
+        const qBtn = $('toggle-quiz-btn');
+        qBtn.textContent = tr.quizBtn;
+        qBtn.classList.toggle('is-active', listenQuiz);
+        qBtn.setAttribute('aria-pressed', String(listenQuiz));
+        qBtn.disabled = !showImage;
+
+        const pBtn = $('toggle-persona-btn');
+        pBtn.hidden = !(currentTier === 'comm' && showImage);
+        const personaLabelMap = { male: tr.personaM, female: tr.personaF, grandpa: tr.personaGM, grandma: tr.personaGF };
+        pBtn.textContent = personaLabelMap[commPersona] || tr.personaM;
+        pBtn.classList.toggle('is-active', commPersona !== 'male');
+        pBtn.setAttribute('aria-pressed', String(commPersona !== 'male'));
+
+        $('lbl-ladder').textContent = tr.lblLadder;
+        $('lbl-mask').textContent = tr.lblMask;
+        $('quiz-play-btn').textContent = tr.quizPlay;
+        $('quiz-next-btn').textContent = tr.quizNext;
+
+        document.querySelectorAll('.ladder-btn').forEach(btn => {
+          const lv = parseInt(btn.getAttribute('data-lv'), 10);
+          btn.textContent = tr.ladders[lv].btn;
+          btn.classList.toggle('is-active', activeLadder === lv);
+        });
+        const tipEl = $('ladder-tip');
+        if (activeLadder && tr.ladders[activeLadder]) {
+          tipEl.textContent = tr.ladders[activeLadder].tip;
+          tipEl.hidden = false;
+        } else {
+          tipEl.hidden = true;
+        }
+        renderMaskChips();
+
+        const rateBtn = $('toggle-rate-btn');
+        const rateLabelMap = { 0.5: tr.rateVSlow, 0.75: tr.rateSlow, 1: tr.rateNormal, 1.2: tr.rateFast };
+        const isCustomRate = speechRate !== 1;
+        rateBtn.classList.toggle('is-active', isCustomRate);
+        rateBtn.setAttribute('aria-pressed', String(isCustomRate));
+        rateBtn.textContent = rateLabelMap[speechRate] || tr.rateNormal;
+
+        const langBtn = $('toggle-lang-btn');
+        langBtn.textContent = tr.langBtn;
+        langBtn.classList.toggle('is-active', uiLang === 'id');
+
+        const subBtn = $('toggle-subid-btn');
+        subBtn.textContent = tr.subIdBtn;
+        subBtn.classList.toggle('is-active', showSubId);
+        subBtn.setAttribute('aria-pressed', String(showSubId));
+        subBtn.disabled = listenQuiz;
+
+        const favBtn = $('toggle-favonly-btn');
+        const favCount = getTierFavCount();
+        favBtn.textContent = tr.favBtn(favCount);
+        const isFavMode = tierState[currentTier].category === '__FAV__';
+        favBtn.classList.toggle('is-active', isFavMode);
+        favBtn.setAttribute('aria-pressed', String(isFavMode));
+
+        $('lock-settings-btn').textContent = tr.lockBtn;
+        $('fullscreen-toggle').textContent = document.fullscreenElement ? tr.fsOff : tr.fsOn;
+        voiceNote();
+      }
+
+      // ==================== 渲染卡片舞台 ====================
+      function renderStage() {
+        stop();
+        const tr = t();
+        const st = tierState[currentTier];
+        const pool = getActivePool();
+
+        $('tier-badge').textContent = tr.tierNames[currentTier];
+
+        const isFav = st.category === '__FAV__';
+        const isAll = st.category === '__ALL__';
+        const unit = currentTier === 'word' ? tr.unitWord : tr.unitSent;
+
+        if (isFav) {
+          $('current-heading').textContent = tr.favHeading(pool.length);
+          $('reset-order-btn').textContent = tr.resetCat;
+        } else if (isAll) {
+          $('current-heading').textContent = tr.allRandomHeading(pool.length, unit);
+          $('reset-order-btn').textContent = tr.resetAll;
+        } else {
+          $('current-heading').textContent = catName(st.category);
+          $('reset-order-btn').textContent = tr.resetCat;
+        }
+
+        const grid = $('card-grid');
+        grid.replaceChildren();
+
+        if (!pool.length) {
+          $('progress-text').textContent = '0 / 0';
+          applyGridDimensions();
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          const p = document.createElement('p');
+          p.textContent = tr.emptyFav;
+          const backBtn = document.createElement('button');
+          backBtn.type = 'button';
+          backBtn.className = 'toggle-pill-btn is-active';
+          backBtn.textContent = tr.backToAll;
+          backBtn.onclick = () => {
+            st.category = '__ALL__';
+            st.anchorIndex = 0;
+            populateCategorySelect();
+            syncControlUI();
+            renderStage();
+          };
+          empty.append(p, backBtn);
+          grid.append(empty);
+          $('prev-page-btn').disabled = true;
+          $('next-page-btn').disabled = true;
+          return;
+        }
+
+        $('next-page-btn').disabled = false;
+
+        if (st.anchorIndex >= pool.length) {
+          st.anchorIndex = Math.max(0, Math.floor((pool.length - 1) / perPage) * perPage);
+        }
+        if (st.anchorIndex < 0) st.anchorIndex = 0;
+
+        const pageIndex = Math.floor(st.anchorIndex / perPage);
+        const startIdx = pageIndex * perPage;
+        st.anchorIndex = startIdx;
+        const endIdx = Math.min(startIdx + perPage, pool.length);
+        const pageItems = pool.slice(startIdx, endIdx);
+        const totalPages = Math.ceil(pool.length / perPage);
+
+        $('progress-text').textContent = startIdx + 1 === endIdx
+          ? tr.progressSingle(startIdx + 1, pool.length, unit, pageIndex + 1, totalPages)
+          : tr.progressRange(startIdx + 1, endIdx, pool.length, unit, pageIndex + 1, totalPages);
+
+        const useHorizontal = shouldUseHorizontalCard();
+
+        pageItems.forEach(item => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'rehab-card';
+          if (useHorizontal) card.classList.add('layout-horizontal');
+          card.setAttribute('aria-pressed', 'false');
+          card.setAttribute('aria-label', getItemText(item));
+
+          // 收藏星號
+          const star = document.createElement('span');
+          star.className = 'fav-btn' + (favorites.has(item.id) ? ' is-fav' : '');
+          star.setAttribute('role', 'button');
+          star.setAttribute('tabindex', '0');
+          star.setAttribute('aria-label', '收藏');
+          star.textContent = favorites.has(item.id) ? '★' : '☆';
+          const toggleFav = ev => {
+            ev.stopPropagation();
+            ev.preventDefault();
+            if (favorites.has(item.id)) {
+              favorites.delete(item.id);
+              star.classList.remove('is-fav');
+              star.textContent = '☆';
+            } else {
+              favorites.add(item.id);
+              star.classList.add('is-fav');
+              star.textContent = '★';
+            }
+            savePref(STORAGE_KEYS.favorites, JSON.stringify(Array.from(favorites)));
+            populateCategorySelect();
+            syncControlUI();
+            if (st.category === '__FAV__') renderStage();
+          };
+          star.onclick = toggleFav;
+          star.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') toggleFav(ev); };
+          card.append(star);
+
+          const imgSrc = currentTier === 'comm' ? (commPersona === 'female' ? item.imageFemale : commPersona === 'grandpa' ? item.imageGrandpa : commPersona === 'grandma' ? item.imageGrandma : item.imageMale) : item.image;
+          if (showImage && imgSrc) {
+            const imgBox = document.createElement('div');
+            imgBox.className = 'img-box';
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = '';
+            img.onerror = () => {
+              imgBox.remove();
+              card.classList.remove('layout-horizontal');
+              card.classList.add('text-only');
+            };
+            imgBox.append(img);
+            card.append(imgBox);
+          } else {
+            card.classList.remove('layout-horizontal');
+            card.classList.add('text-only');
+          }
+
+          const textCol = document.createElement('div');
+          textCol.className = 'text-col';
+
+          const maskedNow = isAnyMaskActive();
+          const label = document.createElement('span');
+          label.className = 'label';
+          label.textContent = maskItemText(item);
+          textCol.append(label);
+
+          let subLabel = null;
+          if (showSubId && getItemTextId(item)) {
+            subLabel = document.createElement('span');
+            subLabel.className = 'sub-label';
+            subLabel.textContent = fullHide ? '' : getItemTextId(item);
+            textCol.append(subLabel);
+          }
+
+          let cueBadge = null;
+          if (maskedNow && !listenQuiz) {
+            cueBadge = document.createElement('span');
+            cueBadge.className = 'cue-hint';
+            cueBadge.textContent = tr.cueTapHint;
+            textCol.append(cueBadge);
+          }
+
+          card.append(textCol);
+
+          card.onclick = e => {
+            if (swipeJustHappened) {
+              e.preventDefault();
+              return;
+            }
+            if (listenQuiz && quizTargetId) {
+              if (item.id === quizTargetId) {
+                card.classList.remove('quiz-wrong');
+                card.classList.add('quiz-correct');
+                label.textContent = getItemText(item);
+                if (subLabel && getItemTextId(item)) subLabel.textContent = getItemTextId(item);
+                const qs = $('quiz-status');
+                qs.textContent = tr.quizOk;
+                qs.className = 'quiz-status is-ok';
+                speak(getItemText(item), card, item.id);
+              } else {
+                card.classList.add('quiz-wrong');
+                const qs = $('quiz-status');
+                qs.textContent = tr.quizRetry;
+                qs.className = 'quiz-status is-retry';
+              }
+              return;
+            }
+            if (maskedNow) {
+              label.textContent = getItemText(item);
+              if (subLabel && getItemTextId(item)) subLabel.textContent = getItemTextId(item);
+              if (cueBadge) cueBadge.remove();
+            }
+            speak(getItemText(item), card, item.id);
+          };
+
+          grid.append(card);
+        });
+
+        const quizBar = $('quiz-bar');
+        if (listenQuiz && pageItems.length > 0) {
+          const pick = pageItems[Math.floor(Math.random() * pageItems.length)];
+          quizTargetId = pick.id;
+          quizBar.hidden = false;
+          const qs = $('quiz-status');
+          qs.textContent = tr.quizPrompt;
+          qs.className = 'quiz-status';
+        } else {
+          quizTargetId = null;
+          quizBar.hidden = true;
+        }
+
+        applyGridDimensions();
+
+        $('prev-page-btn').disabled = pageIndex <= 0;
+        const isLastPage = pageIndex >= totalPages - 1;
+        if (isLastPage) {
+          $('next-arrow').textContent = '↻';
+          $('next-text').textContent = isAll ? tr.reshuffle : tr.backFirst;
+          $('next-page-btn').classList.add('restart-highlight');
+        } else {
+          $('next-arrow').textContent = '▶';
+          $('next-text').textContent = tr.nextPage;
+          $('next-page-btn').classList.remove('restart-highlight');
+        }
+      }
+
+      function goPrevPage() {
+        const st = tierState[currentTier];
+        const pageIndex = Math.floor(st.anchorIndex / perPage);
+        if (pageIndex > 0) {
+          st.anchorIndex = (pageIndex - 1) * perPage;
+          renderStage();
+        }
+      }
+
+      function goNextPage() {
+        const st = tierState[currentTier];
+        const pool = getActivePool();
+        if (!pool.length) return;
+        const totalPages = Math.ceil(pool.length / perPage);
+        const pageIndex = Math.floor(st.anchorIndex / perPage);
+
+        if (pageIndex < totalPages - 1) {
+          st.anchorIndex = (pageIndex + 1) * perPage;
+          renderStage();
+        } else {
+          if (st.category === '__ALL__') {
+            st.shuffledAll = shuffleArray(getTierSource());
+          }
+          st.anchorIndex = 0;
+          renderStage();
+        }
+      }
+
+      // ==================== 滑動換頁 ====================
+      function bindSwipe(el) {
+        let sx = 0, sy = 0, active = false;
+        const THRESHOLD = 50;
+
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) { active = false; return; }
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+          active = true;
+        }, { passive: true });
+
+        el.addEventListener('touchend', e => {
+          if (!active || !e.changedTouches.length) return;
+          active = false;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            swipeJustHappened = true;
+            setTimeout(() => { swipeJustHappened = false; }, 350);
+            if (dx < 0) goNextPage(); else goPrevPage();
+          }
+        }, { passive: true });
+
+        let mDown = false;
+        el.addEventListener('mousedown', e => {
+          if (e.button !== 0) return;
+          sx = e.clientX; sy = e.clientY; mDown = true;
+        });
+        el.addEventListener('mouseup', e => {
+          if (!mDown) return;
+          mDown = false;
+          const dx = e.clientX - sx;
+          const dy = e.clientY - sy;
+          if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            swipeJustHappened = true;
+            setTimeout(() => { swipeJustHappened = false; }, 350);
+            if (dx < 0) goNextPage(); else goPrevPage();
+          }
+        });
+      }
+      bindSwipe($('card-grid'));
+
+      // ==================== 控制面板與鎖定解鎖邏輯 ====================
+      let holdTimer = null;
+      const ctrlBtn = $('control-toggle');
+
+      function toggleDrawer(forceOpen) {
+        const drawer = $('control-drawer');
+        const willOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.hidden;
+        drawer.hidden = !willOpen;
+        ctrlBtn.setAttribute('aria-expanded', String(willOpen));
+        syncControlUI();
+      }
+
+      ctrlBtn.addEventListener('pointerdown', e => {
+        if (!settingsLocked) return;
+        ctrlBtn.classList.add('holding');
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          ctrlBtn.classList.remove('holding');
+          settingsLocked = false;
+          savePref(STORAGE_KEYS.locked, 'false');
+          toggleDrawer(true);
+          $('status').textContent = t().unlockedToast;
+        }, 1150);
+      });
+      const cancelHold = () => {
+        ctrlBtn.classList.remove('holding');
+        if (holdTimer) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+      };
+      ctrlBtn.addEventListener('pointerup', cancelHold);
+      ctrlBtn.addEventListener('pointerleave', cancelHold);
+      ctrlBtn.addEventListener('pointercancel', cancelHold);
+
+      ctrlBtn.onclick = () => {
+        if (settingsLocked) {
+          $('status').textContent = t().lockedToast;
+          return;
+        }
+        toggleDrawer();
+      };
+
+      $('lock-settings-btn').onclick = () => {
+        settingsLocked = true;
+        savePref(STORAGE_KEYS.locked, 'true');
+        toggleDrawer(false);
+        $('status').textContent = t().lockedToast;
+      };
+
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.onclick = () => {
+          const nextTier = btn.getAttribute('data-tier');
+          if (nextTier === currentTier) return;
+          currentTier = nextTier;
+          populateCategorySelect();
+          syncControlUI();
+          renderStage();
+        };
+      });
+
+      $('category-select').onchange = () => {
+        const st = tierState[currentTier];
+        st.category = $('category-select').value;
+        st.anchorIndex = 0;
+        syncControlUI();
+        renderStage();
+      };
+
+      $('reset-order-btn').onclick = () => {
+        const st = tierState[currentTier];
+        if (st.category === '__ALL__') {
+          st.shuffledAll = shuffleArray(getTierSource());
+        }
+        st.anchorIndex = 0;
+        renderStage();
+      };
+
+      document.querySelectorAll('.per-page-btn').forEach(btn => {
+        btn.onclick = () => {
+          const val = parseInt(btn.getAttribute('data-size'), 10);
+          if (!VALID_PAGE_SIZES.includes(val)) return;
+          const st = tierState[currentTier];
+          perPage = val;
+          st.anchorIndex = Math.floor(st.anchorIndex / perPage) * perPage;
+          savePref(STORAGE_KEYS.perPage, perPage);
+          syncControlUI();
+          renderStage();
+        };
+      });
+
+      $('toggle-layout-btn').onclick = () => {
+        const idx = VALID_LAYOUTS.indexOf(layoutMode);
+        layoutMode = VALID_LAYOUTS[(idx + 1) % VALID_LAYOUTS.length];
+        savePref(STORAGE_KEYS.layout, layoutMode);
+        syncControlUI();
+        renderStage();
+      };
+
+      $('toggle-image-btn').onclick = () => {
+        showImage = !showImage;
+        savePref(STORAGE_KEYS.showImage, showImage);
+        if (!showImage) {
+          if (listenQuiz) {
+            listenQuiz = false;
+            resetMasksOnSwitch();
+          } else if (fullHide) {
+            fullHide = false;
+            activeLadder = null;
+          }
+        }
+        syncControlUI();
+        renderStage();
+      };
+
+      $('toggle-quiz-btn').onclick = () => {
+        if (!showImage) return;
+        listenQuiz = !listenQuiz;
+        if (listenQuiz) {
+          fullHide = true;
+          wordHint = false;
+          maskedRoles.clear();
+          if (perPage < 2) { perPage = 4; savePref(STORAGE_KEYS.perPage, perPage); }
+        } else {
+          resetMasksOnSwitch();
+        }
+        syncControlUI();
+        renderStage();
+      };
+
+      $('quiz-play-btn').onclick = () => {
+        if (!quizTargetId) return;
+        const item = getActivePool().find(x => x.id === quizTargetId);
+        if (item) speak(getItemText(item), null, item.id);
+      };
+
+      $('quiz-next-btn').onclick = () => {
+        const grid = $('card-grid');
+        grid.querySelectorAll('.rehab-card').forEach(c => c.classList.remove('quiz-wrong', 'quiz-correct'));
+        renderStage();
+        if (quizTargetId) {
+          const item = getActivePool().find(x => x.id === quizTargetId);
+          if (item) speak(getItemText(item), null, item.id);
+        }
+      };
+
+      document.querySelectorAll('.ladder-btn').forEach(btn => {
+        btn.onclick = () => {
+          const lv = parseInt(btn.getAttribute('data-lv'), 10);
+          activeLadder = lv;
+          showImage = true;
+          savePref(STORAGE_KEYS.showImage, true);
+          maskedRoles.clear();
+          wordHint = false;
+          fullHide = false;
+          listenQuiz = false;
+
+          if (lv === 1) {
+            perPage = 2;
+            speechRate = 0.75;
+          } else if (lv === 2) {
+            perPage = 4;
+            speechRate = 0.75;
+            fullHide = true;
+            listenQuiz = true;
+          } else if (lv === 3) {
+            perPage = 2;
+            speechRate = 1;
+            if (currentTier === 'word') wordHint = true;
+            else if (currentTier === 'structure') {
+              const avail = getAvailableRolesForPool(getActivePool());
+              if (avail.includes('object')) maskedRoles.add('object');
+              else if (avail.includes('state')) maskedRoles.add('state');
+              else if (avail.includes('verb')) maskedRoles.add('verb');
+            } else {
+              maskedRoles.add('target');
+            }
+          } else if (lv === 4) {
+            perPage = 2;
+            speechRate = 1;
+            fullHide = true;
+          }
+          savePref(STORAGE_KEYS.perPage, perPage);
+          savePref(STORAGE_KEYS.rate, speechRate);
+          syncControlUI();
+          renderStage();
+        };
+      });
+
+      $('toggle-rate-btn').onclick = () => {
+        const idx = SPEECH_RATES.indexOf(speechRate);
+        speechRate = SPEECH_RATES[(idx + 1) % SPEECH_RATES.length];
+        savePref(STORAGE_KEYS.rate, speechRate);
+        syncControlUI();
+      };
+
+      $('toggle-lang-btn').onclick = () => {
+        uiLang = uiLang === 'zh' ? 'id' : 'zh';
+        savePref(STORAGE_KEYS.uiLang, uiLang);
+        populateCategorySelect();
+        syncControlUI();
+        renderStage();
+        $('status').textContent = t().toastDefault;
+      };
+
+      $('toggle-subid-btn').onclick = () => {
+        showSubId = !showSubId;
+        savePref(STORAGE_KEYS.showSubId, showSubId);
+        syncControlUI();
+        renderStage();
+      };
+
+      $('toggle-favonly-btn').onclick = () => {
+        const st = tierState[currentTier];
+        st.category = st.category === '__FAV__' ? '__ALL__' : '__FAV__';
+        st.anchorIndex = 0;
+        populateCategorySelect();
+        syncControlUI();
+        renderStage();
+      };
+
+      $('toggle-persona-btn').onclick = () => {
+        const idx = PERSONAS.indexOf(commPersona);
+        commPersona = PERSONAS[(idx + 1) % PERSONAS.length];
+        savePref(STORAGE_KEYS.persona, commPersona);
+        syncControlUI();
+        renderStage();
+      };
+
+      $('fullscreen-toggle').onclick = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      };
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = !!document.fullscreenElement;
+        document.body.classList.toggle('is-fullscreen', isFs);
+        $('fullscreen-toggle').classList.toggle('is-active', isFs);
+        syncControlUI();
+      });
+
+      $('play-custom-btn').onclick = () => speak($('custom-input').value);
+      $('custom-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') speak($('custom-input').value);
+      });
+
+      $('prev-page-btn').onclick = goPrevPage;
+      $('next-page-btn').onclick = goNextPage;
+
+      document.addEventListener('keydown', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+        if (e.key === 'ArrowLeft') goPrevPage();
+        else if (e.key === 'ArrowRight') goNextPage();
+      });
+
+      window.addEventListener('resize', applyGridDimensions);
+      if (supported) synth.addEventListener('voiceschanged', voiceNote);
+
+      initShuffled();
+      populateCategorySelect();
+      syncControlUI();
+      renderStage();
+      voiceNote();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
