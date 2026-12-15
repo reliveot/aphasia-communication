@@ -1,9 +1,0 @@
-{
-  "name": "失語症復健與生活溝通工具 V3｜吱吱復健",
-  "short_name": "失語症溝通V3",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#f4f6f2",
-  "theme_color": "#176354",
-  "description": "台灣成人失語症三層階梯復健與生活溝通圖卡工具（600張圖卡＋語音發聲）"
-}

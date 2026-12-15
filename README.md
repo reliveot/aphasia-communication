@@ -1,6 +1,6 @@
-# 失語症復健與生活溝通工具 V3.8（完整 GitHub Pages 一鍵上傳包）
+# 失語症復健與生活溝通工具 V3.10（完整 GitHub Pages 一鍵上傳包）
 
-本壓縮檔已包含網頁程式與 **全部 900 張圖卡**，解壓縮後即可直接上傳 GitHub，不需再手動補圖。
+本壓縮檔已包含網頁程式與 **全部 1,500 張圖卡**，解壓縮後即可直接上傳 GitHub，不需再手動補圖。
 
 ## 內含檔案結構
 - `index.html`、`data.js`、`data.json`、`sw.js`、`manifest.json`、`.nojekyll`
