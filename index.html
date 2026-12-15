@@ -261,6 +261,41 @@
       color: #ffffff;
       border-color: #bc6314;
     }
+    #toggle-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 40px;
+      padding: 4px 10px;
+      border-color: #176354;
+      background: #ffffff;
+      color: #163f33;
+      cursor: pointer;
+    }
+    #toggle-lang-btn * {
+      pointer-events: none;
+    }
+    #toggle-lang-btn .lang-current-flag {
+      font-size: 18px;
+      line-height: 1;
+      margin-right: 2px;
+    }
+    #toggle-lang-btn .lang-opt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5b7569;
+      transition: background 0.15s, color 0.15s;
+    }
+    #toggle-lang-btn .lang-opt.is-current {
+      background: #176354;
+      color: #ffffff;
+      font-weight: 900;
+    }
 
     .custom-say-row {
       display: flex;
@@ -1071,7 +1106,7 @@
 
       <!-- 第三排：介面語言 ＋ 印尼文副標 ＋ 常用收藏 ＋ 鎖定設定 ＋ 全螢幕 ＋ 手打字發聲 -->
       <div class="control-row">
-        <button type="button" id="toggle-lang-btn" class="toggle-pill-btn" aria-label="Switch interface language">🇹🇼 中文 ↻</button>
+        <button type="button" id="toggle-lang-btn" class="toggle-pill-btn" aria-label="Switch interface language"><span class="lang-current-flag">🇹🇼</span><span class="lang-opt is-current" data-lang="zh">中文</span><span class="lang-opt" data-lang="en">EN</span><span class="lang-opt" data-lang="id">ID</span></button>
         <button type="button" id="toggle-subid-btn" class="toggle-pill-btn" aria-pressed="false">💬 副標：關</button>
         <button type="button" id="toggle-favonly-btn" class="toggle-pill-btn" aria-pressed="false">⭐ 只看常用 (0)</button>
         <button type="button" id="lock-settings-btn" class="toggle-pill-btn">🔒 鎖定設定</button>
@@ -1316,29 +1351,44 @@
           progressRange: (a, b, total, u, p, tp) => `${a}–${b} / ${total} ${u} (Hal ${p} / ${tp})`
         },
         en: {
-          title: 'Aphasia Rehab & Daily AAC',
-          badge: 'Clinical Speech Practice & Caregiver AAC',
-          tierWord: 'Basic Words (160)',
-          tierStructure: 'Sentence Structures (140)',
-          tierComm: 'Daily Communication (300)',
+          tierNames: {
+            word: 'Level 1｜Basic Words',
+            structure: 'Level 2｜Sentence Structures',
+            comm: 'Level 3｜Daily Communication'
+          },
+          tierBtns: {
+            word: '1. Basic Words (160)',
+            structure: '2. Structures (140)',
+            comm: '3. Daily Comm (300)'
+          },
+          lblTier: 'Level:',
           lblCat: 'Category',
           lblPerPage: 'Per Page',
-          all: 'All',
-          favOnly: '⭐ Favorites',
+          stop: '⏹ Stop',
+          ctrlOpen: '⚙️ Controls',
+          ctrlClose: '✕ Close',
+          ctrlLocked: '🔒 Hold to Unlock',
+          allRandomOpt: (n, u) => `All Random (${n} ${u})`,
+          favOpt: n => `⭐ My Favorites (${n})`,
+          allRandomHeading: (n, u) => `All Random (${n} ${u})`,
+          favHeading: n => `⭐ My Favorites (${n})`,
+          resetAll: '↻ Shuffle',
+          resetCat: '↻ First Page',
           layoutV: '⬓ Layout: Top Image',
           layoutH: '◧ Layout: Side-by-Side',
           layoutO: '🎬 Layout: Big Subtitle',
           imgOn: '🖼️ Images: On',
           imgOff: '📝 Text Only',
           quizBtn: '🎧 Listen & Pick',
-          quizTitle: '🎧 Listen and pick the matching picture!',
+          quizPrompt: 'Listen and tap the matching picture',
           quizPlay: '🔊 Play Prompt',
           quizNext: '➡️ Next',
-          quizCorrect: '🎉 Correct! That is: ',
-          quizWrong: '💪 Almost! Listen again and try.',
+          quizOk: '✅ Correct!',
+          quizRetry: 'Listen again and try',
           lblLadder: 'Therapist Steps:',
           lblMask: 'Mask Words:',
-          maskFullHide: '🙈 Hide All Text',
+          maskShowAll: '👁️ Show All',
+          maskHideAll: '🙈 Hide All',
           maskWordHint: '💡 First-Char Hint',
           roles: { agent: 'Subject', time: 'Time', place: 'Place', tool: 'Tool', verb: 'Action', object: 'Object', state: 'State', starter: 'Starter', target: 'Key Need' },
           ladders: {
@@ -1412,7 +1462,7 @@
         const v = loadPref(STORAGE_KEYS.layout, 'vertical');
         return VALID_LAYOUTS.includes(v) ? v : 'vertical';
       })();
-      const UI_LANGS = ['zh', 'id', 'en'];
+      const UI_LANGS = ['zh', 'en', 'id'];
       let rawUiLang = loadPref(STORAGE_KEYS.uiLang, 'zh');
       let uiLang = UI_LANGS.includes(rawUiLang) ? rawUiLang : 'zh';
       const SUB_LANGS = ['off', 'id', 'en'];
@@ -1894,8 +1944,12 @@
         rateBtn.textContent = rateLabelMap[speechRate] || tr.rateNormal;
 
         const langBtn = $('toggle-lang-btn');
-        langBtn.textContent = tr.langBtn;
-        langBtn.classList.toggle('is-active', uiLang !== 'zh');
+        const flagMap = { zh: '🇹🇼', en: '🇺🇸', id: '🇮🇩' };
+        const flagEl = langBtn.querySelector('.lang-current-flag');
+        if (flagEl) flagEl.textContent = flagMap[uiLang] || '🇹🇼';
+        langBtn.querySelectorAll('.lang-opt').forEach(opt => {
+          opt.classList.toggle('is-current', opt.dataset.lang === uiLang);
+        });
 
         const subBtn = $('toggle-subid-btn');
         subBtn.textContent = subLang === 'id' ? tr.subId : subLang === 'en' ? tr.subEn : tr.subOff;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aphasia-aac-v3-13';
+const CACHE_NAME = 'aphasia-aac-v3-15';
 const CORE_ASSETS = ['./', './index.html', './data.js', './data.json', './manifest.json'];
 
 self.addEventListener('install', event => {
@@ -17,16 +17,35 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  const isImage = url.pathname.includes('/images/') || /\.(webp|png|jpg|jpeg|svg|ico)$/i.test(url.pathname);
+
+  if (isImage) {
+    event.respondWith(
+      caches.match(event.request).then(cached => {
+        if (cached) return cached;
+        return fetch(event.request).then(resp => {
+          if (resp && resp.status === 200) {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+          }
+          return resp;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first for HTML/JS/JSON so updates appear immediately without stale cache
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(resp => {
+    fetch(event.request)
+      .then(resp => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
         }
         return resp;
-      }).catch(() => cached);
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
