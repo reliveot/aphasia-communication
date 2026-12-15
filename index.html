@@ -261,22 +261,6 @@
       color: #ffffff;
       border-color: #bc6314;
     }
-    .lang-flag-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1px 4px;
-      border-radius: 5px;
-      opacity: 0.42;
-      transition: opacity 0.15s, background 0.15s;
-    }
-    .lang-flag-chip.is-current {
-      opacity: 1;
-      background: rgba(23, 99, 84, 0.14);
-    }
-    .toggle-pill-btn.is-active .lang-flag-chip.is-current {
-      background: rgba(255, 255, 255, 0.28);
-    }
 
     .custom-say-row {
       display: flex;
@@ -1087,7 +1071,7 @@
 
       <!-- 第三排：介面語言 ＋ 印尼文副標 ＋ 常用收藏 ＋ 鎖定設定 ＋ 全螢幕 ＋ 手打字發聲 -->
       <div class="control-row">
-        <button type="button" id="toggle-lang-btn" class="toggle-pill-btn" aria-label="Switch interface language">🌐 <span class="lang-flag-chip is-current" data-lang="zh">🇹🇼</span><span class="lang-flag-chip" data-lang="id">🇮🇩</span><span class="lang-flag-chip" data-lang="en">🇺🇸</span></button>
+        <button type="button" id="toggle-lang-btn" class="toggle-pill-btn" aria-label="Switch interface language">🇹🇼 中文 ↻</button>
         <button type="button" id="toggle-subid-btn" class="toggle-pill-btn" aria-pressed="false">💬 副標：關</button>
         <button type="button" id="toggle-favonly-btn" class="toggle-pill-btn" aria-pressed="false">⭐ 只看常用 (0)</button>
         <button type="button" id="lock-settings-btn" class="toggle-pill-btn">🔒 鎖定設定</button>
@@ -1218,7 +1202,7 @@
           rateSlow: '🚶 慢速 (0.75x)',
           rateNormal: '▶️ 正常 (1.0x)',
           rateFast: '🐇 稍快 (1.2x)',
-          langBtn: '🌐 介面：中文｜↻ 切換',
+          langBtn: '🇹🇼 中文 ↻',
           subOff: '💬 副標：關',
           subId: '💬 副標：🇮🇩',
           subEn: '💬 副標：🇺🇸',
@@ -1296,7 +1280,7 @@
           rateSlow: '🚶 Pelan (0.75x)',
           rateNormal: '▶️ Normal (1.0x)',
           rateFast: '🐇 Cepat (1.2x)',
-          langBtn: '🌐 Bahasa: ID｜↻ Ganti',
+          langBtn: '🇮🇩 ID ↻',
           subOff: '💬 Sub: Off',
           subId: '💬 Sub: 🇮🇩',
           subEn: '💬 Sub: 🇺🇸',
@@ -1367,7 +1351,7 @@
           rateSlow: '🚶 Slow (0.75x)',
           rateNormal: '▶️ Normal (1.0x)',
           rateFast: '🐇 Fast (1.2x)',
-          langBtn: '🌐 Lang: EN｜↻ Switch',
+          langBtn: '🇺🇸 EN ↻',
           subOff: '💬 Sub: Off',
           subId: '💬 Sub: 🇮🇩',
           subEn: '💬 Sub: 🇺🇸',
@@ -1910,10 +1894,8 @@
         rateBtn.textContent = rateLabelMap[speechRate] || tr.rateNormal;
 
         const langBtn = $('toggle-lang-btn');
+        langBtn.textContent = tr.langBtn;
         langBtn.classList.toggle('is-active', uiLang !== 'zh');
-        langBtn.querySelectorAll('.lang-flag-chip').forEach(chip => {
-          chip.classList.toggle('is-current', chip.dataset.lang === uiLang);
-        });
 
         const subBtn = $('toggle-subid-btn');
         subBtn.textContent = subLang === 'id' ? tr.subId : subLang === 'en' ? tr.subEn : tr.subOff;
