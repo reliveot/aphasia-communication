@@ -50,7 +50,8 @@
       "fileName": "IMG_W001.webp",
       "image": "images/words/IMG_W001.webp",
       "hasImage": true,
-      "textId": "Air putih"
+      "textId": "Air putih",
+      "textEn": "Water"
     },
     {
       "id": "W002",
@@ -62,7 +63,8 @@
       "fileName": "IMG_W002.webp",
       "image": "images/words/IMG_W002.webp",
       "hasImage": true,
-      "textId": "Nasi putih"
+      "textId": "Nasi putih",
+      "textEn": "Steamed rice"
     },
     {
       "id": "W003",
@@ -74,7 +76,8 @@
       "fileName": "IMG_W003.webp",
       "image": "images/words/IMG_W003.webp",
       "hasImage": true,
-      "textId": "Sup"
+      "textId": "Sup",
+      "textEn": "Soup"
     },
     {
       "id": "W004",
@@ -86,7 +89,8 @@
       "fileName": "IMG_W004.webp",
       "image": "images/words/IMG_W004.webp",
       "hasImage": true,
-      "textId": "Mi daging sapi"
+      "textId": "Mi daging sapi",
+      "textEn": "Beef noodle soup"
     },
     {
       "id": "W005",
@@ -98,7 +102,8 @@
       "fileName": "IMG_W005.webp",
       "image": "images/words/IMG_W005.webp",
       "hasImage": true,
-      "textId": "Bubur"
+      "textId": "Bubur",
+      "textEn": "Congee"
     },
     {
       "id": "W006",
@@ -110,7 +115,8 @@
       "fileName": "IMG_W006.webp",
       "image": "images/words/IMG_W006.webp",
       "hasImage": true,
-      "textId": "Roti"
+      "textId": "Roti",
+      "textEn": "Bread"
     },
     {
       "id": "W007",
@@ -122,7 +128,8 @@
       "fileName": "IMG_W007.webp",
       "image": "images/words/IMG_W007.webp",
       "hasImage": true,
-      "textId": "Susu"
+      "textId": "Susu",
+      "textEn": "Milk"
     },
     {
       "id": "W008",
@@ -134,7 +141,8 @@
       "fileName": "IMG_W008.webp",
       "image": "images/words/IMG_W008.webp",
       "hasImage": true,
-      "textId": "Teh"
+      "textId": "Teh",
+      "textEn": "Tea"
     },
     {
       "id": "W009",
@@ -146,7 +154,8 @@
       "fileName": "IMG_W009.webp",
       "image": "images/words/IMG_W009.webp",
       "hasImage": true,
-      "textId": "Kopi"
+      "textId": "Kopi",
+      "textEn": "Coffee"
     },
     {
       "id": "W010",
@@ -158,7 +167,8 @@
       "fileName": "IMG_W010.webp",
       "image": "images/words/IMG_W010.webp",
       "hasImage": true,
-      "textId": "Nasi kotak"
+      "textId": "Nasi kotak",
+      "textEn": "Bento box"
     },
     {
       "id": "W011",
@@ -170,7 +180,8 @@
       "fileName": "IMG_W011.webp",
       "image": "images/words/IMG_W011.webp",
       "hasImage": true,
-      "textId": "Pangsit rebus"
+      "textId": "Pangsit rebus",
+      "textEn": "Dumplings"
     },
     {
       "id": "W012",
@@ -182,7 +193,8 @@
       "fileName": "IMG_W012.webp",
       "image": "images/words/IMG_W012.webp",
       "hasImage": true,
-      "textId": "Telur"
+      "textId": "Telur",
+      "textEn": "Egg"
     },
     {
       "id": "W013",
@@ -194,7 +206,8 @@
       "fileName": "IMG_W013.webp",
       "image": "images/words/IMG_W013.webp",
       "hasImage": true,
-      "textId": "Tahu"
+      "textId": "Tahu",
+      "textEn": "Tofu"
     },
     {
       "id": "W014",
@@ -206,7 +219,8 @@
       "fileName": "IMG_W014.webp",
       "image": "images/words/IMG_W014.webp",
       "hasImage": true,
-      "textId": "Sayuran hijau"
+      "textId": "Sayuran hijau",
+      "textEn": "Vegetables"
     },
     {
       "id": "W015",
@@ -218,7 +232,8 @@
       "fileName": "IMG_W015.webp",
       "image": "images/words/IMG_W015.webp",
       "hasImage": true,
-      "textId": "Obat"
+      "textId": "Obat",
+      "textEn": "Medicine"
     },
     {
       "id": "W016",
@@ -230,7 +245,8 @@
       "fileName": "IMG_W016.webp",
       "image": "images/words/IMG_W016.webp",
       "hasImage": true,
-      "textId": "Apel"
+      "textId": "Apel",
+      "textEn": "Apple"
     },
     {
       "id": "W017",
@@ -242,7 +258,8 @@
       "fileName": "IMG_W017.webp",
       "image": "images/words/IMG_W017.webp",
       "hasImage": true,
-      "textId": "Pisang"
+      "textId": "Pisang",
+      "textEn": "Banana"
     },
     {
       "id": "W018",
@@ -254,7 +271,8 @@
       "fileName": "IMG_W018.webp",
       "image": "images/words/IMG_W018.webp",
       "hasImage": true,
-      "textId": "Jeruk"
+      "textId": "Jeruk",
+      "textEn": "Orange"
     },
     {
       "id": "W019",
@@ -266,7 +284,8 @@
       "fileName": "IMG_W019.webp",
       "image": "images/words/IMG_W019.webp",
       "hasImage": true,
-      "textId": "Jambu biji"
+      "textId": "Jambu biji",
+      "textEn": "Guava"
     },
     {
       "id": "W020",
@@ -278,7 +297,8 @@
       "fileName": "IMG_W020.webp",
       "image": "images/words/IMG_W020.webp",
       "hasImage": true,
-      "textId": "Pepaya"
+      "textId": "Pepaya",
+      "textEn": "Papaya"
     },
     {
       "id": "W021",
@@ -290,7 +310,8 @@
       "fileName": "IMG_W021.webp",
       "image": "images/words/IMG_W021.webp",
       "hasImage": true,
-      "textId": "Semangka"
+      "textId": "Semangka",
+      "textEn": "Watermelon"
     },
     {
       "id": "W022",
@@ -302,7 +323,8 @@
       "fileName": "IMG_W022.webp",
       "image": "images/words/IMG_W022.webp",
       "hasImage": true,
-      "textId": "Anggur"
+      "textId": "Anggur",
+      "textEn": "Grapes"
     },
     {
       "id": "W023",
@@ -314,7 +336,8 @@
       "fileName": "IMG_W023.webp",
       "image": "images/words/IMG_W023.webp",
       "hasImage": true,
-      "textId": "Jambu air"
+      "textId": "Jambu air",
+      "textEn": "Wax apple"
     },
     {
       "id": "W024",
@@ -326,7 +349,8 @@
       "fileName": "IMG_W024.webp",
       "image": "images/words/IMG_W024.webp",
       "hasImage": true,
-      "textId": "Kiwi"
+      "textId": "Kiwi",
+      "textEn": "Kiwi"
     },
     {
       "id": "W025",
@@ -338,7 +362,8 @@
       "fileName": "IMG_W025.webp",
       "image": "images/words/IMG_W025.webp",
       "hasImage": true,
-      "textId": "Mangga"
+      "textId": "Mangga",
+      "textEn": "Mango"
     },
     {
       "id": "W026",
@@ -350,7 +375,8 @@
       "fileName": "IMG_W026.webp",
       "image": "images/words/IMG_W026.webp",
       "hasImage": true,
-      "textId": "HP / Ponsel"
+      "textId": "HP / Ponsel",
+      "textEn": "Phone"
     },
     {
       "id": "W027",
@@ -362,7 +388,8 @@
       "fileName": "IMG_W027.webp",
       "image": "images/words/IMG_W027.webp",
       "hasImage": true,
-      "textId": "Kacamata"
+      "textId": "Kacamata",
+      "textEn": "Glasses"
     },
     {
       "id": "W028",
@@ -374,7 +401,8 @@
       "fileName": "IMG_W028.webp",
       "image": "images/words/IMG_W028.webp",
       "hasImage": true,
-      "textId": "Tisu"
+      "textId": "Tisu",
+      "textEn": "Tissue"
     },
     {
       "id": "W029",
@@ -386,7 +414,8 @@
       "fileName": "IMG_W029.webp",
       "image": "images/words/IMG_W029.webp",
       "hasImage": true,
-      "textId": "Popok"
+      "textId": "Popok",
+      "textEn": "Diaper"
     },
     {
       "id": "W030",
@@ -398,7 +427,8 @@
       "fileName": "IMG_W030.webp",
       "image": "images/words/IMG_W030.webp",
       "hasImage": true,
-      "textId": "Kursi roda"
+      "textId": "Kursi roda",
+      "textEn": "Wheelchair"
     },
     {
       "id": "W031",
@@ -410,7 +440,8 @@
       "fileName": "IMG_W031.webp",
       "image": "images/words/IMG_W031.webp",
       "hasImage": true,
-      "textId": "Bantal"
+      "textId": "Bantal",
+      "textEn": "Pillow"
     },
     {
       "id": "W032",
@@ -422,7 +453,8 @@
       "fileName": "IMG_W032.webp",
       "image": "images/words/IMG_W032.webp",
       "hasImage": true,
-      "textId": "Selimut"
+      "textId": "Selimut",
+      "textEn": "Blanket"
     },
     {
       "id": "W033",
@@ -434,7 +466,8 @@
       "fileName": "IMG_W033.webp",
       "image": "images/words/IMG_W033.webp",
       "hasImage": true,
-      "textId": "Remot"
+      "textId": "Remot",
+      "textEn": "Remote control"
     },
     {
       "id": "W034",
@@ -446,7 +479,8 @@
       "fileName": "IMG_W034.webp",
       "image": "images/words/IMG_W034.webp",
       "hasImage": true,
-      "textId": "TV"
+      "textId": "TV",
+      "textEn": "TV"
     },
     {
       "id": "W035",
@@ -458,7 +492,8 @@
       "fileName": "IMG_W035.webp",
       "image": "images/words/IMG_W035.webp",
       "hasImage": true,
-      "textId": "AC"
+      "textId": "AC",
+      "textEn": "Air conditioner"
     },
     {
       "id": "W036",
@@ -470,7 +505,8 @@
       "fileName": "IMG_W036.webp",
       "image": "images/words/IMG_W036.webp",
       "hasImage": true,
-      "textId": "Lampu"
+      "textId": "Lampu",
+      "textEn": "Light"
     },
     {
       "id": "W037",
@@ -482,7 +518,8 @@
       "fileName": "IMG_W037.webp",
       "image": "images/words/IMG_W037.webp",
       "hasImage": true,
-      "textId": "Kloset / Toilet"
+      "textId": "Kloset / Toilet",
+      "textEn": "Toilet"
     },
     {
       "id": "W038",
@@ -494,7 +531,8 @@
       "fileName": "IMG_W038.webp",
       "image": "images/words/IMG_W038.webp",
       "hasImage": true,
-      "textId": "Sikat gigi"
+      "textId": "Sikat gigi",
+      "textEn": "Toothbrush"
     },
     {
       "id": "W039",
@@ -506,7 +544,8 @@
       "fileName": "IMG_W039.webp",
       "image": "images/words/IMG_W039.webp",
       "hasImage": true,
-      "textId": "Handuk"
+      "textId": "Handuk",
+      "textEn": "Towel"
     },
     {
       "id": "W040",
@@ -518,7 +557,8 @@
       "fileName": "IMG_W040.webp",
       "image": "images/words/IMG_W040.webp",
       "hasImage": true,
-      "textId": "Kursi"
+      "textId": "Kursi",
+      "textEn": "Chair"
     },
     {
       "id": "W041",
@@ -530,7 +570,8 @@
       "fileName": "IMG_W041.webp",
       "image": "images/words/IMG_W041.webp",
       "hasImage": true,
-      "textId": "Kepala"
+      "textId": "Kepala",
+      "textEn": "Head"
     },
     {
       "id": "W042",
@@ -542,7 +583,8 @@
       "fileName": "IMG_W042.webp",
       "image": "images/words/IMG_W042.webp",
       "hasImage": true,
-      "textId": "Perut"
+      "textId": "Perut",
+      "textEn": "Stomach"
     },
     {
       "id": "W043",
@@ -554,7 +596,8 @@
       "fileName": "IMG_W043.webp",
       "image": "images/words/IMG_W043.webp",
       "hasImage": true,
-      "textId": "Tangan"
+      "textId": "Tangan",
+      "textEn": "Hand"
     },
     {
       "id": "W044",
@@ -566,7 +609,8 @@
       "fileName": "IMG_W044.webp",
       "image": "images/words/IMG_W044.webp",
       "hasImage": true,
-      "textId": "Kaki"
+      "textId": "Kaki",
+      "textEn": "Foot / Leg"
     },
     {
       "id": "W045",
@@ -578,7 +622,8 @@
       "fileName": "IMG_W045.webp",
       "image": "images/words/IMG_W045.webp",
       "hasImage": true,
-      "textId": "Bahu"
+      "textId": "Bahu",
+      "textEn": "Shoulder"
     },
     {
       "id": "W046",
@@ -590,7 +635,8 @@
       "fileName": "IMG_W046.webp",
       "image": "images/words/IMG_W046.webp",
       "hasImage": true,
-      "textId": "Tenggorokan"
+      "textId": "Tenggorokan",
+      "textEn": "Throat"
     },
     {
       "id": "W047",
@@ -602,7 +648,8 @@
       "fileName": "IMG_W047.webp",
       "image": "images/words/IMG_W047.webp",
       "hasImage": true,
-      "textId": "Dada"
+      "textId": "Dada",
+      "textEn": "Chest"
     },
     {
       "id": "W048",
@@ -614,7 +661,8 @@
       "fileName": "IMG_W048.webp",
       "image": "images/words/IMG_W048.webp",
       "hasImage": true,
-      "textId": "Mata"
+      "textId": "Mata",
+      "textEn": "Eyes"
     },
     {
       "id": "W049",
@@ -626,7 +674,8 @@
       "fileName": "IMG_W049.webp",
       "image": "images/words/IMG_W049.webp",
       "hasImage": true,
-      "textId": "Gigi"
+      "textId": "Gigi",
+      "textEn": "Teeth"
     },
     {
       "id": "W050",
@@ -638,7 +687,8 @@
       "fileName": "IMG_W050.webp",
       "image": "images/words/IMG_W050.webp",
       "hasImage": true,
-      "textId": "Punggung"
+      "textId": "Punggung",
+      "textEn": "Back"
     },
     {
       "id": "W051",
@@ -650,7 +700,8 @@
       "fileName": "IMG_W051.webp",
       "image": "images/words/IMG_W051.webp",
       "hasImage": true,
-      "textId": "Minum"
+      "textId": "Minum",
+      "textEn": "Drink"
     },
     {
       "id": "W052",
@@ -662,7 +713,8 @@
       "fileName": "IMG_W052.webp",
       "image": "images/words/IMG_W052.webp",
       "hasImage": true,
-      "textId": "Makan"
+      "textId": "Makan",
+      "textEn": "Eat"
     },
     {
       "id": "W053",
@@ -674,7 +726,8 @@
       "fileName": "IMG_W053.webp",
       "image": "images/words/IMG_W053.webp",
       "hasImage": true,
-      "textId": "Ke toilet"
+      "textId": "Ke toilet",
+      "textEn": "Use the toilet"
     },
     {
       "id": "W054",
@@ -686,7 +739,8 @@
       "fileName": "IMG_W054.webp",
       "image": "images/words/IMG_W054.webp",
       "hasImage": true,
-      "textId": "Cuci tangan"
+      "textId": "Cuci tangan",
+      "textEn": "Wash hands"
     },
     {
       "id": "W055",
@@ -698,7 +752,8 @@
       "fileName": "IMG_W055.webp",
       "image": "images/words/IMG_W055.webp",
       "hasImage": true,
-      "textId": "Cuci muka"
+      "textId": "Cuci muka",
+      "textEn": "Wash face"
     },
     {
       "id": "W056",
@@ -710,7 +765,8 @@
       "fileName": "IMG_W056.webp",
       "image": "images/words/IMG_W056.webp",
       "hasImage": true,
-      "textId": "Sikat gigi"
+      "textId": "Sikat gigi",
+      "textEn": "Brush teeth"
     },
     {
       "id": "W057",
@@ -722,7 +778,8 @@
       "fileName": "IMG_W057.webp",
       "image": "images/words/IMG_W057.webp",
       "hasImage": true,
-      "textId": "Mandi"
+      "textId": "Mandi",
+      "textEn": "Take a shower"
     },
     {
       "id": "W058",
@@ -734,7 +791,8 @@
       "fileName": "IMG_W058.webp",
       "image": "images/words/IMG_W058.webp",
       "hasImage": true,
-      "textId": "Ganti baju"
+      "textId": "Ganti baju",
+      "textEn": "Change clothes"
     },
     {
       "id": "W059",
@@ -746,7 +804,8 @@
       "fileName": "IMG_W059.webp",
       "image": "images/words/IMG_W059.webp",
       "hasImage": true,
-      "textId": "Balik badan"
+      "textId": "Balik badan",
+      "textEn": "Turn over"
     },
     {
       "id": "W060",
@@ -758,7 +817,8 @@
       "fileName": "IMG_W060.webp",
       "image": "images/words/IMG_W060.webp",
       "hasImage": true,
-      "textId": "Duduk"
+      "textId": "Duduk",
+      "textEn": "Sit"
     },
     {
       "id": "W061",
@@ -770,7 +830,8 @@
       "fileName": "IMG_W061.webp",
       "image": "images/words/IMG_W061.webp",
       "hasImage": true,
-      "textId": "Berbaring"
+      "textId": "Berbaring",
+      "textEn": "Lie down"
     },
     {
       "id": "W062",
@@ -782,7 +843,8 @@
       "fileName": "IMG_W062.webp",
       "image": "images/words/IMG_W062.webp",
       "hasImage": true,
-      "textId": "Berdiri"
+      "textId": "Berdiri",
+      "textEn": "Stand up"
     },
     {
       "id": "W063",
@@ -794,7 +856,8 @@
       "fileName": "IMG_W063.webp",
       "image": "images/words/IMG_W063.webp",
       "hasImage": true,
-      "textId": "Jalan"
+      "textId": "Jalan",
+      "textEn": "Walk"
     },
     {
       "id": "W064",
@@ -806,7 +869,8 @@
       "fileName": "IMG_W064.webp",
       "image": "images/words/IMG_W064.webp",
       "hasImage": true,
-      "textId": "Ambil"
+      "textId": "Ambil",
+      "textEn": "Take / Hold"
     },
     {
       "id": "W065",
@@ -818,7 +882,8 @@
       "fileName": "IMG_W065.webp",
       "image": "images/words/IMG_W065.webp",
       "hasImage": true,
-      "textId": "Buka / Nyalakan"
+      "textId": "Buka / Nyalakan",
+      "textEn": "Open / Turn on"
     },
     {
       "id": "W066",
@@ -830,7 +895,8 @@
       "fileName": "IMG_W066.webp",
       "image": "images/words/IMG_W066.webp",
       "hasImage": true,
-      "textId": "Tutup / Matikan"
+      "textId": "Tutup / Matikan",
+      "textEn": "Close / Turn off"
     },
     {
       "id": "W067",
@@ -842,7 +908,8 @@
       "fileName": "IMG_W067.webp",
       "image": "images/words/IMG_W067.webp",
       "hasImage": true,
-      "textId": "Telepon"
+      "textId": "Telepon",
+      "textEn": "Make a call"
     },
     {
       "id": "W068",
@@ -854,7 +921,8 @@
       "fileName": "IMG_W068.webp",
       "image": "images/words/IMG_W068.webp",
       "hasImage": true,
-      "textId": "Lihat / Tonton"
+      "textId": "Lihat / Tonton",
+      "textEn": "Look / Watch"
     },
     {
       "id": "W069",
@@ -866,7 +934,8 @@
       "fileName": "IMG_W069.webp",
       "image": "images/words/IMG_W069.webp",
       "hasImage": true,
-      "textId": "Dengar"
+      "textId": "Dengar",
+      "textEn": "Listen"
     },
     {
       "id": "W070",
@@ -878,7 +947,8 @@
       "fileName": "IMG_W070.webp",
       "image": "images/words/IMG_W070.webp",
       "hasImage": true,
-      "textId": "Terapi / Rehab"
+      "textId": "Terapi / Rehab",
+      "textEn": "Do rehab"
     },
     {
       "id": "W071",
@@ -890,7 +960,8 @@
       "fileName": "IMG_W071.webp",
       "image": "images/words/IMG_W071.webp",
       "hasImage": true,
-      "textId": "Suami / Bapak"
+      "textId": "Suami / Bapak",
+      "textEn": "Husband"
     },
     {
       "id": "W072",
@@ -902,7 +973,8 @@
       "fileName": "IMG_W072.webp",
       "image": "images/words/IMG_W072.webp",
       "hasImage": true,
-      "textId": "Istri / Ibu"
+      "textId": "Istri / Ibu",
+      "textEn": "Wife"
     },
     {
       "id": "W073",
@@ -914,7 +986,8 @@
       "fileName": "IMG_W073.webp",
       "image": "images/words/IMG_W073.webp",
       "hasImage": true,
-      "textId": "Ayah"
+      "textId": "Ayah",
+      "textEn": "Dad"
     },
     {
       "id": "W074",
@@ -926,7 +999,8 @@
       "fileName": "IMG_W074.webp",
       "image": "images/words/IMG_W074.webp",
       "hasImage": true,
-      "textId": "Ibu"
+      "textId": "Ibu",
+      "textEn": "Mom"
     },
     {
       "id": "W075",
@@ -938,7 +1012,8 @@
       "fileName": "IMG_W075.webp",
       "image": "images/words/IMG_W075.webp",
       "hasImage": true,
-      "textId": "Anak laki-laki"
+      "textId": "Anak laki-laki",
+      "textEn": "Son"
     },
     {
       "id": "W076",
@@ -950,7 +1025,8 @@
       "fileName": "IMG_W076.webp",
       "image": "images/words/IMG_W076.webp",
       "hasImage": true,
-      "textId": "Anak perempuan"
+      "textId": "Anak perempuan",
+      "textEn": "Daughter"
     },
     {
       "id": "W077",
@@ -962,7 +1038,8 @@
       "fileName": "IMG_W077.webp",
       "image": "images/words/IMG_W077.webp",
       "hasImage": true,
-      "textId": "Dokter"
+      "textId": "Dokter",
+      "textEn": "Doctor"
     },
     {
       "id": "W078",
@@ -974,7 +1051,8 @@
       "fileName": "IMG_W078.webp",
       "image": "images/words/IMG_W078.webp",
       "hasImage": true,
-      "textId": "Perawat"
+      "textId": "Perawat",
+      "textEn": "Nurse"
     },
     {
       "id": "W079",
@@ -986,7 +1064,8 @@
       "fileName": "IMG_W079.webp",
       "image": "images/words/IMG_W079.webp",
       "hasImage": true,
-      "textId": "Terapis"
+      "textId": "Terapis",
+      "textEn": "Therapist"
     },
     {
       "id": "W080",
@@ -998,7 +1077,8 @@
       "fileName": "IMG_W080.webp",
       "image": "images/words/IMG_W080.webp",
       "hasImage": true,
-      "textId": "Perawat lansia / Caregiver"
+      "textId": "Perawat lansia / Caregiver",
+      "textEn": "Caregiver"
     },
     {
       "id": "W081",
@@ -1010,7 +1090,8 @@
       "fileName": "IMG_W081.webp",
       "image": "images/words/IMG_W081.webp",
       "hasImage": true,
-      "textId": "Rumah"
+      "textId": "Rumah",
+      "textEn": "Home"
     },
     {
       "id": "W082",
@@ -1022,7 +1103,8 @@
       "fileName": "IMG_W082.webp",
       "image": "images/words/IMG_W082.webp",
       "hasImage": true,
-      "textId": "Kamar"
+      "textId": "Kamar",
+      "textEn": "Bedroom"
     },
     {
       "id": "W083",
@@ -1034,7 +1116,8 @@
       "fileName": "IMG_W083.webp",
       "image": "images/words/IMG_W083.webp",
       "hasImage": true,
-      "textId": "Toilet / Kamar mandi"
+      "textId": "Toilet / Kamar mandi",
+      "textEn": "Bathroom"
     },
     {
       "id": "W084",
@@ -1046,7 +1129,8 @@
       "fileName": "IMG_W084.webp",
       "image": "images/words/IMG_W084.webp",
       "hasImage": true,
-      "textId": "Rumah sakit"
+      "textId": "Rumah sakit",
+      "textEn": "Hospital"
     },
     {
       "id": "W085",
@@ -1058,7 +1142,8 @@
       "fileName": "IMG_W085.webp",
       "image": "images/words/IMG_W085.webp",
       "hasImage": true,
-      "textId": "Ruang rehabilitasi"
+      "textId": "Ruang rehabilitasi",
+      "textEn": "Rehab room"
     },
     {
       "id": "W086",
@@ -1070,7 +1155,8 @@
       "fileName": "IMG_W086.webp",
       "image": "images/words/IMG_W086.webp",
       "hasImage": true,
-      "textId": "Taman"
+      "textId": "Taman",
+      "textEn": "Park"
     },
     {
       "id": "W087",
@@ -1082,7 +1168,8 @@
       "fileName": "IMG_W087.webp",
       "image": "images/words/IMG_W087.webp",
       "hasImage": true,
-      "textId": "Supermarket"
+      "textId": "Supermarket",
+      "textEn": "Supermarket"
     },
     {
       "id": "W088",
@@ -1094,7 +1181,8 @@
       "fileName": "IMG_W088.webp",
       "image": "images/words/IMG_W088.webp",
       "hasImage": true,
-      "textId": "Restoran"
+      "textId": "Restoran",
+      "textEn": "Restaurant"
     },
     {
       "id": "W089",
@@ -1106,7 +1194,8 @@
       "fileName": "IMG_W089.webp",
       "image": "images/words/IMG_W089.webp",
       "hasImage": true,
-      "textId": "Pasar tradisional"
+      "textId": "Pasar tradisional",
+      "textEn": "Traditional market"
     },
     {
       "id": "W090",
@@ -1118,7 +1207,8 @@
       "fileName": "IMG_W090.webp",
       "image": "images/words/IMG_W090.webp",
       "hasImage": true,
-      "textId": "Ruang tamu"
+      "textId": "Ruang tamu",
+      "textEn": "Living room"
     },
     {
       "id": "W091",
@@ -1130,7 +1220,8 @@
       "fileName": "IMG_W091.webp",
       "image": "images/words/IMG_W091.webp",
       "hasImage": true,
-      "textId": "Senang"
+      "textId": "Senang",
+      "textEn": "Happy"
     },
     {
       "id": "W092",
@@ -1142,7 +1233,8 @@
       "fileName": "IMG_W092.webp",
       "image": "images/words/IMG_W092.webp",
       "hasImage": true,
-      "textId": "Sedih"
+      "textId": "Sedih",
+      "textEn": "Sad"
     },
     {
       "id": "W093",
@@ -1154,7 +1246,8 @@
       "fileName": "IMG_W093.webp",
       "image": "images/words/IMG_W093.webp",
       "hasImage": true,
-      "textId": "Marah"
+      "textId": "Marah",
+      "textEn": "Angry"
     },
     {
       "id": "W094",
@@ -1166,7 +1259,8 @@
       "fileName": "IMG_W094.webp",
       "image": "images/words/IMG_W094.webp",
       "hasImage": true,
-      "textId": "Takut"
+      "textId": "Takut",
+      "textEn": "Scared"
     },
     {
       "id": "W095",
@@ -1178,7 +1272,8 @@
       "fileName": "IMG_W095.webp",
       "image": "images/words/IMG_W095.webp",
       "hasImage": true,
-      "textId": "Khawatir"
+      "textId": "Khawatir",
+      "textEn": "Worried"
     },
     {
       "id": "W096",
@@ -1190,7 +1285,8 @@
       "fileName": "IMG_W096.webp",
       "image": "images/words/IMG_W096.webp",
       "hasImage": true,
-      "textId": "Lelah / Capek"
+      "textId": "Lelah / Capek",
+      "textEn": "Tired"
     },
     {
       "id": "W097",
@@ -1202,7 +1298,8 @@
       "fileName": "IMG_W097.webp",
       "image": "images/words/IMG_W097.webp",
       "hasImage": true,
-      "textId": "Sakit / Nyeri"
+      "textId": "Sakit / Nyeri",
+      "textEn": "In pain"
     },
     {
       "id": "W098",
@@ -1214,7 +1311,8 @@
       "fileName": "IMG_W098.webp",
       "image": "images/words/IMG_W098.webp",
       "hasImage": true,
-      "textId": "Pusing"
+      "textId": "Pusing",
+      "textEn": "Dizzy"
     },
     {
       "id": "W099",
@@ -1226,7 +1324,8 @@
       "fileName": "IMG_W099.webp",
       "image": "images/words/IMG_W099.webp",
       "hasImage": true,
-      "textId": "Dingin"
+      "textId": "Dingin",
+      "textEn": "Cold"
     },
     {
       "id": "W100",
@@ -1238,7 +1337,8 @@
       "fileName": "IMG_W100.webp",
       "image": "images/words/IMG_W100.webp",
       "hasImage": true,
-      "textId": "Panas"
+      "textId": "Panas",
+      "textEn": "Hot"
     },
     {
       "id": "W101",
@@ -1250,7 +1350,8 @@
       "fileName": "IMG_W101.webp",
       "image": "images/words/IMG_W101.webp",
       "hasImage": true,
-      "textId": "Camilan"
+      "textId": "Camilan",
+      "textEn": "Snacks"
     },
     {
       "id": "W102",
@@ -1262,7 +1363,8 @@
       "fileName": "IMG_W102.webp",
       "image": "images/words/IMG_W102.webp",
       "hasImage": true,
-      "textId": "Kue"
+      "textId": "Kue",
+      "textEn": "Cake"
     },
     {
       "id": "W103",
@@ -1274,7 +1376,8 @@
       "fileName": "IMG_W103.webp",
       "image": "images/words/IMG_W103.webp",
       "hasImage": true,
-      "textId": "Air hangat"
+      "textId": "Air hangat",
+      "textEn": "Warm water"
     },
     {
       "id": "W104",
@@ -1286,7 +1389,8 @@
       "fileName": "IMG_W104.webp",
       "image": "images/words/IMG_W104.webp",
       "hasImage": true,
-      "textId": "Sedotan"
+      "textId": "Sedotan",
+      "textEn": "Straw"
     },
     {
       "id": "W105",
@@ -1298,7 +1402,8 @@
       "fileName": "IMG_W105.webp",
       "image": "images/words/IMG_W105.webp",
       "hasImage": true,
-      "textId": "Sendok"
+      "textId": "Sendok",
+      "textEn": "Spoon"
     },
     {
       "id": "W106",
@@ -1310,7 +1415,8 @@
       "fileName": "IMG_W106.webp",
       "image": "images/words/IMG_W106.webp",
       "hasImage": true,
-      "textId": "Sumpit"
+      "textId": "Sumpit",
+      "textEn": "Chopsticks"
     },
     {
       "id": "W107",
@@ -1322,7 +1428,8 @@
       "fileName": "IMG_W107.webp",
       "image": "images/words/IMG_W107.webp",
       "hasImage": true,
-      "textId": "Mangkuk"
+      "textId": "Mangkuk",
+      "textEn": "Bowl"
     },
     {
       "id": "W108",
@@ -1334,7 +1441,8 @@
       "fileName": "IMG_W108.webp",
       "image": "images/words/IMG_W108.webp",
       "hasImage": true,
-      "textId": "Gelas / Cangkir"
+      "textId": "Gelas / Cangkir",
+      "textEn": "Cup"
     },
     {
       "id": "W109",
@@ -1346,7 +1454,8 @@
       "fileName": "IMG_W109.webp",
       "image": "images/words/IMG_W109.webp",
       "hasImage": true,
-      "textId": "Tongkat jalan"
+      "textId": "Tongkat jalan",
+      "textEn": "Cane"
     },
     {
       "id": "W110",
@@ -1358,7 +1467,8 @@
       "fileName": "IMG_W110.webp",
       "image": "images/words/IMG_W110.webp",
       "hasImage": true,
-      "textId": "Walker / Alat bantu jalan"
+      "textId": "Walker / Alat bantu jalan",
+      "textEn": "Walker"
     },
     {
       "id": "W111",
@@ -1370,7 +1480,8 @@
       "fileName": "IMG_W111.webp",
       "image": "images/words/IMG_W111.webp",
       "hasImage": true,
-      "textId": "Bidai / Splint"
+      "textId": "Bidai / Splint",
+      "textEn": "Splint"
     },
     {
       "id": "W112",
@@ -1382,7 +1493,8 @@
       "fileName": "IMG_W112.webp",
       "image": "images/words/IMG_W112.webp",
       "hasImage": true,
-      "textId": "Kipas angin"
+      "textId": "Kipas angin",
+      "textEn": "Electric fan"
     },
     {
       "id": "W113",
@@ -1394,7 +1506,8 @@
       "fileName": "IMG_W113.webp",
       "image": "images/words/IMG_W113.webp",
       "hasImage": true,
-      "textId": "Jendela"
+      "textId": "Jendela",
+      "textEn": "Window"
     },
     {
       "id": "W114",
@@ -1406,7 +1519,8 @@
       "fileName": "IMG_W114.webp",
       "image": "images/words/IMG_W114.webp",
       "hasImage": true,
-      "textId": "Tirai / Gorden"
+      "textId": "Tirai / Gorden",
+      "textEn": "Curtains"
     },
     {
       "id": "W115",
@@ -1418,7 +1532,8 @@
       "fileName": "IMG_W115.webp",
       "image": "images/words/IMG_W115.webp",
       "hasImage": true,
-      "textId": "Pintu"
+      "textId": "Pintu",
+      "textEn": "Door"
     },
     {
       "id": "W116",
@@ -1430,7 +1545,8 @@
       "fileName": "IMG_W116.webp",
       "image": "images/words/IMG_W116.webp",
       "hasImage": true,
-      "textId": "Jaket"
+      "textId": "Jaket",
+      "textEn": "Jacket"
     },
     {
       "id": "W117",
@@ -1442,7 +1558,8 @@
       "fileName": "IMG_W117.webp",
       "image": "images/words/IMG_W117.webp",
       "hasImage": true,
-      "textId": "Sepatu"
+      "textId": "Sepatu",
+      "textEn": "Shoes"
     },
     {
       "id": "W118",
@@ -1454,7 +1571,8 @@
       "fileName": "IMG_W118.webp",
       "image": "images/words/IMG_W118.webp",
       "hasImage": true,
-      "textId": "Payung"
+      "textId": "Payung",
+      "textEn": "Umbrella"
     },
     {
       "id": "W119",
@@ -1466,7 +1584,8 @@
       "fileName": "IMG_W119.webp",
       "image": "images/words/IMG_W119.webp",
       "hasImage": true,
-      "textId": "Tensimeter"
+      "textId": "Tensimeter",
+      "textEn": "BP monitor"
     },
     {
       "id": "W120",
@@ -1478,7 +1597,8 @@
       "fileName": "IMG_W120.webp",
       "image": "images/words/IMG_W120.webp",
       "hasImage": true,
-      "textId": "Pinggang"
+      "textId": "Pinggang",
+      "textEn": "Lower back"
     },
     {
       "id": "W121",
@@ -1490,7 +1610,8 @@
       "fileName": "IMG_W121.webp",
       "image": "images/words/IMG_W121.webp",
       "hasImage": true,
-      "textId": "Lutut"
+      "textId": "Lutut",
+      "textEn": "Knee"
     },
     {
       "id": "W122",
@@ -1502,7 +1623,8 @@
       "fileName": "IMG_W122.webp",
       "image": "images/words/IMG_W122.webp",
       "hasImage": true,
-      "textId": "Leher"
+      "textId": "Leher",
+      "textEn": "Neck"
     },
     {
       "id": "W123",
@@ -1514,7 +1636,8 @@
       "fileName": "IMG_W123.webp",
       "image": "images/words/IMG_W123.webp",
       "hasImage": true,
-      "textId": "Betis"
+      "textId": "Betis",
+      "textEn": "Calf"
     },
     {
       "id": "W124",
@@ -1526,7 +1649,8 @@
       "fileName": "IMG_W124.webp",
       "image": "images/words/IMG_W124.webp",
       "hasImage": true,
-      "textId": "Telinga"
+      "textId": "Telinga",
+      "textEn": "Ear"
     },
     {
       "id": "W125",
@@ -1538,7 +1662,8 @@
       "fileName": "IMG_W125.webp",
       "image": "images/words/IMG_W125.webp",
       "hasImage": true,
-      "textId": "Mulut"
+      "textId": "Mulut",
+      "textEn": "Mouth"
     },
     {
       "id": "W126",
@@ -1550,7 +1675,8 @@
       "fileName": "IMG_W126.webp",
       "image": "images/words/IMG_W126.webp",
       "hasImage": true,
-      "textId": "Cek tekanan darah"
+      "textId": "Cek tekanan darah",
+      "textEn": "Check blood pressure"
     },
     {
       "id": "W127",
@@ -1562,7 +1688,8 @@
       "fileName": "IMG_W127.webp",
       "image": "images/words/IMG_W127.webp",
       "hasImage": true,
-      "textId": "Peregangan"
+      "textId": "Peregangan",
+      "textEn": "Stretch"
     },
     {
       "id": "W128",
@@ -1574,7 +1701,8 @@
       "fileName": "IMG_W128.webp",
       "image": "images/words/IMG_W128.webp",
       "hasImage": true,
-      "textId": "Pijat"
+      "textId": "Pijat",
+      "textEn": "Massage"
     },
     {
       "id": "W129",
@@ -1586,7 +1714,8 @@
       "fileName": "IMG_W129.webp",
       "image": "images/words/IMG_W129.webp",
       "hasImage": true,
-      "textId": "Potong kuku"
+      "textId": "Potong kuku",
+      "textEn": "Trim nails"
     },
     {
       "id": "W130",
@@ -1598,7 +1727,8 @@
       "fileName": "IMG_W130.webp",
       "image": "images/words/IMG_W130.webp",
       "hasImage": true,
-      "textId": "Sisir rambut"
+      "textId": "Sisir rambut",
+      "textEn": "Comb hair"
     },
     {
       "id": "W131",
@@ -1610,7 +1740,8 @@
       "fileName": "IMG_W131.webp",
       "image": "images/words/IMG_W131.webp",
       "hasImage": true,
-      "textId": "Oles obat"
+      "textId": "Oles obat",
+      "textEn": "Apply ointment"
     },
     {
       "id": "W132",
@@ -1622,7 +1753,8 @@
       "fileName": "IMG_W132.webp",
       "image": "images/words/IMG_W132.webp",
       "hasImage": true,
-      "textId": "Kompres hangat"
+      "textId": "Kompres hangat",
+      "textEn": "Warm compress"
     },
     {
       "id": "W133",
@@ -1634,7 +1766,8 @@
       "fileName": "IMG_W133.webp",
       "image": "images/words/IMG_W133.webp",
       "hasImage": true,
-      "textId": "Kompres dingin"
+      "textId": "Kompres dingin",
+      "textEn": "Ice pack"
     },
     {
       "id": "W134",
@@ -1646,7 +1779,8 @@
       "fileName": "IMG_W134.webp",
       "image": "images/words/IMG_W134.webp",
       "hasImage": true,
-      "textId": "Pakai sepatu"
+      "textId": "Pakai sepatu",
+      "textEn": "Put on shoes"
     },
     {
       "id": "W135",
@@ -1658,7 +1792,8 @@
       "fileName": "IMG_W135.webp",
       "image": "images/words/IMG_W135.webp",
       "hasImage": true,
-      "textId": "Buka pintu"
+      "textId": "Buka pintu",
+      "textEn": "Open the door"
     },
     {
       "id": "W136",
@@ -1670,7 +1805,8 @@
       "fileName": "IMG_W136.webp",
       "image": "images/words/IMG_W136.webp",
       "hasImage": true,
-      "textId": "Baca buku"
+      "textId": "Baca buku",
+      "textEn": "Read"
     },
     {
       "id": "W137",
@@ -1682,7 +1818,8 @@
       "fileName": "IMG_W137.webp",
       "image": "images/words/IMG_W137.webp",
       "hasImage": true,
-      "textId": "Kakak laki-laki"
+      "textId": "Kakak laki-laki",
+      "textEn": "Older brother"
     },
     {
       "id": "W138",
@@ -1694,7 +1831,8 @@
       "fileName": "IMG_W138.webp",
       "image": "images/words/IMG_W138.webp",
       "hasImage": true,
-      "textId": "Kakak perempuan"
+      "textId": "Kakak perempuan",
+      "textEn": "Older sister"
     },
     {
       "id": "W139",
@@ -1706,7 +1844,8 @@
       "fileName": "IMG_W139.webp",
       "image": "images/words/IMG_W139.webp",
       "hasImage": true,
-      "textId": "Adik laki-laki"
+      "textId": "Adik laki-laki",
+      "textEn": "Younger brother"
     },
     {
       "id": "W140",
@@ -1718,7 +1857,8 @@
       "fileName": "IMG_W140.webp",
       "image": "images/words/IMG_W140.webp",
       "hasImage": true,
-      "textId": "Adik perempuan"
+      "textId": "Adik perempuan",
+      "textEn": "Younger sister"
     },
     {
       "id": "W141",
@@ -1730,7 +1870,8 @@
       "fileName": "IMG_W141.webp",
       "image": "images/words/IMG_W141.webp",
       "hasImage": true,
-      "textId": "Kakek"
+      "textId": "Kakek",
+      "textEn": "Grandpa"
     },
     {
       "id": "W142",
@@ -1742,7 +1883,8 @@
       "fileName": "IMG_W142.webp",
       "image": "images/words/IMG_W142.webp",
       "hasImage": true,
-      "textId": "Nenek"
+      "textId": "Nenek",
+      "textEn": "Grandma"
     },
     {
       "id": "W143",
@@ -1754,7 +1896,8 @@
       "fileName": "IMG_W143.webp",
       "image": "images/words/IMG_W143.webp",
       "hasImage": true,
-      "textId": "Panas (suhu)"
+      "textId": "Panas (suhu)",
+      "textEn": "Too hot"
     },
     {
       "id": "W144",
@@ -1766,7 +1909,8 @@
       "fileName": "IMG_W144.webp",
       "image": "images/words/IMG_W144.webp",
       "hasImage": true,
-      "textId": "Dingin / Es"
+      "textId": "Dingin / Es",
+      "textEn": "Icy cold"
     },
     {
       "id": "W145",
@@ -1778,7 +1922,8 @@
       "fileName": "IMG_W145.webp",
       "image": "images/words/IMG_W145.webp",
       "hasImage": true,
-      "textId": "Basah"
+      "textId": "Basah",
+      "textEn": "Wet"
     },
     {
       "id": "W146",
@@ -1790,7 +1935,8 @@
       "fileName": "IMG_W146.webp",
       "image": "images/words/IMG_W146.webp",
       "hasImage": true,
-      "textId": "Kering"
+      "textId": "Kering",
+      "textEn": "Dry"
     },
     {
       "id": "W147",
@@ -1802,7 +1948,8 @@
       "fileName": "IMG_W147.webp",
       "image": "images/words/IMG_W147.webp",
       "hasImage": true,
-      "textId": "Ketat / Kencang"
+      "textId": "Ketat / Kencang",
+      "textEn": "Tight"
     },
     {
       "id": "W148",
@@ -1814,7 +1961,8 @@
       "fileName": "IMG_W148.webp",
       "image": "images/words/IMG_W148.webp",
       "hasImage": true,
-      "textId": "Kebas / Kesemutan"
+      "textId": "Kebas / Kesemutan",
+      "textEn": "Numb"
     },
     {
       "id": "W149",
@@ -1826,7 +1974,8 @@
       "fileName": "IMG_W149.webp",
       "image": "images/words/IMG_W149.webp",
       "hasImage": true,
-      "textId": "Gatal"
+      "textId": "Gatal",
+      "textEn": "Itchy"
     },
     {
       "id": "W150",
@@ -1838,7 +1987,8 @@
       "fileName": "IMG_W150.webp",
       "image": "images/words/IMG_W150.webp",
       "hasImage": true,
-      "textId": "Lapar"
+      "textId": "Lapar",
+      "textEn": "Hungry"
     },
     {
       "id": "W151",
@@ -1850,7 +2000,8 @@
       "fileName": "IMG_W151.webp",
       "image": "images/words/IMG_W151.webp",
       "hasImage": true,
-      "textId": "Haus"
+      "textId": "Haus",
+      "textEn": "Thirsty"
     },
     {
       "id": "W152",
@@ -1862,7 +2013,8 @@
       "fileName": "IMG_W152.webp",
       "image": "images/words/IMG_W152.webp",
       "hasImage": true,
-      "textId": "Pegal / Nyeri"
+      "textId": "Pegal / Nyeri",
+      "textEn": "Sore / Aching"
     },
     {
       "id": "W153",
@@ -1874,7 +2026,8 @@
       "fileName": "IMG_W153.webp",
       "image": "images/words/IMG_W153.webp",
       "hasImage": true,
-      "textId": "Besar"
+      "textId": "Besar",
+      "textEn": "Big"
     },
     {
       "id": "W154",
@@ -1886,7 +2039,8 @@
       "fileName": "IMG_W154.webp",
       "image": "images/words/IMG_W154.webp",
       "hasImage": true,
-      "textId": "Kecil"
+      "textId": "Kecil",
+      "textEn": "Small"
     },
     {
       "id": "W155",
@@ -1898,7 +2052,8 @@
       "fileName": "IMG_W155.webp",
       "image": "images/words/IMG_W155.webp",
       "hasImage": true,
-      "textId": "Cepat"
+      "textId": "Cepat",
+      "textEn": "Fast"
     },
     {
       "id": "W156",
@@ -1910,7 +2065,8 @@
       "fileName": "IMG_W156.webp",
       "image": "images/words/IMG_W156.webp",
       "hasImage": true,
-      "textId": "Lambat / Pelan"
+      "textId": "Lambat / Pelan",
+      "textEn": "Slow"
     },
     {
       "id": "W157",
@@ -1922,7 +2078,8 @@
       "fileName": "IMG_W157.webp",
       "image": "images/words/IMG_W157.webp",
       "hasImage": true,
-      "textId": "Dapur"
+      "textId": "Dapur",
+      "textEn": "Kitchen"
     },
     {
       "id": "W158",
@@ -1934,7 +2091,8 @@
       "fileName": "IMG_W158.webp",
       "image": "images/words/IMG_W158.webp",
       "hasImage": true,
-      "textId": "Kamar mandi"
+      "textId": "Kamar mandi",
+      "textEn": "Shower room"
     },
     {
       "id": "W159",
@@ -1946,7 +2104,8 @@
       "fileName": "IMG_W159.webp",
       "image": "images/words/IMG_W159.webp",
       "hasImage": true,
-      "textId": "Pagi"
+      "textId": "Pagi",
+      "textEn": "Morning"
     },
     {
       "id": "W160",
@@ -1958,7 +2117,8 @@
       "fileName": "IMG_W160.webp",
       "image": "images/words/IMG_W160.webp",
       "hasImage": true,
-      "textId": "Malam"
+      "textId": "Malam",
+      "textEn": "Evening"
     }
   ],
   "structures": [
@@ -1994,7 +2154,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad is drinking water."
     },
     {
       "id": "L002",
@@ -2028,7 +2189,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom is eating steamed rice."
     },
     {
       "id": "L003",
@@ -2062,7 +2224,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Husband is drinking soup."
     },
     {
       "id": "L004",
@@ -2096,7 +2259,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Wife is eating beef noodle soup."
     },
     {
       "id": "L005",
@@ -2130,7 +2294,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Son is eating congee."
     },
     {
       "id": "L006",
@@ -2164,7 +2329,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Daughter is eating bread."
     },
     {
       "id": "L007",
@@ -2198,7 +2364,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother is drinking milk."
     },
     {
       "id": "L008",
@@ -2232,7 +2399,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa is drinking tea."
     },
     {
       "id": "L009",
@@ -2266,7 +2434,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older brother is drinking coffee."
     },
     {
       "id": "L010",
@@ -2300,7 +2469,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad is eating a bento box."
     },
     {
       "id": "L011",
@@ -2334,7 +2504,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger sister is eating dumplings."
     },
     {
       "id": "L012",
@@ -2368,7 +2539,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older sister is eating an apple."
     },
     {
       "id": "L013",
@@ -2402,7 +2574,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Son is eating a banana."
     },
     {
       "id": "L014",
@@ -2436,7 +2609,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma is eating papaya."
     },
     {
       "id": "L015",
@@ -2470,7 +2644,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother is eating watermelon."
     },
     {
       "id": "L016",
@@ -2504,7 +2679,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger sister is eating cake."
     },
     {
       "id": "L017",
@@ -2538,7 +2714,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom is eating vegetables."
     },
     {
       "id": "L018",
@@ -2572,7 +2749,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa is taking medicine."
     },
     {
       "id": "L019",
@@ -2606,7 +2784,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma is watching TV."
     },
     {
       "id": "L020",
@@ -2640,7 +2819,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older brother is looking at his phone."
     },
     {
       "id": "L021",
@@ -2678,7 +2858,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad has a headache."
     },
     {
       "id": "L022",
@@ -2716,7 +2897,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom has a stomachache."
     },
     {
       "id": "L023",
@@ -2754,7 +2936,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Husband's hand hurts."
     },
     {
       "id": "L024",
@@ -2792,7 +2975,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Wife's foot is numb."
     },
     {
       "id": "L025",
@@ -2830,7 +3014,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad's shoulder is sore."
     },
     {
       "id": "L026",
@@ -2868,7 +3053,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Daughter's throat hurts."
     },
     {
       "id": "L027",
@@ -2906,7 +3092,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa's chest feels tight."
     },
     {
       "id": "L028",
@@ -2944,7 +3131,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom's eyes are tired."
     },
     {
       "id": "L029",
@@ -2982,7 +3170,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Son has a toothache."
     },
     {
       "id": "L030",
@@ -3020,7 +3209,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma's lower back aches."
     },
     {
       "id": "L031",
@@ -3058,7 +3248,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older brother's knee hurts."
     },
     {
       "id": "L032",
@@ -3096,7 +3287,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Husband's neck is stiff."
     },
     {
       "id": "L033",
@@ -3134,7 +3326,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad's back is itchy."
     },
     {
       "id": "L034",
@@ -3168,7 +3361,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Wife feels very dizzy."
     },
     {
       "id": "L035",
@@ -3202,7 +3396,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma feels very cold."
     },
     {
       "id": "L036",
@@ -3236,7 +3431,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother feels very hot."
     },
     {
       "id": "L037",
@@ -3270,7 +3466,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older brother feels very thirsty."
     },
     {
       "id": "L038",
@@ -3308,7 +3505,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger sister feels hungry."
     },
     {
       "id": "L039",
@@ -3342,7 +3540,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad is very happy today."
     },
     {
       "id": "L040",
@@ -3376,7 +3575,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom is very worried today."
     },
     {
       "id": "L041",
@@ -3414,7 +3614,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa drinks soup with a spoon."
     },
     {
       "id": "L042",
@@ -3452,7 +3653,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom eats vegetables with chopsticks."
     },
     {
       "id": "L043",
@@ -3490,7 +3692,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother drinks milk with a straw."
     },
     {
       "id": "L044",
@@ -3528,7 +3731,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger sister drinks warm water from a cup."
     },
     {
       "id": "L045",
@@ -3566,7 +3770,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad turns on the TV with the remote."
     },
     {
       "id": "L046",
@@ -3604,7 +3809,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom wipes her mouth with a towel."
     },
     {
       "id": "L047",
@@ -3642,7 +3848,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa wears glasses to read."
     },
     {
       "id": "L048",
@@ -3672,7 +3879,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The caregiver is pushing the wheelchair."
     },
     {
       "id": "L049",
@@ -3706,7 +3914,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa walks with a cane."
     },
     {
       "id": "L050",
@@ -3740,7 +3949,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma walks with a walker."
     },
     {
       "id": "L051",
@@ -3770,7 +3980,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The therapist is putting a splint on Dad."
     },
     {
       "id": "L052",
@@ -3808,7 +4019,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The nurse checks blood pressure with a monitor."
     },
     {
       "id": "L053",
@@ -3838,7 +4050,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The therapist is helping Husband stretch."
     },
     {
       "id": "L054",
@@ -3868,7 +4081,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The caregiver is massaging Grandma's calf."
     },
     {
       "id": "L055",
@@ -3898,7 +4112,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom is trimming Younger sister's nails."
     },
     {
       "id": "L056",
@@ -3928,7 +4143,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older sister is combing Grandma's hair."
     },
     {
       "id": "L057",
@@ -3958,7 +4174,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The nurse is applying ointment for Son."
     },
     {
       "id": "L058",
@@ -3988,7 +4205,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad is putting a warm compress on his shoulder."
     },
     {
       "id": "L059",
@@ -4018,7 +4236,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older brother is icing his knee."
     },
     {
       "id": "L060",
@@ -4048,7 +4267,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad is helping Younger brother put on shoes."
     },
     {
       "id": "L061",
@@ -4082,7 +4302,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This cup of water is very hot."
     },
     {
       "id": "L062",
@@ -4116,7 +4337,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This cup of water is icy cold."
     },
     {
       "id": "L063",
@@ -4150,7 +4372,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This apple is big."
     },
     {
       "id": "L064",
@@ -4184,7 +4407,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This apple is small."
     },
     {
       "id": "L065",
@@ -4222,7 +4446,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This towel is wet."
     },
     {
       "id": "L066",
@@ -4260,7 +4485,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This towel is dry."
     },
     {
       "id": "L067",
@@ -4294,7 +4520,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This splint is too tight."
     },
     {
       "id": "L068",
@@ -4328,7 +4555,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This jacket is very big."
     },
     {
       "id": "L069",
@@ -4362,7 +4590,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This bowl of soup is very hot."
     },
     {
       "id": "L070",
@@ -4396,7 +4625,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "This piece of cake is very sweet."
     },
     {
       "id": "L071",
@@ -4430,7 +4660,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The front door is open."
     },
     {
       "id": "L072",
@@ -4464,7 +4695,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The front door is closed."
     },
     {
       "id": "L073",
@@ -4498,7 +4730,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The window is open."
     },
     {
       "id": "L074",
@@ -4532,7 +4765,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The curtains are drawn."
     },
     {
       "id": "L075",
@@ -4562,7 +4796,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The electric fan is spinning."
     },
     {
       "id": "L076",
@@ -4596,7 +4831,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The air conditioner is turned off."
     },
     {
       "id": "L077",
@@ -4630,7 +4866,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The light is turned on."
     },
     {
       "id": "L078",
@@ -4668,7 +4905,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa walks very slowly."
     },
     {
       "id": "L079",
@@ -4706,7 +4944,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother runs very fast."
     },
     {
       "id": "L080",
@@ -4740,7 +4979,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The diaper is already wet."
     },
     {
       "id": "L081",
@@ -4778,7 +5018,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad is watching TV in the living room."
     },
     {
       "id": "L082",
@@ -4816,7 +5057,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom is cooking soup in the kitchen."
     },
     {
       "id": "L083",
@@ -4854,7 +5096,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older brother is drinking warm water in the kitchen."
     },
     {
       "id": "L084",
@@ -4888,7 +5131,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother is brushing teeth in the bathroom."
     },
     {
       "id": "L085",
@@ -4922,7 +5166,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger sister is washing her face in the bathroom."
     },
     {
       "id": "L086",
@@ -4956,7 +5201,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older sister is showering in the bathroom."
     },
     {
       "id": "L087",
@@ -4986,7 +5232,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom is changing clothes in the bedroom."
     },
     {
       "id": "L088",
@@ -5024,7 +5271,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa is lying down resting in the bedroom."
     },
     {
       "id": "L089",
@@ -5054,7 +5302,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The nurse is helping Grandma turn over in the bedroom."
     },
     {
       "id": "L090",
@@ -5092,7 +5341,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The patient is doing rehab in the rehab room."
     },
     {
       "id": "L091",
@@ -5122,7 +5372,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The therapist teaches walking in the rehab room."
     },
     {
       "id": "L092",
@@ -5160,7 +5411,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The doctor sees patients at the hospital."
     },
     {
       "id": "L093",
@@ -5198,7 +5450,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The nurse picks up medicine at the hospital."
     },
     {
       "id": "L094",
@@ -5228,7 +5481,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa is walking in the park."
     },
     {
       "id": "L095",
@@ -5266,7 +5520,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma is sitting on a bench resting in the park."
     },
     {
       "id": "L096",
@@ -5296,7 +5551,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Wife is buying milk at the supermarket."
     },
     {
       "id": "L097",
@@ -5326,7 +5582,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Husband is buying bread at the supermarket."
     },
     {
       "id": "L098",
@@ -5364,7 +5621,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad is eating beef noodle soup at a restaurant."
     },
     {
       "id": "L099",
@@ -5394,7 +5652,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom is buying vegetables at the traditional market."
     },
     {
       "id": "L100",
@@ -5432,7 +5691,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Everyone is eating dumplings at home."
     },
     {
       "id": "L101",
@@ -5466,7 +5726,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother doesn't eat vegetables."
     },
     {
       "id": "L102",
@@ -5500,7 +5761,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger sister doesn't drink coffee."
     },
     {
       "id": "L103",
@@ -5534,7 +5796,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad doesn't like eating cake."
     },
     {
       "id": "L104",
@@ -5568,7 +5831,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The AC is not on in the room."
     },
     {
       "id": "L105",
@@ -5602,7 +5866,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The TV is not on in the living room."
     },
     {
       "id": "L106",
@@ -5632,7 +5897,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "There is no hot water in the bathroom."
     },
     {
       "id": "L107",
@@ -5666,7 +5932,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa hasn't taken his medicine yet."
     },
     {
       "id": "L108",
@@ -5700,7 +5967,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Mom hasn't eaten rice yet."
     },
     {
       "id": "L109",
@@ -5730,7 +5998,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother hasn't brushed his teeth yet."
     },
     {
       "id": "L110",
@@ -5764,7 +6033,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger sister hasn't washed her hands yet."
     },
     {
       "id": "L111",
@@ -5794,7 +6064,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma isn't wearing glasses."
     },
     {
       "id": "L112",
@@ -5824,7 +6095,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Dad didn't bring his phone."
     },
     {
       "id": "L113",
@@ -5854,7 +6126,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Older brother didn't bring an umbrella."
     },
     {
       "id": "L114",
@@ -5884,7 +6157,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "There is no water in the cup."
     },
     {
       "id": "L115",
@@ -5914,7 +6188,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "There is no rice in the bowl."
     },
     {
       "id": "L116",
@@ -5948,7 +6223,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandpa doesn't know how to use a smartphone."
     },
     {
       "id": "L117",
@@ -5982,7 +6258,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Younger brother can't use chopsticks yet."
     },
     {
       "id": "L118",
@@ -6016,7 +6293,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The window isn't closed properly."
     },
     {
       "id": "L119",
@@ -6046,7 +6324,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "The door isn't locked properly."
     },
     {
       "id": "L120",
@@ -6080,7 +6359,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Grandma didn't go to the park today."
     },
     {
       "id": "L121",
@@ -6110,7 +6390,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Brush your teeth first after waking up."
     },
     {
       "id": "L122",
@@ -6140,7 +6421,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Wash your hands before eating."
     },
     {
       "id": "L123",
@@ -6174,7 +6456,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Remember to take medicine after eating."
     },
     {
       "id": "L124",
@@ -6204,7 +6487,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Change into clean clothes after showering."
     },
     {
       "id": "L125",
@@ -6238,7 +6522,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Turn off the light before sleeping at night."
     },
     {
       "id": "L126",
@@ -6268,7 +6553,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Remember to wash hands after using the toilet."
     },
     {
       "id": "L127",
@@ -6302,7 +6588,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Wear a jacket when the weather is cold."
     },
     {
       "id": "L128",
@@ -6336,7 +6623,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Turn on the AC when the weather is hot."
     },
     {
       "id": "L129",
@@ -6370,7 +6658,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Drink warm water because you're thirsty."
     },
     {
       "id": "L130",
@@ -6404,7 +6693,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Eat a bento because you're hungry."
     },
     {
       "id": "L131",
@@ -6438,7 +6728,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Sit on a chair and rest if tired from walking."
     },
     {
       "id": "L132",
@@ -6468,7 +6759,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Wear glasses if your eyes can't see clearly."
     },
     {
       "id": "L133",
@@ -6498,7 +6790,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Use a cane if your legs feel weak."
     },
     {
       "id": "L134",
@@ -6528,7 +6821,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Stretch first if your hand feels tight."
     },
     {
       "id": "L135",
@@ -6558,7 +6852,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Use a warm compress if your shoulder aches."
     },
     {
       "id": "L136",
@@ -6588,7 +6883,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Use an ice pack if your knee hurts."
     },
     {
       "id": "L137",
@@ -6618,7 +6914,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Answer the phone when it rings."
     },
     {
       "id": "L138",
@@ -6648,7 +6945,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Take an umbrella when going out in the rain."
     },
     {
       "id": "L139",
@@ -6682,7 +6980,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Drink water and rest after finishing rehab."
     },
     {
       "id": "L140",
@@ -6720,7 +7019,8 @@
           "text": "。",
           "role": "func"
         }
-      ]
+      ],
+      "textEn": "Turn off the TV at night and get ready for bed."
     }
   ],
   "communication": [
@@ -6756,7 +7056,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C001.webp",
       "imageGrandma": "images/comm_grandma/IMG_C001.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I need to use the toilet."
     },
     {
       "id": "C002",
@@ -6790,7 +7091,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C002.webp",
       "imageGrandma": "images/comm_grandma/IMG_C002.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to drink water."
     },
     {
       "id": "C003",
@@ -6824,7 +7126,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C003.webp",
       "imageGrandma": "images/comm_grandma/IMG_C003.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to eat."
     },
     {
       "id": "C004",
@@ -6854,7 +7157,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C004.webp",
       "imageGrandma": "images/comm_grandma/IMG_C004.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't feel well."
     },
     {
       "id": "C005",
@@ -6884,7 +7188,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C005.webp",
       "imageGrandma": "images/comm_grandma/IMG_C005.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please help me."
     },
     {
       "id": "C006",
@@ -6914,7 +7219,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C006.webp",
       "imageGrandma": "images/comm_grandma/IMG_C006.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to rest."
     },
     {
       "id": "C007",
@@ -6940,7 +7246,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C007.webp",
       "imageGrandma": "images/comm_grandma/IMG_C007.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't want it."
     },
     {
       "id": "C008",
@@ -6970,7 +7277,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C008.webp",
       "imageGrandma": "images/comm_grandma/IMG_C008.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please wait for me."
     },
     {
       "id": "C009",
@@ -7000,7 +7308,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C009.webp",
       "imageGrandma": "images/comm_grandma/IMG_C009.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have something to say."
     },
     {
       "id": "C010",
@@ -7030,7 +7339,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C010.webp",
       "imageGrandma": "images/comm_grandma/IMG_C010.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't know."
     },
     {
       "id": "C011",
@@ -7068,7 +7378,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C011.webp",
       "imageGrandma": "images/comm_grandma/IMG_C011.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm full."
     },
     {
       "id": "C012",
@@ -7102,7 +7413,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C012.webp",
       "imageGrandma": "images/comm_grandma/IMG_C012.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't want to eat anymore."
     },
     {
       "id": "C013",
@@ -7136,7 +7448,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C013.webp",
       "imageGrandma": "images/comm_grandma/IMG_C013.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I can't swallow it."
     },
     {
       "id": "C014",
@@ -7170,7 +7483,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C014.webp",
       "imageGrandma": "images/comm_grandma/IMG_C014.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I choke when drinking water."
     },
     {
       "id": "C015",
@@ -7204,7 +7518,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C015.webp",
       "imageGrandma": "images/comm_grandma/IMG_C015.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to drink soup."
     },
     {
       "id": "C016",
@@ -7238,7 +7553,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C016.webp",
       "imageGrandma": "images/comm_grandma/IMG_C016.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to eat fruit."
     },
     {
       "id": "C017",
@@ -7268,7 +7584,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C017.webp",
       "imageGrandma": "images/comm_grandma/IMG_C017.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to eat by myself."
     },
     {
       "id": "C018",
@@ -7302,7 +7619,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C018.webp",
       "imageGrandma": "images/comm_grandma/IMG_C018.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have no appetite."
     },
     {
       "id": "C019",
@@ -7332,7 +7650,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C019.webp",
       "imageGrandma": "images/comm_grandma/IMG_C019.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "It's delicious."
     },
     {
       "id": "C020",
@@ -7362,7 +7681,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C020.webp",
       "imageGrandma": "images/comm_grandma/IMG_C020.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't like eating this."
     },
     {
       "id": "C021",
@@ -7392,7 +7712,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C021.webp",
       "imageGrandma": "images/comm_grandma/IMG_C021.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I need to pee."
     },
     {
       "id": "C022",
@@ -7422,7 +7743,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C022.webp",
       "imageGrandma": "images/comm_grandma/IMG_C022.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I need to poop."
     },
     {
       "id": "C023",
@@ -7456,7 +7778,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C023.webp",
       "imageGrandma": "images/comm_grandma/IMG_C023.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please help change my diaper."
     },
     {
       "id": "C024",
@@ -7490,7 +7813,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C024.webp",
       "imageGrandma": "images/comm_grandma/IMG_C024.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please hand me tissues."
     },
     {
       "id": "C025",
@@ -7524,7 +7848,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C025.webp",
       "imageGrandma": "images/comm_grandma/IMG_C025.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please help wipe me clean."
     },
     {
       "id": "C026",
@@ -7558,7 +7883,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C026.webp",
       "imageGrandma": "images/comm_grandma/IMG_C026.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to wash my hands."
     },
     {
       "id": "C027",
@@ -7592,7 +7918,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C027.webp",
       "imageGrandma": "images/comm_grandma/IMG_C027.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to wash my face."
     },
     {
       "id": "C028",
@@ -7622,7 +7949,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C028.webp",
       "imageGrandma": "images/comm_grandma/IMG_C028.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to brush my teeth."
     },
     {
       "id": "C029",
@@ -7656,7 +7984,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C029.webp",
       "imageGrandma": "images/comm_grandma/IMG_C029.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to take a shower."
     },
     {
       "id": "C030",
@@ -7690,7 +8019,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C030.webp",
       "imageGrandma": "images/comm_grandma/IMG_C030.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please help me change clothes."
     },
     {
       "id": "C031",
@@ -7720,7 +8050,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C031.webp",
       "imageGrandma": "images/comm_grandma/IMG_C031.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm in pain."
     },
     {
       "id": "C032",
@@ -7750,7 +8081,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C032.webp",
       "imageGrandma": "images/comm_grandma/IMG_C032.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm short of breath."
     },
     {
       "id": "C033",
@@ -7780,7 +8112,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C033.webp",
       "imageGrandma": "images/comm_grandma/IMG_C033.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel dizzy."
     },
     {
       "id": "C034",
@@ -7810,7 +8143,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C034.webp",
       "imageGrandma": "images/comm_grandma/IMG_C034.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel like throwing up."
     },
     {
       "id": "C035",
@@ -7840,7 +8174,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C035.webp",
       "imageGrandma": "images/comm_grandma/IMG_C035.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very tired."
     },
     {
       "id": "C036",
@@ -7870,7 +8205,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C036.webp",
       "imageGrandma": "images/comm_grandma/IMG_C036.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have a headache."
     },
     {
       "id": "C037",
@@ -7900,7 +8236,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C037.webp",
       "imageGrandma": "images/comm_grandma/IMG_C037.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My stomach hurts."
     },
     {
       "id": "C038",
@@ -7930,7 +8267,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C038.webp",
       "imageGrandma": "images/comm_grandma/IMG_C038.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My shoulder hurts."
     },
     {
       "id": "C039",
@@ -7960,7 +8298,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C039.webp",
       "imageGrandma": "images/comm_grandma/IMG_C039.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My hand hurts."
     },
     {
       "id": "C040",
@@ -7990,7 +8329,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C040.webp",
       "imageGrandma": "images/comm_grandma/IMG_C040.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My leg hurts."
     },
     {
       "id": "C041",
@@ -8020,7 +8360,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C041.webp",
       "imageGrandma": "images/comm_grandma/IMG_C041.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My hands and feet feel numb."
     },
     {
       "id": "C042",
@@ -8050,7 +8391,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C042.webp",
       "imageGrandma": "images/comm_grandma/IMG_C042.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have no strength."
     },
     {
       "id": "C043",
@@ -8080,7 +8422,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C043.webp",
       "imageGrandma": "images/comm_grandma/IMG_C043.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very cold."
     },
     {
       "id": "C044",
@@ -8110,7 +8453,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C044.webp",
       "imageGrandma": "images/comm_grandma/IMG_C044.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very hot."
     },
     {
       "id": "C045",
@@ -8140,7 +8484,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C045.webp",
       "imageGrandma": "images/comm_grandma/IMG_C045.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very itchy."
     },
     {
       "id": "C046",
@@ -8170,7 +8515,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C046.webp",
       "imageGrandma": "images/comm_grandma/IMG_C046.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I didn't sleep well."
     },
     {
       "id": "C047",
@@ -8200,7 +8546,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C047.webp",
       "imageGrandma": "images/comm_grandma/IMG_C047.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please help me turn over."
     },
     {
       "id": "C048",
@@ -8230,7 +8577,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C048.webp",
       "imageGrandma": "images/comm_grandma/IMG_C048.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please help me sit up."
     },
     {
       "id": "C049",
@@ -8260,7 +8608,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C049.webp",
       "imageGrandma": "images/comm_grandma/IMG_C049.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to lie down."
     },
     {
       "id": "C050",
@@ -8290,7 +8639,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C050.webp",
       "imageGrandma": "images/comm_grandma/IMG_C050.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to sit in the wheelchair."
     },
     {
       "id": "C051",
@@ -8324,7 +8674,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C051.webp",
       "imageGrandma": "images/comm_grandma/IMG_C051.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please hand me my phone."
     },
     {
       "id": "C052",
@@ -8358,7 +8709,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C052.webp",
       "imageGrandma": "images/comm_grandma/IMG_C052.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please hand me my glasses."
     },
     {
       "id": "C053",
@@ -8392,7 +8744,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C053.webp",
       "imageGrandma": "images/comm_grandma/IMG_C053.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please adjust my pillow."
     },
     {
       "id": "C054",
@@ -8426,7 +8779,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C054.webp",
       "imageGrandma": "images/comm_grandma/IMG_C054.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please cover me with a blanket."
     },
     {
       "id": "C055",
@@ -8456,7 +8810,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C055.webp",
       "imageGrandma": "images/comm_grandma/IMG_C055.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to stand up."
     },
     {
       "id": "C056",
@@ -8486,7 +8841,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C056.webp",
       "imageGrandma": "images/comm_grandma/IMG_C056.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to walk around."
     },
     {
       "id": "C057",
@@ -8520,7 +8876,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C057.webp",
       "imageGrandma": "images/comm_grandma/IMG_C057.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please hand me the remote."
     },
     {
       "id": "C058",
@@ -8554,7 +8911,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C058.webp",
       "imageGrandma": "images/comm_grandma/IMG_C058.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Turn on the light for me."
     },
     {
       "id": "C059",
@@ -8588,7 +8946,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C059.webp",
       "imageGrandma": "images/comm_grandma/IMG_C059.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please turn on the AC."
     },
     {
       "id": "C060",
@@ -8622,7 +8981,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C060.webp",
       "imageGrandma": "images/comm_grandma/IMG_C060.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please turn on the TV."
     },
     {
       "id": "C061",
@@ -8652,7 +9012,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C061.webp",
       "imageGrandma": "images/comm_grandma/IMG_C061.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please come here."
     },
     {
       "id": "C062",
@@ -8686,7 +9047,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C062.webp",
       "imageGrandma": "images/comm_grandma/IMG_C062.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please call the caregiver."
     },
     {
       "id": "C063",
@@ -8720,7 +9082,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C063.webp",
       "imageGrandma": "images/comm_grandma/IMG_C063.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please call the nurse."
     },
     {
       "id": "C064",
@@ -8754,7 +9117,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C064.webp",
       "imageGrandma": "images/comm_grandma/IMG_C064.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my husband."
     },
     {
       "id": "C065",
@@ -8788,7 +9152,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C065.webp",
       "imageGrandma": "images/comm_grandma/IMG_C065.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my wife."
     },
     {
       "id": "C066",
@@ -8822,7 +9187,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C066.webp",
       "imageGrandma": "images/comm_grandma/IMG_C066.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "When will they arrive?"
     },
     {
       "id": "C067",
@@ -8856,7 +9222,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C067.webp",
       "imageGrandma": "images/comm_grandma/IMG_C067.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my son."
     },
     {
       "id": "C068",
@@ -8890,7 +9257,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C068.webp",
       "imageGrandma": "images/comm_grandma/IMG_C068.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my daughter."
     },
     {
       "id": "C069",
@@ -8924,7 +9292,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C069.webp",
       "imageGrandma": "images/comm_grandma/IMG_C069.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see the doctor."
     },
     {
       "id": "C070",
@@ -8958,7 +9327,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C070.webp",
       "imageGrandma": "images/comm_grandma/IMG_C070.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see the therapist."
     },
     {
       "id": "C071",
@@ -8988,7 +9358,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C071.webp",
       "imageGrandma": "images/comm_grandma/IMG_C071.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to call my family."
     },
     {
       "id": "C072",
@@ -9018,7 +9389,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C072.webp",
       "imageGrandma": "images/comm_grandma/IMG_C072.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to video call my family."
     },
     {
       "id": "C073",
@@ -9048,7 +9420,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C073.webp",
       "imageGrandma": "images/comm_grandma/IMG_C073.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very happy."
     },
     {
       "id": "C074",
@@ -9078,7 +9451,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C074.webp",
       "imageGrandma": "images/comm_grandma/IMG_C074.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very worried."
     },
     {
       "id": "C075",
@@ -9108,7 +9482,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C075.webp",
       "imageGrandma": "images/comm_grandma/IMG_C075.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I like it very much."
     },
     {
       "id": "C076",
@@ -9138,7 +9513,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C076.webp",
       "imageGrandma": "images/comm_grandma/IMG_C076.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't like it."
     },
     {
       "id": "C077",
@@ -9168,7 +9544,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C077.webp",
       "imageGrandma": "images/comm_grandma/IMG_C077.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to decide for myself."
     },
     {
       "id": "C078",
@@ -9194,7 +9571,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C078.webp",
       "imageGrandma": "images/comm_grandma/IMG_C078.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Thank you."
     },
     {
       "id": "C079",
@@ -9224,7 +9602,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C079.webp",
       "imageGrandma": "images/comm_grandma/IMG_C079.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very sad."
     },
     {
       "id": "C080",
@@ -9254,7 +9633,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C080.webp",
       "imageGrandma": "images/comm_grandma/IMG_C080.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very angry."
     },
     {
       "id": "C081",
@@ -9284,7 +9664,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C081.webp",
       "imageGrandma": "images/comm_grandma/IMG_C081.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very scared."
     },
     {
       "id": "C082",
@@ -9314,7 +9695,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C082.webp",
       "imageGrandma": "images/comm_grandma/IMG_C082.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm bored."
     },
     {
       "id": "C083",
@@ -9344,7 +9726,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C083.webp",
       "imageGrandma": "images/comm_grandma/IMG_C083.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I disagree."
     },
     {
       "id": "C084",
@@ -9374,7 +9757,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C084.webp",
       "imageGrandma": "images/comm_grandma/IMG_C084.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Chat with me."
     },
     {
       "id": "C085",
@@ -9404,7 +9788,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C085.webp",
       "imageGrandma": "images/comm_grandma/IMG_C085.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I miss you."
     },
     {
       "id": "C086",
@@ -9438,7 +9823,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C086.webp",
       "imageGrandma": "images/comm_grandma/IMG_C086.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to go home."
     },
     {
       "id": "C087",
@@ -9468,7 +9854,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C087.webp",
       "imageGrandma": "images/comm_grandma/IMG_C087.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to go out for a walk."
     },
     {
       "id": "C088",
@@ -9502,7 +9889,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C088.webp",
       "imageGrandma": "images/comm_grandma/IMG_C088.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to watch TV."
     },
     {
       "id": "C089",
@@ -9536,7 +9924,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C089.webp",
       "imageGrandma": "images/comm_grandma/IMG_C089.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to listen to music."
     },
     {
       "id": "C090",
@@ -9570,7 +9959,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C090.webp",
       "imageGrandma": "images/comm_grandma/IMG_C090.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to do rehab."
     },
     {
       "id": "C091",
@@ -9604,7 +9994,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C091.webp",
       "imageGrandma": "images/comm_grandma/IMG_C091.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't want to do rehab."
     },
     {
       "id": "C092",
@@ -9638,7 +10029,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C092.webp",
       "imageGrandma": "images/comm_grandma/IMG_C092.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to go to the park."
     },
     {
       "id": "C093",
@@ -9672,7 +10064,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C093.webp",
       "imageGrandma": "images/comm_grandma/IMG_C093.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to look at my phone."
     },
     {
       "id": "C094",
@@ -9702,7 +10095,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C094.webp",
       "imageGrandma": "images/comm_grandma/IMG_C094.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to try it myself."
     },
     {
       "id": "C095",
@@ -9736,7 +10130,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C095.webp",
       "imageGrandma": "images/comm_grandma/IMG_C095.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to go shopping."
     },
     {
       "id": "C096",
@@ -9766,7 +10161,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C096.webp",
       "imageGrandma": "images/comm_grandma/IMG_C096.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to eat out."
     },
     {
       "id": "C097",
@@ -9796,7 +10192,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C097.webp",
       "imageGrandma": "images/comm_grandma/IMG_C097.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please say that again."
     },
     {
       "id": "C098",
@@ -9826,7 +10223,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C098.webp",
       "imageGrandma": "images/comm_grandma/IMG_C098.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please speak more slowly."
     },
     {
       "id": "C099",
@@ -9860,7 +10258,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C099.webp",
       "imageGrandma": "images/comm_grandma/IMG_C099.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I don't understand."
     },
     {
       "id": "C100",
@@ -9890,7 +10289,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C100.webp",
       "imageGrandma": "images/comm_grandma/IMG_C100.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to say something else."
     },
     {
       "id": "C101",
@@ -9920,7 +10320,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C101.webp",
       "imageGrandma": "images/comm_grandma/IMG_C101.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm not ready yet."
     },
     {
       "id": "C102",
@@ -9950,7 +10351,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C102.webp",
       "imageGrandma": "images/comm_grandma/IMG_C102.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm ready now."
     },
     {
       "id": "C103",
@@ -9984,7 +10386,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C103.webp",
       "imageGrandma": "images/comm_grandma/IMG_C103.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Turn off the light for me."
     },
     {
       "id": "C104",
@@ -10018,7 +10421,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C104.webp",
       "imageGrandma": "images/comm_grandma/IMG_C104.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please turn off the AC."
     },
     {
       "id": "C105",
@@ -10052,7 +10456,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C105.webp",
       "imageGrandma": "images/comm_grandma/IMG_C105.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please turn off the TV."
     },
     {
       "id": "C106",
@@ -10086,7 +10491,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C106.webp",
       "imageGrandma": "images/comm_grandma/IMG_C106.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see Dad."
     },
     {
       "id": "C107",
@@ -10120,7 +10526,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C107.webp",
       "imageGrandma": "images/comm_grandma/IMG_C107.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see Mom."
     },
     {
       "id": "C108",
@@ -10154,7 +10561,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C108.webp",
       "imageGrandma": "images/comm_grandma/IMG_C108.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my friends."
     },
     {
       "id": "C109",
@@ -10184,7 +10592,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C109.webp",
       "imageGrandma": "images/comm_grandma/IMG_C109.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I think it's funny."
     },
     {
       "id": "C110",
@@ -10210,7 +10619,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C110.webp",
       "imageGrandma": "images/comm_grandma/IMG_C110.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm sorry."
     },
     {
       "id": "C111",
@@ -10236,7 +10646,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C111.webp",
       "imageGrandma": "images/comm_grandma/IMG_C111.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "It's okay."
     },
     {
       "id": "C112",
@@ -10270,7 +10681,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C112.webp",
       "imageGrandma": "images/comm_grandma/IMG_C112.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to look at photos."
     },
     {
       "id": "C113",
@@ -10304,7 +10716,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C113.webp",
       "imageGrandma": "images/comm_grandma/IMG_C113.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to watch the news."
     },
     {
       "id": "C114",
@@ -10330,7 +10743,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C114.webp",
       "imageGrandma": "images/comm_grandma/IMG_C114.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Yes / Correct."
     },
     {
       "id": "C115",
@@ -10356,7 +10770,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C115.webp",
       "imageGrandma": "images/comm_grandma/IMG_C115.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "No / Incorrect."
     },
     {
       "id": "C116",
@@ -10386,7 +10801,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C116.webp",
       "imageGrandma": "images/comm_grandma/IMG_C116.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want this."
     },
     {
       "id": "C117",
@@ -10412,7 +10828,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C117.webp",
       "imageGrandma": "images/comm_grandma/IMG_C117.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "That's not what I meant."
     },
     {
       "id": "C118",
@@ -10446,7 +10863,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C118.webp",
       "imageGrandma": "images/comm_grandma/IMG_C118.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please look here."
     },
     {
       "id": "C119",
@@ -10476,7 +10894,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C119.webp",
       "imageGrandma": "images/comm_grandma/IMG_C119.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My chest feels tight."
     },
     {
       "id": "C120",
@@ -10506,7 +10925,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C120.webp",
       "imageGrandma": "images/comm_grandma/IMG_C120.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My heart is beating fast."
     },
     {
       "id": "C121",
@@ -10536,7 +10956,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C121.webp",
       "imageGrandma": "images/comm_grandma/IMG_C121.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My eyes can't see clearly."
     },
     {
       "id": "C122",
@@ -10566,7 +10987,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C122.webp",
       "imageGrandma": "images/comm_grandma/IMG_C122.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My ears can't hear clearly."
     },
     {
       "id": "C123",
@@ -10596,7 +11018,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C123.webp",
       "imageGrandma": "images/comm_grandma/IMG_C123.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My throat hurts."
     },
     {
       "id": "C124",
@@ -10626,7 +11049,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C124.webp",
       "imageGrandma": "images/comm_grandma/IMG_C124.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My tooth hurts."
     },
     {
       "id": "C125",
@@ -10656,7 +11080,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C125.webp",
       "imageGrandma": "images/comm_grandma/IMG_C125.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My back hurts."
     },
     {
       "id": "C126",
@@ -10686,7 +11111,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C126.webp",
       "imageGrandma": "images/comm_grandma/IMG_C126.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My lower back aches."
     },
     {
       "id": "C127",
@@ -10716,7 +11142,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C127.webp",
       "imageGrandma": "images/comm_grandma/IMG_C127.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My knee hurts."
     },
     {
       "id": "C128",
@@ -10746,7 +11173,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C128.webp",
       "imageGrandma": "images/comm_grandma/IMG_C128.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My neck is stiff."
     },
     {
       "id": "C129",
@@ -10776,7 +11204,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C129.webp",
       "imageGrandma": "images/comm_grandma/IMG_C129.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have a cramp."
     },
     {
       "id": "C130",
@@ -10806,7 +11235,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C130.webp",
       "imageGrandma": "images/comm_grandma/IMG_C130.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have a fever."
     },
     {
       "id": "C131",
@@ -10836,7 +11266,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C131.webp",
       "imageGrandma": "images/comm_grandma/IMG_C131.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm having cold sweats."
     },
     {
       "id": "C132",
@@ -10866,7 +11297,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C132.webp",
       "imageGrandma": "images/comm_grandma/IMG_C132.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to cough."
     },
     {
       "id": "C133",
@@ -10896,7 +11328,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C133.webp",
       "imageGrandma": "images/comm_grandma/IMG_C133.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have phlegm I can't cough up."
     },
     {
       "id": "C134",
@@ -10926,7 +11359,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C134.webp",
       "imageGrandma": "images/comm_grandma/IMG_C134.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My nose is running."
     },
     {
       "id": "C135",
@@ -10956,7 +11390,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C135.webp",
       "imageGrandma": "images/comm_grandma/IMG_C135.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel very dizzy."
     },
     {
       "id": "C136",
@@ -10986,7 +11421,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C136.webp",
       "imageGrandma": "images/comm_grandma/IMG_C136.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm about to fall."
     },
     {
       "id": "C137",
@@ -11016,7 +11452,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C137.webp",
       "imageGrandma": "images/comm_grandma/IMG_C137.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I bumped into something."
     },
     {
       "id": "C138",
@@ -11046,7 +11483,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C138.webp",
       "imageGrandma": "images/comm_grandma/IMG_C138.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "There is a wound here."
     },
     {
       "id": "C139",
@@ -11076,7 +11514,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C139.webp",
       "imageGrandma": "images/comm_grandma/IMG_C139.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I've been constipated for days."
     },
     {
       "id": "C140",
@@ -11114,7 +11553,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C140.webp",
       "imageGrandma": "images/comm_grandma/IMG_C140.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I have diarrhea."
     },
     {
       "id": "C141",
@@ -11148,7 +11588,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C141.webp",
       "imageGrandma": "images/comm_grandma/IMG_C141.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel unwell after taking medicine."
     },
     {
       "id": "C142",
@@ -11182,7 +11623,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C142.webp",
       "imageGrandma": "images/comm_grandma/IMG_C142.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Check my blood pressure."
     },
     {
       "id": "C143",
@@ -11216,7 +11658,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C143.webp",
       "imageGrandma": "images/comm_grandma/IMG_C143.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Check my temperature."
     },
     {
       "id": "C144",
@@ -11246,7 +11689,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C144.webp",
       "imageGrandma": "images/comm_grandma/IMG_C144.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Check my blood sugar."
     },
     {
       "id": "C145",
@@ -11280,7 +11724,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C145.webp",
       "imageGrandma": "images/comm_grandma/IMG_C145.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Call an ambulance right away!"
     },
     {
       "id": "C146",
@@ -11310,7 +11755,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C146.webp",
       "imageGrandma": "images/comm_grandma/IMG_C146.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very thirsty."
     },
     {
       "id": "C147",
@@ -11340,7 +11786,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C147.webp",
       "imageGrandma": "images/comm_grandma/IMG_C147.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm hungry."
     },
     {
       "id": "C148",
@@ -11370,7 +11817,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C148.webp",
       "imageGrandma": "images/comm_grandma/IMG_C148.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The water is too hot."
     },
     {
       "id": "C149",
@@ -11400,7 +11848,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C149.webp",
       "imageGrandma": "images/comm_grandma/IMG_C149.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The water is too cold."
     },
     {
       "id": "C150",
@@ -11434,7 +11883,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C150.webp",
       "imageGrandma": "images/comm_grandma/IMG_C150.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want warm water."
     },
     {
       "id": "C151",
@@ -11468,7 +11918,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C151.webp",
       "imageGrandma": "images/comm_grandma/IMG_C151.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me a straw."
     },
     {
       "id": "C152",
@@ -11498,7 +11949,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C152.webp",
       "imageGrandma": "images/comm_grandma/IMG_C152.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Pour me a little water."
     },
     {
       "id": "C153",
@@ -11532,7 +11984,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C153.webp",
       "imageGrandma": "images/comm_grandma/IMG_C153.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The rice is too hard to chew."
     },
     {
       "id": "C154",
@@ -11562,7 +12015,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C154.webp",
       "imageGrandma": "images/comm_grandma/IMG_C154.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Cut the food into small pieces."
     },
     {
       "id": "C155",
@@ -11592,7 +12046,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C155.webp",
       "imageGrandma": "images/comm_grandma/IMG_C155.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Mash the food for me."
     },
     {
       "id": "C156",
@@ -11622,7 +12077,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C156.webp",
       "imageGrandma": "images/comm_grandma/IMG_C156.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "It's too salty."
     },
     {
       "id": "C157",
@@ -11652,7 +12108,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C157.webp",
       "imageGrandma": "images/comm_grandma/IMG_C157.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "It's too sweet."
     },
     {
       "id": "C158",
@@ -11682,7 +12139,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C158.webp",
       "imageGrandma": "images/comm_grandma/IMG_C158.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "It's too spicy."
     },
     {
       "id": "C159",
@@ -11716,7 +12174,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C159.webp",
       "imageGrandma": "images/comm_grandma/IMG_C159.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The food is cold, please heat it up."
     },
     {
       "id": "C160",
@@ -11750,7 +12209,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C160.webp",
       "imageGrandma": "images/comm_grandma/IMG_C160.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to eat congee."
     },
     {
       "id": "C161",
@@ -11784,7 +12244,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C161.webp",
       "imageGrandma": "images/comm_grandma/IMG_C161.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to eat bread."
     },
     {
       "id": "C162",
@@ -11818,7 +12279,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C162.webp",
       "imageGrandma": "images/comm_grandma/IMG_C162.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to drink milk."
     },
     {
       "id": "C163",
@@ -11852,7 +12314,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C163.webp",
       "imageGrandma": "images/comm_grandma/IMG_C163.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to drink tea."
     },
     {
       "id": "C164",
@@ -11886,7 +12349,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C164.webp",
       "imageGrandma": "images/comm_grandma/IMG_C164.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to eat snacks."
     },
     {
       "id": "C165",
@@ -11920,7 +12384,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C165.webp",
       "imageGrandma": "images/comm_grandma/IMG_C165.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me a spoon."
     },
     {
       "id": "C166",
@@ -11954,7 +12419,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C166.webp",
       "imageGrandma": "images/comm_grandma/IMG_C166.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me a bowl."
     },
     {
       "id": "C167",
@@ -11984,7 +12450,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C167.webp",
       "imageGrandma": "images/comm_grandma/IMG_C167.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Put a bib on me."
     },
     {
       "id": "C168",
@@ -12014,7 +12481,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C168.webp",
       "imageGrandma": "images/comm_grandma/IMG_C168.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Feed me more slowly."
     },
     {
       "id": "C169",
@@ -12044,7 +12512,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C169.webp",
       "imageGrandma": "images/comm_grandma/IMG_C169.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I still have food in my mouth."
     },
     {
       "id": "C170",
@@ -12074,7 +12543,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C170.webp",
       "imageGrandma": "images/comm_grandma/IMG_C170.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to rinse my mouth."
     },
     {
       "id": "C171",
@@ -12112,7 +12582,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C171.webp",
       "imageGrandma": "images/comm_grandma/IMG_C171.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "It's time for my medicine."
     },
     {
       "id": "C172",
@@ -12142,7 +12613,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C172.webp",
       "imageGrandma": "images/comm_grandma/IMG_C172.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Urgent! Take me to the toilet."
     },
     {
       "id": "C173",
@@ -12176,7 +12648,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C173.webp",
       "imageGrandma": "images/comm_grandma/IMG_C173.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me the bedpan."
     },
     {
       "id": "C174",
@@ -12210,7 +12683,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C174.webp",
       "imageGrandma": "images/comm_grandma/IMG_C174.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me the urinal."
     },
     {
       "id": "C175",
@@ -12240,7 +12714,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C175.webp",
       "imageGrandma": "images/comm_grandma/IMG_C175.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I wet my pants."
     },
     {
       "id": "C176",
@@ -12274,7 +12749,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C176.webp",
       "imageGrandma": "images/comm_grandma/IMG_C176.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My diaper is wet, change it."
     },
     {
       "id": "C177",
@@ -12304,7 +12780,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C177.webp",
       "imageGrandma": "images/comm_grandma/IMG_C177.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me flush the toilet."
     },
     {
       "id": "C178",
@@ -12334,7 +12811,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C178.webp",
       "imageGrandma": "images/comm_grandma/IMG_C178.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me stand up to wipe."
     },
     {
       "id": "C179",
@@ -12368,7 +12846,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C179.webp",
       "imageGrandma": "images/comm_grandma/IMG_C179.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me wash my hair."
     },
     {
       "id": "C180",
@@ -12402,7 +12881,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C180.webp",
       "imageGrandma": "images/comm_grandma/IMG_C180.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me take a sponge bath."
     },
     {
       "id": "C181",
@@ -12432,7 +12912,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C181.webp",
       "imageGrandma": "images/comm_grandma/IMG_C181.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The water is too hot."
     },
     {
       "id": "C182",
@@ -12462,7 +12943,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C182.webp",
       "imageGrandma": "images/comm_grandma/IMG_C182.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The water is too cold."
     },
     {
       "id": "C183",
@@ -12496,7 +12978,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C183.webp",
       "imageGrandma": "images/comm_grandma/IMG_C183.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me dry off."
     },
     {
       "id": "C184",
@@ -12530,7 +13013,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C184.webp",
       "imageGrandma": "images/comm_grandma/IMG_C184.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me put on lotion."
     },
     {
       "id": "C185",
@@ -12560,7 +13044,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C185.webp",
       "imageGrandma": "images/comm_grandma/IMG_C185.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me trim my nails."
     },
     {
       "id": "C186",
@@ -12592,7 +13077,9 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C186.webp",
       "imageGrandma": "images/comm_grandma/IMG_C186.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me shave.",
+      "textEnFemale": "Help me comb my hair."
     },
     {
       "id": "C187",
@@ -12622,7 +13109,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C187.webp",
       "imageGrandma": "images/comm_grandma/IMG_C187.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me comb my hair."
     },
     {
       "id": "C188",
@@ -12652,7 +13140,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C188.webp",
       "imageGrandma": "images/comm_grandma/IMG_C188.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me clean my ears."
     },
     {
       "id": "C189",
@@ -12682,7 +13171,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C189.webp",
       "imageGrandma": "images/comm_grandma/IMG_C189.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me clean my nose."
     },
     {
       "id": "C190",
@@ -12712,7 +13202,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C190.webp",
       "imageGrandma": "images/comm_grandma/IMG_C190.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "These clothes are too tight."
     },
     {
       "id": "C191",
@@ -12746,7 +13237,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C191.webp",
       "imageGrandma": "images/comm_grandma/IMG_C191.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to take off my jacket."
     },
     {
       "id": "C192",
@@ -12780,7 +13272,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C192.webp",
       "imageGrandma": "images/comm_grandma/IMG_C192.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to put on socks."
     },
     {
       "id": "C193",
@@ -12814,7 +13307,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C193.webp",
       "imageGrandma": "images/comm_grandma/IMG_C193.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me put on my shoes."
     },
     {
       "id": "C194",
@@ -12844,7 +13338,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C194.webp",
       "imageGrandma": "images/comm_grandma/IMG_C194.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me turn to the left."
     },
     {
       "id": "C195",
@@ -12874,7 +13369,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C195.webp",
       "imageGrandma": "images/comm_grandma/IMG_C195.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me turn to the right."
     },
     {
       "id": "C196",
@@ -12904,7 +13400,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C196.webp",
       "imageGrandma": "images/comm_grandma/IMG_C196.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Raise the head of the bed."
     },
     {
       "id": "C197",
@@ -12934,7 +13431,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C197.webp",
       "imageGrandma": "images/comm_grandma/IMG_C197.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Lower the head of the bed."
     },
     {
       "id": "C198",
@@ -12964,7 +13462,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C198.webp",
       "imageGrandma": "images/comm_grandma/IMG_C198.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I slid down, pull me up."
     },
     {
       "id": "C199",
@@ -12994,7 +13493,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C199.webp",
       "imageGrandma": "images/comm_grandma/IMG_C199.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Elevate my feet."
     },
     {
       "id": "C200",
@@ -13024,7 +13524,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C200.webp",
       "imageGrandma": "images/comm_grandma/IMG_C200.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My hand is pinned."
     },
     {
       "id": "C201",
@@ -13054,7 +13555,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C201.webp",
       "imageGrandma": "images/comm_grandma/IMG_C201.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My leg is numb, help move it."
     },
     {
       "id": "C202",
@@ -13088,7 +13590,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C202.webp",
       "imageGrandma": "images/comm_grandma/IMG_C202.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Push my wheelchair."
     },
     {
       "id": "C203",
@@ -13118,7 +13621,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C203.webp",
       "imageGrandma": "images/comm_grandma/IMG_C203.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Lock the wheelchair brakes."
     },
     {
       "id": "C204",
@@ -13152,7 +13656,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C204.webp",
       "imageGrandma": "images/comm_grandma/IMG_C204.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me my cane."
     },
     {
       "id": "C205",
@@ -13186,7 +13691,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C205.webp",
       "imageGrandma": "images/comm_grandma/IMG_C205.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me my walker."
     },
     {
       "id": "C206",
@@ -13220,7 +13726,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C206.webp",
       "imageGrandma": "images/comm_grandma/IMG_C206.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Put on my splint."
     },
     {
       "id": "C207",
@@ -13254,7 +13761,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C207.webp",
       "imageGrandma": "images/comm_grandma/IMG_C207.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The splint is too tight, take it off."
     },
     {
       "id": "C208",
@@ -13284,7 +13792,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C208.webp",
       "imageGrandma": "images/comm_grandma/IMG_C208.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to rest a bit."
     },
     {
       "id": "C209",
@@ -13314,7 +13823,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C209.webp",
       "imageGrandma": "images/comm_grandma/IMG_C209.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm ready to sleep."
     },
     {
       "id": "C210",
@@ -13348,7 +13858,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C210.webp",
       "imageGrandma": "images/comm_grandma/IMG_C210.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Close the curtains."
     },
     {
       "id": "C211",
@@ -13382,7 +13893,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C211.webp",
       "imageGrandma": "images/comm_grandma/IMG_C211.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Open the curtains."
     },
     {
       "id": "C212",
@@ -13416,7 +13928,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C212.webp",
       "imageGrandma": "images/comm_grandma/IMG_C212.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Turn on the fan."
     },
     {
       "id": "C213",
@@ -13450,7 +13963,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C213.webp",
       "imageGrandma": "images/comm_grandma/IMG_C213.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Turn off the fan."
     },
     {
       "id": "C214",
@@ -13480,7 +13994,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C214.webp",
       "imageGrandma": "images/comm_grandma/IMG_C214.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Turn the AC up 1 degree."
     },
     {
       "id": "C215",
@@ -13510,7 +14025,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C215.webp",
       "imageGrandma": "images/comm_grandma/IMG_C215.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Turn the AC down 1 degree."
     },
     {
       "id": "C216",
@@ -13544,7 +14060,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C216.webp",
       "imageGrandma": "images/comm_grandma/IMG_C216.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Open the window."
     },
     {
       "id": "C217",
@@ -13578,7 +14095,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C217.webp",
       "imageGrandma": "images/comm_grandma/IMG_C217.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Close the window."
     },
     {
       "id": "C218",
@@ -13608,7 +14126,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C218.webp",
       "imageGrandma": "images/comm_grandma/IMG_C218.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The TV is too loud."
     },
     {
       "id": "C219",
@@ -13638,7 +14157,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C219.webp",
       "imageGrandma": "images/comm_grandma/IMG_C219.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The TV is too quiet."
     },
     {
       "id": "C220",
@@ -13668,7 +14188,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C220.webp",
       "imageGrandma": "images/comm_grandma/IMG_C220.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Change the TV channel."
     },
     {
       "id": "C221",
@@ -13698,7 +14219,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C221.webp",
       "imageGrandma": "images/comm_grandma/IMG_C221.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Charge my phone."
     },
     {
       "id": "C222",
@@ -13732,7 +14254,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C222.webp",
       "imageGrandma": "images/comm_grandma/IMG_C222.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my older brother."
     },
     {
       "id": "C223",
@@ -13766,7 +14289,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C223.webp",
       "imageGrandma": "images/comm_grandma/IMG_C223.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my older sister."
     },
     {
       "id": "C224",
@@ -13800,7 +14324,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C224.webp",
       "imageGrandma": "images/comm_grandma/IMG_C224.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my younger brother."
     },
     {
       "id": "C225",
@@ -13834,7 +14359,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C225.webp",
       "imageGrandma": "images/comm_grandma/IMG_C225.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my younger sister."
     },
     {
       "id": "C226",
@@ -13868,7 +14394,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C226.webp",
       "imageGrandma": "images/comm_grandma/IMG_C226.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to see my grandchildren."
     },
     {
       "id": "C227",
@@ -13898,7 +14425,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C227.webp",
       "imageGrandma": "images/comm_grandma/IMG_C227.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Will family come today?"
     },
     {
       "id": "C228",
@@ -13928,7 +14456,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C228.webp",
       "imageGrandma": "images/comm_grandma/IMG_C228.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Where are you going?"
     },
     {
       "id": "C229",
@@ -13962,7 +14491,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C229.webp",
       "imageGrandma": "images/comm_grandma/IMG_C229.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Don't leave me."
     },
     {
       "id": "C230",
@@ -13992,7 +14522,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C230.webp",
       "imageGrandma": "images/comm_grandma/IMG_C230.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I get scared alone here."
     },
     {
       "id": "C231",
@@ -14022,7 +14553,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C231.webp",
       "imageGrandma": "images/comm_grandma/IMG_C231.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Lock the door for me."
     },
     {
       "id": "C232",
@@ -14056,7 +14588,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C232.webp",
       "imageGrandma": "images/comm_grandma/IMG_C232.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Someone is ringing the doorbell."
     },
     {
       "id": "C233",
@@ -14086,7 +14619,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C233.webp",
       "imageGrandma": "images/comm_grandma/IMG_C233.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Answer the phone for me."
     },
     {
       "id": "C234",
@@ -14120,7 +14654,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C234.webp",
       "imageGrandma": "images/comm_grandma/IMG_C234.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Check who messaged me."
     },
     {
       "id": "C235",
@@ -14154,7 +14689,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C235.webp",
       "imageGrandma": "images/comm_grandma/IMG_C235.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me my wallet."
     },
     {
       "id": "C236",
@@ -14188,7 +14724,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C236.webp",
       "imageGrandma": "images/comm_grandma/IMG_C236.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me find something."
     },
     {
       "id": "C237",
@@ -14214,7 +14751,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C237.webp",
       "imageGrandma": "images/comm_grandma/IMG_C237.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Thank you for taking care of me."
     },
     {
       "id": "C238",
@@ -14240,7 +14778,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C238.webp",
       "imageGrandma": "images/comm_grandma/IMG_C238.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "You've worked hard."
     },
     {
       "id": "C239",
@@ -14270,7 +14809,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C239.webp",
       "imageGrandma": "images/comm_grandma/IMG_C239.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I love you."
     },
     {
       "id": "C240",
@@ -14296,7 +14836,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C240.webp",
       "imageGrandma": "images/comm_grandma/IMG_C240.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Good morning!"
     },
     {
       "id": "C241",
@@ -14326,7 +14867,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C241.webp",
       "imageGrandma": "images/comm_grandma/IMG_C241.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Good night, sweet dreams."
     },
     {
       "id": "C242",
@@ -14356,7 +14898,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C242.webp",
       "imageGrandma": "images/comm_grandma/IMG_C242.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Don't worry, I'll do my best."
     },
     {
       "id": "C243",
@@ -14386,7 +14929,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C243.webp",
       "imageGrandma": "images/comm_grandma/IMG_C243.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel quite energetic today."
     },
     {
       "id": "C244",
@@ -14416,7 +14960,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C244.webp",
       "imageGrandma": "images/comm_grandma/IMG_C244.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel lonely."
     },
     {
       "id": "C245",
@@ -14446,7 +14991,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C245.webp",
       "imageGrandma": "images/comm_grandma/IMG_C245.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel wronged."
     },
     {
       "id": "C246",
@@ -14476,7 +15022,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C246.webp",
       "imageGrandma": "images/comm_grandma/IMG_C246.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I feel a bit discouraged."
     },
     {
       "id": "C247",
@@ -14506,7 +15053,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C247.webp",
       "imageGrandma": "images/comm_grandma/IMG_C247.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm very nervous."
     },
     {
       "id": "C248",
@@ -14536,7 +15084,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C248.webp",
       "imageGrandma": "images/comm_grandma/IMG_C248.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Don't get angry at me."
     },
     {
       "id": "C249",
@@ -14566,7 +15115,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C249.webp",
       "imageGrandma": "images/comm_grandma/IMG_C249.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Please respect my opinion."
     },
     {
       "id": "C250",
@@ -14600,7 +15150,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C250.webp",
       "imageGrandma": "images/comm_grandma/IMG_C250.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Let me have some quiet time."
     },
     {
       "id": "C251",
@@ -14630,7 +15181,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C251.webp",
       "imageGrandma": "images/comm_grandma/IMG_C251.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Give me a hug."
     },
     {
       "id": "C252",
@@ -14664,7 +15216,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C252.webp",
       "imageGrandma": "images/comm_grandma/IMG_C252.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Hold my hand."
     },
     {
       "id": "C253",
@@ -14694,7 +15247,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C253.webp",
       "imageGrandma": "images/comm_grandma/IMG_C253.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "So happy to see you."
     },
     {
       "id": "C254",
@@ -14724,7 +15278,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C254.webp",
       "imageGrandma": "images/comm_grandma/IMG_C254.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Happy birthday!"
     },
     {
       "id": "C255",
@@ -14750,7 +15305,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C255.webp",
       "imageGrandma": "images/comm_grandma/IMG_C255.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Congratulations!"
     },
     {
       "id": "C256",
@@ -14776,7 +15332,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C256.webp",
       "imageGrandma": "images/comm_grandma/IMG_C256.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "It's okay, don't be nervous."
     },
     {
       "id": "C257",
@@ -14810,7 +15367,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C257.webp",
       "imageGrandma": "images/comm_grandma/IMG_C257.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Is it time for rehab?"
     },
     {
       "id": "C258",
@@ -14844,7 +15402,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C258.webp",
       "imageGrandma": "images/comm_grandma/IMG_C258.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me stretch."
     },
     {
       "id": "C259",
@@ -14874,7 +15433,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C259.webp",
       "imageGrandma": "images/comm_grandma/IMG_C259.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "My hand is tight, help relax it."
     },
     {
       "id": "C260",
@@ -14908,7 +15468,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C260.webp",
       "imageGrandma": "images/comm_grandma/IMG_C260.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Massage my shoulders."
     },
     {
       "id": "C261",
@@ -14942,7 +15503,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C261.webp",
       "imageGrandma": "images/comm_grandma/IMG_C261.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Massage my calf."
     },
     {
       "id": "C262",
@@ -14972,7 +15534,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C262.webp",
       "imageGrandma": "images/comm_grandma/IMG_C262.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "This movement is too hard."
     },
     {
       "id": "C263",
@@ -15002,7 +15565,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C263.webp",
       "imageGrandma": "images/comm_grandma/IMG_C263.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "This movement hurts."
     },
     {
       "id": "C264",
@@ -15032,7 +15596,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C264.webp",
       "imageGrandma": "images/comm_grandma/IMG_C264.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to practice once more."
     },
     {
       "id": "C265",
@@ -15062,7 +15627,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C265.webp",
       "imageGrandma": "images/comm_grandma/IMG_C265.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Practiced very well today."
     },
     {
       "id": "C266",
@@ -15092,7 +15658,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C266.webp",
       "imageGrandma": "images/comm_grandma/IMG_C266.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I'm out of strength, rest first."
     },
     {
       "id": "C267",
@@ -15126,7 +15693,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C267.webp",
       "imageGrandma": "images/comm_grandma/IMG_C267.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me my practice tools."
     },
     {
       "id": "C268",
@@ -15156,7 +15724,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C268.webp",
       "imageGrandma": "images/comm_grandma/IMG_C268.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Do I see the doctor today?"
     },
     {
       "id": "C269",
@@ -15186,7 +15755,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C269.webp",
       "imageGrandma": "images/comm_grandma/IMG_C269.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "What time is the appointment?"
     },
     {
       "id": "C270",
@@ -15216,7 +15786,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C270.webp",
       "imageGrandma": "images/comm_grandma/IMG_C270.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Bring my health insurance card."
     },
     {
       "id": "C271",
@@ -15246,7 +15817,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C271.webp",
       "imageGrandma": "images/comm_grandma/IMG_C271.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to ask the doctor a question."
     },
     {
       "id": "C272",
@@ -15276,7 +15848,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C272.webp",
       "imageGrandma": "images/comm_grandma/IMG_C272.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "What is this medicine for?"
     },
     {
       "id": "C273",
@@ -15306,7 +15879,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C273.webp",
       "imageGrandma": "images/comm_grandma/IMG_C273.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I already took my medicine."
     },
     {
       "id": "C274",
@@ -15336,7 +15910,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C274.webp",
       "imageGrandma": "images/comm_grandma/IMG_C274.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I haven't taken my medicine yet."
     },
     {
       "id": "C275",
@@ -15370,7 +15945,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C275.webp",
       "imageGrandma": "images/comm_grandma/IMG_C275.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "The medicine is too bitter to swallow."
     },
     {
       "id": "C276",
@@ -15404,7 +15980,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C276.webp",
       "imageGrandma": "images/comm_grandma/IMG_C276.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Apply ointment for me."
     },
     {
       "id": "C277",
@@ -15434,7 +16011,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C277.webp",
       "imageGrandma": "images/comm_grandma/IMG_C277.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Put a pain patch on me."
     },
     {
       "id": "C278",
@@ -15464,7 +16042,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C278.webp",
       "imageGrandma": "images/comm_grandma/IMG_C278.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want an ice pack."
     },
     {
       "id": "C279",
@@ -15494,7 +16073,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C279.webp",
       "imageGrandma": "images/comm_grandma/IMG_C279.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want a warm compress."
     },
     {
       "id": "C280",
@@ -15524,7 +16104,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C280.webp",
       "imageGrandma": "images/comm_grandma/IMG_C280.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Help me suction phlegm."
     },
     {
       "id": "C281",
@@ -15558,7 +16139,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C281.webp",
       "imageGrandma": "images/comm_grandma/IMG_C281.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Pat my back for me."
     },
     {
       "id": "C282",
@@ -15588,7 +16170,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C282.webp",
       "imageGrandma": "images/comm_grandma/IMG_C282.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Put on my oxygen."
     },
     {
       "id": "C283",
@@ -15618,7 +16201,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C283.webp",
       "imageGrandma": "images/comm_grandma/IMG_C283.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to go out in the sun."
     },
     {
       "id": "C284",
@@ -15652,7 +16236,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C284.webp",
       "imageGrandma": "images/comm_grandma/IMG_C284.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to get a haircut."
     },
     {
       "id": "C285",
@@ -15686,7 +16271,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C285.webp",
       "imageGrandma": "images/comm_grandma/IMG_C285.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to go pray."
     },
     {
       "id": "C286",
@@ -15720,7 +16306,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C286.webp",
       "imageGrandma": "images/comm_grandma/IMG_C286.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to listen to the radio."
     },
     {
       "id": "C287",
@@ -15754,7 +16341,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C287.webp",
       "imageGrandma": "images/comm_grandma/IMG_C287.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to read books or news."
     },
     {
       "id": "C288",
@@ -15788,7 +16376,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C288.webp",
       "imageGrandma": "images/comm_grandma/IMG_C288.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I want to take a photo."
     },
     {
       "id": "C289",
@@ -15818,7 +16407,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C289.webp",
       "imageGrandma": "images/comm_grandma/IMG_C289.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Read it aloud to me."
     },
     {
       "id": "C290",
@@ -15852,7 +16442,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C290.webp",
       "imageGrandma": "images/comm_grandma/IMG_C290.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Write it down for me."
     },
     {
       "id": "C291",
@@ -15882,7 +16473,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C291.webp",
       "imageGrandma": "images/comm_grandma/IMG_C291.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "I can't remember that word."
     },
     {
       "id": "C292",
@@ -15916,7 +16508,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C292.webp",
       "imageGrandma": "images/comm_grandma/IMG_C292.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Give me a moment to think."
     },
     {
       "id": "C293",
@@ -15950,7 +16543,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C293.webp",
       "imageGrandma": "images/comm_grandma/IMG_C293.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Get me paper and pen."
     },
     {
       "id": "C294",
@@ -15980,7 +16574,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C294.webp",
       "imageGrandma": "images/comm_grandma/IMG_C294.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "What day of the week is today?"
     },
     {
       "id": "C295",
@@ -16010,7 +16605,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C295.webp",
       "imageGrandma": "images/comm_grandma/IMG_C295.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "What time is it now?"
     },
     {
       "id": "C296",
@@ -16040,7 +16636,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C296.webp",
       "imageGrandma": "images/comm_grandma/IMG_C296.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "How is the weather outside?"
     },
     {
       "id": "C297",
@@ -16066,7 +16663,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C297.webp",
       "imageGrandma": "images/comm_grandma/IMG_C297.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Yes."
     },
     {
       "id": "C298",
@@ -16092,7 +16690,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C298.webp",
       "imageGrandma": "images/comm_grandma/IMG_C298.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "No."
     },
     {
       "id": "C299",
@@ -16118,7 +16717,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C299.webp",
       "imageGrandma": "images/comm_grandma/IMG_C299.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "Okay / Allowed."
     },
     {
       "id": "C300",
@@ -16144,7 +16744,8 @@
       "imageGrandpa": "images/comm_grandpa/IMG_C300.webp",
       "imageGrandma": "images/comm_grandma/IMG_C300.webp",
       "hasImageGrandpa": true,
-      "hasImageGrandma": true
+      "hasImageGrandma": true,
+      "textEn": "No / Not allowed."
     }
   ],
   "categoryIdMap": {
@@ -16171,5 +16772,30 @@
     "6. 心情、想法與社交表達": "6. Perasaan, Pikiran & Sosial",
     "7. 復健、就醫與外出休閒": "7. Terapi, Dokter & Rekreasi",
     "8. 基本溝通與確認": "8. Komunikasi Dasar & Konfirmasi"
+  },
+  "categoryEnMap": {
+    "食物與飲料": "Food & Drinks",
+    "水果": "Fruits",
+    "家具與生活用品": "Home & Daily Items",
+    "身體部位": "Body Parts",
+    "常用動作": "Common Actions",
+    "人物與稱謂": "People & Roles",
+    "地點與外出": "Places & Outings",
+    "心情與感覺": "Feelings & Sensations",
+    "結構1：基本動賓句（SVO）": "1. Basic Action Sentences (SVO)",
+    "結構2：身體與感覺句": "2. Body & Feeling Sentences",
+    "結構3：工具與請求操作句": "3. Tools & Assistance Requests",
+    "結構4：屬性與對比句": "4. Descriptions & Comparisons",
+    "結構5：地點與方位句": "5. Places & Locations",
+    "結構6：否定與拒絕句": "6. Negation & Refusals",
+    "結構7：疑問與時間確認句": "7. Sequence, Time & Conditions",
+    "1. 緊急與身體不適": "1. Urgent & Physical Discomfort",
+    "2. 吃飯、喝水與吞嚥需求": "2. Eating, Drinking & Swallowing",
+    "3. 如廁、個人清潔與穿衣": "3. Toileting, Hygiene & Dressing",
+    "4. 姿勢調整、移動與環境控制": "4. Positioning, Mobility & Room Control",
+    "5. 家人、照顧者與找人": "5. Family, Caregivers & Contacts",
+    "6. 心情、想法與社交表達": "6. Feelings, Thoughts & Social",
+    "7. 復健、就醫與外出休閒": "7. Rehab, Medical & Leisure",
+    "8. 基本溝通與確認": "8. Basic Responses & Clarifications"
   }
 }
